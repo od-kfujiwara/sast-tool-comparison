@@ -1,0 +1,296 @@
+name: 'Codacy'
+vendor: 'Codacy'
+logo: 'codacy'
+summary: '複数の静的解析器を実行し、コード品質とセキュリティの結果を一元管理します。ここではクラウドでのチーム向け解析を掲載します。'
+verifiedOn: '2026-12-08'
+sources:
+  languages:
+    title: '静的解析の対応言語と解析器'
+    url: 'https://docs.codacy.com/getting-started/supported-languages-and-tools/'
+  github:
+    title: 'GitHubのPR連携'
+    url: 'https://docs.codacy.com/repositories-configure/integrations/github-integration/'
+  cli:
+    title: 'Codacy Analysis CLI'
+    url: 'https://docs.codacy.com/codacy-analysis-cli/'
+  config:
+    title: '解析設定'
+    url: 'https://docs.codacy.com/getting-started/configuring-your-repository/'
+  extension-config:
+    title: '独自拡張子の設定'
+    url: 'https://docs.codacy.com/repositories-configure/codacy-configuration-file/#adding-custom-file-extensions'
+  price:
+    title: 'Codacyの公開料金'
+    url: 'https://www.codacy.com/pricing'
+offerings:
+  - id: 'codacy-team'
+    name: 'コード品質・セキュリティ解析'
+    languages:
+      [
+        'Apex',
+        'AsyncAPI',
+        'Azure Resource Manager/Bicep',
+        'CloudFormation',
+        'C',
+        'C++',
+        'C#',
+        'CoffeeScript',
+        'Crystal',
+        'CSS',
+        'Dart',
+        'Dockerfile',
+        'Elixir',
+        'GitHub Actions',
+        'Go',
+        'Groovy',
+        'Java',
+        'JavaScript',
+        'JSON',
+        'JSP',
+        'Kotlin',
+        'Kubernetes',
+        'Less',
+        'Markdown',
+        'Objective-C',
+        'OpenAPI',
+        'PHP',
+        'PL/SQL',
+        'PostgreSQL',
+        'PowerShell',
+        'Python',
+        'Ruby',
+        'Rust',
+        'Sass',
+        'Scala',
+        'Serverless Framework',
+        'Shell',
+        'SQL',
+        'Swift',
+        'T-SQL',
+        'Terraform',
+        'TypeScript',
+        'Unity',
+        'Velocity',
+        'Visual Basic',
+        'Visualforce',
+        'XML',
+        'XSL',
+      ]
+    languageNotes:
+      text: '静的解析として掲載される言語・形式です。起動する解析器とセキュリティルールは言語ごとに異なります。PHPとPythonにはOpengrepなどが記載されています。'
+      sources: ['languages']
+    integrations:
+      github:
+        coverage: supported
+        text: GitHubのPRに対応言語の解析結果を連携できます。
+        sources:
+          - github
+          - languages
+      cli:
+        coverage: unverified
+        text: CLIで使える解析器はインストール済みのツールと設定によります。
+        sources:
+          - cli
+          - languages
+    pricing:
+      - models:
+          - free-public
+        label: 対象OSSプロジェクトは無料
+        text: 適用条件は公式資料で確認できます。
+        sources:
+          - price
+      - models:
+          - published
+        label: $18〜 / 開発者 / 月
+        text: 年払い時の月額換算です。月払いは $21〜 / 開発者 / 月です。
+        sources:
+          - price
+    facts:
+      analysis:
+        text: '複数の解析器でコード品質とセキュリティを検査します。TeamにはAIのPRレビューも含まれます。'
+        sources: ['languages', 'price']
+      delivery:
+        text: SaaS（Codacy）。
+        sources: ['price']
+      workflow:
+        text: 'GitHubのステータスチェックやPRへの報告を設定できます。CLIでの実行も案内されています。'
+        sources: ['github', 'cli']
+      customization:
+        text: '既存の解析器やコードパターンを設定できます。独自ルールの提供はBusinessに掲載されています。'
+        sources: ['config', 'price']
+      operations:
+        text: 'リポジトリ横断の傾向や改善状況をダッシュボードで確認できます。サポートの条件はプランごとに確認します。'
+        sources: ['github', 'price']
+      eligibility:
+        summary: 最大30人・100非公開プロジェクト
+        text: Teamのクラウド解析が対象です。最大30人・100非公開プロジェクト。対象OSSプロジェクトの無料条件があります。
+        sources:
+          - price
+    capabilities:
+      fullScan:
+        status: conditional
+        text: 解析対象リポジトリやCLIで分析できます。実行する解析器は言語ごとに異なります。
+        sources:
+          - config
+          - cli
+          - languages
+      prScan:
+        status: supported
+        text: GitHubのステータスチェックやPRの報告に対応しています。
+        sources:
+          - github
+      crossFile:
+        status: unverified
+        text: ファイル間データフローの範囲は利用する解析器とルールによります。
+        sources:
+          - languages
+      customExtensions:
+        status: conditional
+        text: Codacyの設定ファイルに拡張子を追加できます。実際に使う解析器がその拡張子を処理できることが条件です。
+        cardNote: 独自拡張子を処理できる解析器が必要
+        sources: [extension-config]
+      customRules:
+        status: unverified
+        text: 解析器ごとの設定で独自ルールを追加できる範囲は公開資料で確認できていません。
+        sources:
+          - config
+          - price
+      findingManagement:
+        status: supported
+        text: ダッシュボードで結果とリポジトリ横断の傾向を確認できます。
+        sources:
+          - price
+          - github
+    edition: Team
+  - id: 'codacy-business'
+    name: 'コード品質・セキュリティ解析'
+    languages:
+      [
+        'Apex',
+        'AsyncAPI',
+        'Azure Resource Manager/Bicep',
+        'CloudFormation',
+        'C',
+        'C++',
+        'C#',
+        'CoffeeScript',
+        'Crystal',
+        'CSS',
+        'Dart',
+        'Dockerfile',
+        'Elixir',
+        'GitHub Actions',
+        'Go',
+        'Groovy',
+        'Java',
+        'JavaScript',
+        'JSON',
+        'JSP',
+        'Kotlin',
+        'Kubernetes',
+        'Less',
+        'Markdown',
+        'Objective-C',
+        'OpenAPI',
+        'PHP',
+        'PL/SQL',
+        'PostgreSQL',
+        'PowerShell',
+        'Python',
+        'Ruby',
+        'Rust',
+        'Sass',
+        'Scala',
+        'Serverless Framework',
+        'Shell',
+        'SQL',
+        'Swift',
+        'T-SQL',
+        'Terraform',
+        'TypeScript',
+        'Unity',
+        'Velocity',
+        'Visual Basic',
+        'Visualforce',
+        'XML',
+        'XSL',
+      ]
+    languageNotes:
+      text: '静的解析として掲載される言語・形式です。起動する解析器とセキュリティルールは言語ごとに異なります。PHPとPythonにはOpengrepなどが記載されています。'
+      sources: ['languages']
+    integrations:
+      github:
+        coverage: supported
+        text: GitHubのPRに対応言語の解析結果を連携できます。
+        sources:
+          - github
+          - languages
+      cli:
+        coverage: unverified
+        text: CLIで使える解析器はインストール済みのツールと設定によります。
+        sources:
+          - cli
+          - languages
+    pricing:
+      - models:
+          - quote
+        label: 要見積もり
+        text: 上位の管理・セキュリティ機能を含む個別契約です。
+        sources:
+          - price
+    facts:
+      analysis:
+        text: '複数の解析器でコード品質とセキュリティを検査します。BusinessはTeamの解析機能を含みます。'
+        sources: ['languages', 'price']
+      delivery:
+        text: SaaS（Codacy）。
+        sources: ['price']
+      workflow:
+        text: 'GitHubのステータスチェックやPRへの報告を設定できます。CLIでの実行も案内されています。'
+        sources: ['github', 'cli']
+      customization:
+        text: '独自ルールはBusinessに掲載されています。対象の解析器とルールの適用範囲を確認します。'
+        sources: ['config', 'price']
+      operations:
+        text: 'リポジトリ横断の管理、監査ログ、優先サポートを提供します。具体的な契約条件は見積もり時に確認します。'
+        sources: ['github', 'price']
+      eligibility:
+        text: Businessのクラウド解析が対象です。Teamの機能に加えて、独自ルール、監査ログ、上位サポートなどを提供します。料金は個別見積もりです。
+        sources:
+          - price
+    capabilities:
+      fullScan:
+        status: conditional
+        text: 解析対象リポジトリやCLIで分析できます。実行する解析器は言語ごとに異なります。
+        sources:
+          - config
+          - cli
+          - languages
+      prScan:
+        status: supported
+        text: GitHubのステータスチェックやPRの報告に対応しています。
+        sources:
+          - github
+      crossFile:
+        status: unverified
+        text: ファイル間データフローの範囲は利用する解析器とルールによります。
+        sources:
+          - languages
+      customExtensions:
+        status: conditional
+        text: Codacyの設定ファイルに拡張子を追加できます。実際に使う解析器がその拡張子を処理できることが条件です。
+        cardNote: 独自拡張子を処理できる解析器が必要
+        sources: [extension-config]
+      customRules:
+        status: supported
+        text: BusinessにはCustom Rulesが含まれます。
+        sources:
+          - config
+          - price
+      findingManagement:
+        status: supported
+        text: ダッシュボードで結果とリポジトリ横断の傾向を確認できます。
+        sources:
+          - price
+          - github
+    edition: Business

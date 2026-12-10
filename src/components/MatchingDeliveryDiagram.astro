@@ -1,0 +1,140 @@
+---
+import type { Delivery } from '../lib/matching-options';
+
+interface Props {
+  delivery: Delivery;
+}
+
+const { delivery } = Astro.props;
+const marker = `delivery-arrow-${delivery}`;
+const arrow = `url(#${marker})`;
+const descriptions: Record<Delivery, string> = {
+  standalone: '開発端末やCIランナー上で、解析ツールを起動して結果を出力する構成図',
+  'self-hosted': '自社のCIから自社の解析サーバーへ送り、その環境で解析結果を管理する構成図',
+  saas: '外部サービスへコードを渡し、そのサービス上で解析と結果管理を行う構成図',
+  hybrid: '管理下のランナーで解析し、解析結果をクラウドの管理画面に送る構成の例',
+};
+---
+
+<svg
+  class="matching-diagram matching-delivery-diagram"
+  viewBox="0 0 300 154"
+  width="300"
+  height="154"
+  role="img"
+  aria-label={descriptions[delivery]}
+>
+  <defs>
+    <marker
+      id={marker}
+      viewBox="0 0 8 8"
+      refX="7"
+      refY="4"
+      markerWidth="6"
+      markerHeight="6"
+      orient="auto"
+    >
+      <path d="m2 1 4 3-4 3" class="diagram-link" />
+    </marker>
+  </defs>
+  {delivery === 'standalone' && (
+    <g>
+      <rect class="diagram-boundary" x="17" y="17" width="266" height="120" rx="8" />
+      <text x="32" y="37" class="diagram-label">
+        開発端末・CIランナー
+      </text>
+      <rect class="diagram-panel" x="32" y="48" width="121" height="72" rx="5" />
+      <path class="diagram-wire" d="M32 64h121" />
+      <path class="diagram-markers" d="M42 56h1m7 0h1m7 0h1" />
+      <text x="72" y="59" class="diagram-mono">
+        Terminal
+      </text>
+      <text x="44" y="85" class="diagram-mono diagram-accent-text">
+        $ sast scan .
+      </text>
+      <path class="diagram-lines" d="M44 98h74m-74 9h50" />
+      <path class="diagram-link" d="M160 84h20" marker-end={arrow} />
+      <rect class="diagram-active" x="187" y="48" width="80" height="72" rx="5" />
+      <text x="227" y="71" class="diagram-label diagram-accent-text" text-anchor="middle">
+        解析結果
+      </text>
+      <path class="diagram-lines" d="M203 85h40m-40 10h48m-48 10h36" />
+    </g>
+  )}
+  {delivery === 'self-hosted' && (
+    <g>
+      <rect class="diagram-boundary" x="13" y="17" width="274" height="120" rx="8" />
+      <text x="27" y="37" class="diagram-label">
+        自社管理環境
+      </text>
+      <rect class="diagram-panel" x="26" y="53" width="64" height="66" rx="5" />
+      <path class="diagram-icon" d="M46 67h24v17H46zm0 5h24m-19 5 2 2-2 2m6-2h7" />
+      <text x="58" y="104" class="diagram-label" text-anchor="middle">
+        自社CI
+      </text>
+      <path class="diagram-link" d="M94 86h16" marker-end={arrow} />
+      <rect class="diagram-active" x="115" y="53" width="70" height="66" rx="5" />
+      <rect class="diagram-panel" x="135" y="65" width="30" height="8" rx="2" />
+      <rect class="diagram-panel" x="135" y="76" width="30" height="8" rx="2" />
+      <path class="diagram-link" d="M140 69h3m-3 11h3" />
+      <text x="150" y="104" class="diagram-label diagram-accent-text" text-anchor="middle">
+        解析サーバー
+      </text>
+      <path class="diagram-link" d="M190 86h16" marker-end={arrow} />
+      <rect class="diagram-panel" x="211" y="53" width="63" height="66" rx="5" />
+      <path class="diagram-icon" d="M230 67h25v17h-25zm4 13 5-4 4 2 7-6" />
+      <text x="243" y="104" class="diagram-label" text-anchor="middle">
+        結果管理
+      </text>
+    </g>
+  )}
+  {delivery === 'saas' && (
+    <g>
+      <rect class="diagram-panel" x="17" y="47" width="77" height="64" rx="6" />
+      <path class="diagram-icon" d="M43 61h9l4 4h10v12H43Z" />
+      <text x="55" y="94" class="diagram-label" text-anchor="middle">
+        コード
+      </text>
+      <path class="diagram-link" d="M102 78h32" marker-end={arrow} />
+      <rect class="diagram-boundary" x="142" y="17" width="141" height="120" rx="8" />
+      <text x="155" y="38" class="diagram-label">
+        外部サービス
+      </text>
+      <rect class="diagram-active" x="155" y="52" width="115" height="26" rx="5" />
+      <text x="212" y="69" class="diagram-label diagram-accent-text" text-anchor="middle">
+        解析
+      </text>
+      <path class="diagram-link" d="M212 80v13" marker-end={arrow} />
+      <rect class="diagram-panel" x="155" y="97" width="115" height="26" rx="5" />
+      <text x="212" y="113" class="diagram-label" text-anchor="middle">
+        結果管理
+      </text>
+    </g>
+  )}
+  {delivery === 'hybrid' && (
+    <g>
+      <rect class="diagram-boundary" x="12" y="21" width="109" height="113" rx="8" />
+      <text x="23" y="42" class="diagram-label">
+        管理下のランナー
+      </text>
+      <rect class="diagram-active" x="23" y="54" width="87" height="61" rx="5" />
+      <path class="diagram-link" d="M54 64h-6v6m33-6h6v6m-39 8v6h6m33-6v6h-6m-32-10h37" />
+      <text x="67" y="104" class="diagram-label diagram-accent-text" text-anchor="middle">
+        解析
+      </text>
+      <path class="diagram-link" d="M123 84h47" marker-end={arrow} />
+      <text x="146" y="73" class="diagram-small" text-anchor="middle">
+        解析結果
+      </text>
+      <rect class="diagram-boundary" x="175" y="21" width="112" height="113" rx="8" />
+      <text x="188" y="42" class="diagram-label">
+        クラウド
+      </text>
+      <rect class="diagram-panel" x="187" y="54" width="87" height="61" rx="5" />
+      <path class="diagram-icon" d="M218 65h25v19h-25zm4 13 5-4 4 2 7-6" />
+      <text x="231" y="104" class="diagram-label" text-anchor="middle">
+        結果管理
+      </text>
+    </g>
+  )}
+</svg>

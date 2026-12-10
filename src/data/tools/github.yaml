@@ -1,0 +1,338 @@
+name: 'GitHub Code Security'
+vendor: 'GitHub'
+logo: 'github'
+summary: '組織が所有する非公開リポジトリ向けに、GitHubのCodeQLと2種類のAI Scanを比較します。'
+verifiedOn: '2026-12-10'
+sources:
+  codeql:
+    title: 'CodeQLの対応言語と設定'
+    url: 'https://docs.github.com/en/code-security/concepts/code-scanning/codeql/codeql-code-scanning'
+  codeql-models:
+    title: 'CodeQLのライブラリ・フレームワーク対応'
+    url: 'https://codeql.github.com/docs/codeql-overview/supported-languages-and-frameworks/'
+  server-billing:
+    title: 'Enterprise Serverのライセンスと課金'
+    url: 'https://docs.github.com/en/enterprise-server@3.23/billing/concepts/product-billing/github-advanced-security'
+  queries:
+    title: 'CodeQLの独自クエリとクエリパック'
+    url: 'https://docs.github.com/en/code-security/concepts/code-scanning/codeql/query-packs'
+  ai-pr:
+    title: 'PRでのAI Scan'
+    url: 'https://docs.github.com/en/code-security/concepts/code-scanning/ai-powered-security-detections'
+  ai-repository:
+    title: 'リポジトリでのAI Scan'
+    url: 'https://docs.github.com/en/code-security/concepts/code-scanning/ai-scan-for-repositories'
+  ai-applications:
+    title: 'Enterprise CloudのScan for AI Applications'
+    url: 'https://docs.github.com/en/enterprise-cloud@latest/code-security/concepts/code-scanning/ai-applications-scanning-for-pull-requests'
+  pr:
+    title: '外部CIとコードスキャン'
+    url: 'https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/integrate-with-existing-tools/use-with-existing-ci-system'
+  pricing:
+    title: 'GitHub Code Securityの価格'
+    url: 'https://github.com/security/plans'
+  plan-pricing:
+    title: 'GitHubの基本プランと価格'
+    url: 'https://github.com/pricing'
+  enterprise-billing:
+    title: 'GitHub Enterpriseのライセンスと課金'
+    url: 'https://docs.github.com/en/billing/concepts/enterprise-billing/billing-for-enterprises'
+  billing:
+    title: 'ライセンス・AIクレジットの課金'
+    url: 'https://docs.github.com/en/billing/concepts/product-billing/github-advanced-security'
+  ja:
+    title: 'コードスキャンの日本語資料'
+    url: 'https://docs.github.com/ja/code-security/concepts/code-scanning/codeql/codeql-code-scanning'
+basePrices:
+  team:
+    plan: GitHub Team
+    label: $4 / ユーザー / 月
+    sources: ['plan-pricing']
+  enterprise-cloud:
+    plan: GitHub Enterprise Cloud
+    label: $21〜 / ユーザー / 月
+    sources: ['plan-pricing', 'enterprise-billing']
+  enterprise-server:
+    plan: GitHub Enterprise Server
+    label: 要問い合わせ
+    text: Serverの料金はGitHub Enterpriseライセンス契約によります。GitHub Enterpriseの公開価格は $21〜 / ユーザー / 月です。
+    sources: ['enterprise-billing', 'plan-pricing']
+offerings:
+  - id: 'codeql'
+    name: 'CodeQL'
+    languages:
+      [
+        'C',
+        'C++',
+        'C#',
+        'GitHub Actions',
+        'Go',
+        'Java',
+        'JavaScript',
+        'Kotlin',
+        'Python',
+        'Ruby',
+        'Rust',
+        'Swift',
+        'TypeScript',
+      ]
+    languageNotes:
+      text: 'CodeQLで解析できる言語・形式です。'
+      sources: ['codeql']
+    integrations:
+      github:
+        coverage: supported
+        text: 対応言語のアラートをGitHubのコードスキャンに表示します。組織の非公開リポジトリでは契約条件があります。
+        sources:
+          - codeql
+          - billing
+      actions:
+        coverage: supported
+        text: 既定設定または詳細設定のCodeQLワークフローです。言語によってビルドモードが異なります。
+        sources:
+          - codeql
+      cli:
+        coverage: conditional
+        text: 対応言語のCodeQL CLIを外部CIでも利用できます。CLIの環境とライセンス条件があります。
+        sources:
+          - codeql
+          - pr
+    pricing:
+      - models:
+          - published
+        label: $30 / アクティブコミッター / 月
+        sources:
+          - pricing
+          - billing
+      - models:
+          - quote
+        plan: Enterprise Server
+        label: 要問い合わせ
+        text: アクティブコミッター数に応じたライセンス枠を契約します。
+        sources:
+          - server-billing
+    facts:
+      analysis:
+        text: 'コードをデータベース化し、クエリで脆弱性につながるパターンを検出します。'
+        sources: ['codeql']
+      delivery:
+        text: 'インストール型の解析エンジン。検出結果はGitHub.comやGitHub Enterprise Serverのコードスキャンで管理できます。'
+        sources: ['codeql']
+      workflow:
+        text: 'GitHub Actionsの既定設定・詳細設定、または外部CIでのCodeQL CLI実行と結果取り込みを利用できます。'
+        sources: ['codeql', 'pr']
+      customization:
+        text: '独自クエリや、言語によってカスタムフレームワークのモデルを追加できます。対象言語を確認してください。'
+        sources: ['codeql', 'codeql-models']
+      operations:
+        text: 'GitHubのアラート画面から結果を確認できます。日本語の公式資料があります。'
+        sources: ['codeql', 'ja']
+      eligibility:
+        summary: Team・Enterprise Cloud・Enterprise Server
+        text: 組織の非公開リポジトリでは、GitHub Team、Enterprise Cloud、Enterprise ServerのいずれかでGitHub Code Securityを有効化します。
+        sources:
+          - codeql
+          - pricing
+    capabilities:
+      fullScan:
+        status: supported
+        text: 対応言語のリポジトリをコードスキャンします。
+        sources:
+          - codeql
+      prScan:
+        status: supported
+        text: コードスキャンの設定でPRへの検出結果表示が可能です。
+        sources:
+          - codeql
+          - pr
+      crossFile:
+        status: conditional
+        text: 言語とクエリに応じてファイルをまたぐデータフローを評価できます。
+        sources:
+          - codeql
+          - codeql-models
+      customExtensions:
+        status: unverified
+        text: 利用する抽出器が独自拡張子を認識するか、言語ごとの対応範囲を確認します。
+        sources:
+          - codeql-models
+      customRules:
+        status: supported
+        text: 独自のCodeQLクエリを作成し、クエリパックとして解析に追加できます。
+        sources:
+          - queries
+      findingManagement:
+        status: supported
+        text: GitHubのコードスキャンアラートで追跡できます。
+        sources:
+          - codeql
+  - id: 'ai-scan'
+    name: 'AI Scan for Pull Requests'
+    languages: ['Blazor', 'Bash', 'Dockerfile', 'JSP', 'PHP', 'Terraform']
+    languageNotes:
+      text: 公式資料が例示するPRスキャンの対応言語・形式です。対象となるPRとリポジトリの条件があります。
+      sources:
+        - ai-pr
+    integrations:
+      github:
+        coverage: conditional
+        text: GitHubの対象PRで実行します。PRの作成元や宛先ブランチに制限があります。
+        sources:
+          - ai-pr
+    pricing:
+      - models:
+          - published
+        label: $30 / アクティブコミッター / 月
+        sources:
+          - pricing
+          - billing
+      - models:
+          - usage
+        label: AIクレジットで従量課金
+        text: AI Scanは機能の利用分に応じてCode Security AIクレジットを消費します。
+        sources:
+          - billing
+    facts:
+      analysis:
+        text: 対象のプルリクエストで変更を調べるAIによるセキュリティ検査です。
+        sources:
+          - ai-pr
+      delivery:
+        text: GitHubが運用するコードスキャン機能として提供されます。
+        sources: ['ai-pr']
+      workflow:
+        text: GitHubのポリシーとリポジトリ設定で有効にします。
+        sources:
+          - ai-pr
+      customization:
+        text: 対象ファイル形式とフレームワークの検出範囲は利用前に確認します。
+        sources:
+          - ai-pr
+      operations:
+        text: 検出結果はPRの会話と変更ファイルの画面で確認できます。
+        sources:
+          - ai-pr
+      eligibility:
+        summary: Team・Enterprise Cloud
+        text: 組織の非公開リポジトリではGitHub TeamまたはEnterprise Cloudで、GitHub Code SecurityかGitHub Advanced Securityを有効にします。Enterprise Cloudでは、GitHub Advanced Securityライセンスを使って公開プレビューのScan for AI Applicationsを組織で個別に有効化できます。
+        sources:
+          - ai-pr
+          - ai-applications
+          - pricing
+          - billing
+    languageScope: partial
+    capabilities:
+      fullScan:
+        status: unsupported
+        text: 検査の対象は対象PRの変更です。
+        sources:
+          - ai-pr
+      prScan:
+        status: conditional
+        text: 対応言語・フレームワークを含む対象PRが検査されます。
+        sources:
+          - ai-pr
+      crossFile:
+        status: unverified
+        text: 言語・検出種別別のファイル間解析範囲は要確認です。
+        sources:
+          - ai-pr
+      customExtensions:
+        status: unverified
+        text: 独自拡張子の対応は要確認です。
+        sources:
+          - ai-pr
+      customRules:
+        status: unsupported
+        text: 専用の検出プロンプトを使用します。リポジトリのカスタム指示による検出ルールの変更は対象外です。
+        sources:
+          - ai-pr
+      findingManagement:
+        status: supported
+        text: 検出結果を対象PR上で確認できます。
+        sources:
+          - ai-pr
+  - id: ai-scan-repository
+    name: AI Scan for Repositories
+    languages: []
+    languageScope: preview
+    languageNotes:
+      text: 言語を限定せず、既定ブランチを手動で検査する公開プレビューです。エージェントがリポジトリを探索し、選んだファイルや関数を検査します。
+      sources:
+        - ai-repository
+    integrations:
+      github:
+        coverage: conditional
+        text: GitHubで既定ブランチのオンデマンドスキャンを実行します。公開プレビューです。
+        sources:
+          - ai-repository
+    pricing:
+      - models:
+          - published
+        label: $30 / アクティブコミッター / 月
+        sources:
+          - pricing
+          - billing
+      - models:
+          - usage
+        label: AIクレジットで従量課金
+        text: AI Scanは機能の利用分に応じてCode Security AIクレジットを消費します。
+        sources:
+          - billing
+    capabilities:
+      fullScan:
+        status: conditional
+        text: 既定ブランチ全体を探索対象とする公開プレビューです。選ばれたファイルや関数を検査します。
+        sources:
+          - ai-repository
+      prScan:
+        status: unsupported
+        text: 既定ブランチを手動で検査します。
+        sources:
+          - ai-repository
+      crossFile:
+        status: unverified
+        text: 言語別・検出種別別のファイル間解析範囲は要確認です。
+        sources:
+          - ai-repository
+      customExtensions:
+        status: unverified
+        text: 独自拡張子の対応は要確認です。
+        sources:
+          - ai-repository
+      customRules:
+        status: unverified
+        text: 独自ルール・フレームワークのモデル設定は要確認です。
+        sources:
+          - ai-repository
+      findingManagement:
+        status: supported
+        text: 結果はコードスキャンのバックログに追加されます。
+        sources:
+          - ai-repository
+    facts:
+      analysis:
+        text: 既定ブランチを対象とするAI検査です。
+        sources:
+          - ai-repository
+      delivery:
+        text: GitHubが運用するコードスキャン機能として提供されます。
+        sources: ['ai-repository']
+      workflow:
+        text: リポジトリ上からオンデマンドで起動します。利用条件はGitHubの設定で確認します。
+        sources:
+          - ai-repository
+      customization:
+        text: 独自のファイル形式やフレームワークで必要な検出範囲を検証します。
+        sources:
+          - ai-repository
+      operations:
+        text: 既存のGitHubコードスキャンのバックログで結果を管理できます。
+        sources:
+          - ai-repository
+      eligibility:
+        summary: Team・Enterprise Cloud（公開プレビュー）
+        text: 組織の非公開リポジトリではGitHub TeamまたはEnterprise Cloudで、GitHub Code SecurityかGitHub Advanced Securityを有効にします。公開プレビューで、スキャンにはAIクレジットを消費します。
+        sources:
+          - ai-repository
+          - billing

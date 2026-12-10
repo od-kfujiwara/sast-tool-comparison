@@ -1,0 +1,39 @@
+---
+import Icon from '../components/Icon.astro';
+import { sitePath } from '../lib/site-path';
+import themeScript from '../lib/theme.js?raw';
+import '../styles/site.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#111111" />
+    <script is:inline set:html={themeScript}></script>
+    <link rel="icon" type="image/svg+xml" href={sitePath('favicon.svg')} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <button class="button button-quiet theme-toggle" type="button" data-theme-toggle hidden>
+      <span data-theme-choice="light">
+        <Icon name="sun" size={18} />
+      </span>
+      <span data-theme-choice="dark">
+        <Icon name="moon" size={18} />
+      </span>
+    </button>
+    <main id="main">
+      <slot />
+    </main>
+  </body>
+</html>

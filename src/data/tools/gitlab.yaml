@@ -1,0 +1,230 @@
+name: 'GitLab'
+vendor: 'GitLab'
+logo: 'gitlab'
+summary: 'GitLab CI/CDでSASTを実行できます。全ティアの標準アナライザーと、UltimateのAdvanced SASTを掲載します。'
+verifiedOn: '2026-12-08'
+sources:
+  sast:
+    title: 'GitLab SASTの対応言語と利用条件'
+    url: 'https://docs.gitlab.com/user/application_security/sast/'
+  analyzers:
+    title: '標準SASTアナライザー'
+    url: 'https://docs.gitlab.com/user/application_security/sast/analyzers/'
+  advanced:
+    title: 'GitLab Advanced SASTの対応と制限'
+    url: 'https://docs.gitlab.com/user/application_security/sast/gitlab_advanced_sast/'
+  rules:
+    title: 'ルールセットのカスタマイズ'
+    url: 'https://docs.gitlab.com/user/application_security/sast/customize_rulesets/'
+  billing:
+    title: 'GitLabの公開料金'
+    url: 'https://about.gitlab.com/pricing/'
+offerings:
+  - id: 'standard-sast'
+    name: '標準SAST'
+    languages:
+      [
+        'C',
+        'C++',
+        'C#',
+        'Go',
+        'Java',
+        'JavaScript',
+        'Kotlin',
+        'Objective-C',
+        'PHP',
+        'Python',
+        'Ruby',
+        'Scala',
+        'Swift',
+        'TypeScript',
+        'Apex',
+        'Elixir',
+        'Groovy',
+        'Java Properties',
+        'YAML',
+      ]
+    languageNotes:
+      text: 'GitLab標準アナライザーの公式対応表に基づきます。言語によって利用するアナライザーが異なります。'
+      sources: ['sast', 'analyzers']
+    integrations:
+      gitlab:
+        coverage: supported
+        text: 言語ごとの標準アナライザーをGitLab CI/CDで実行します。
+        sources:
+          - sast
+          - analyzers
+    pricing:
+      - models:
+          - free-private
+        plan: Free
+        label: 無料
+        text: 標準アナライザーを利用できます。GitLab.comのFreeにはユーザー数・実行枠の制限があります。
+        sources:
+          - sast
+          - billing
+      - models:
+          - published
+        plan: Premium
+        label: $29 / ユーザー / 月
+        text: 年払い時の月額換算です。
+        sources:
+          - billing
+          - sast
+    facts:
+      analysis:
+        text: 'SemgrepベースなどのOSSアナライザーを実行します。アナライザーごとに検出範囲が異なります。'
+        sources: ['sast', 'analyzers']
+      delivery:
+        text: SaaS（GitLab.com、GitLab Dedicated）またはセルフホスト（GitLab Self-Managed）。
+        sources: ['sast']
+      workflow:
+        text: 'GitLab CI/CDのSASTテンプレートを設定して、パイプラインでスキャンします。'
+        sources: ['sast']
+      customization:
+        text: 'アナライザーごとのルールや対象ファイルを調整できます。ルールセットのカスタマイズにはティア条件があります。'
+        sources: ['sast', 'rules']
+      operations:
+        text: 'ジョブのレポートを取得できます。Vulnerability ManagementはUltimateに掲載されています。'
+        sources: ['sast', 'billing']
+      eligibility:
+        summary: Free / Premium / Ultimate
+        text: 標準SASTはFree、Premium、Ultimateで利用できます。脆弱性管理とルールセットのカスタマイズにはUltimateが必要です。
+        sources:
+          - sast
+          - rules
+    capabilities:
+      fullScan:
+        status: supported
+        text: GitLab CI/CDのSASTジョブで既存コードをスキャンします。
+        sources:
+          - sast
+      prScan:
+        status: conditional
+        text: MRパイプラインから実行できます。ウィジェットなどの結果表示はティアの条件を確認します。
+        sources:
+          - sast
+      crossFile:
+        status: unsupported
+        text: 標準SASTの解析範囲は単一ファイルです。
+        sources:
+          - advanced
+      customExtensions:
+        status: unverified
+        text: アナライザーが言語ごとに異なるため、独自拡張子の認識可否を個別に確認します。
+        sources:
+          - analyzers
+          - sast
+      customRules:
+        status: conditional
+        text: アナライザー別にルールセットを調整できます。機能にティア条件があります。
+        sources:
+          - rules
+      findingManagement:
+        status: conditional
+        text: ジョブのレポートを取得できます。Vulnerability ManagementはUltimateの機能です。
+        sources:
+          - sast
+          - billing
+  - id: 'advanced-sast'
+    name: 'Advanced SAST'
+    languages:
+      [
+        'C',
+        'C++',
+        'C#',
+        'Go',
+        'Java',
+        'JavaScript',
+        'Kotlin',
+        'Objective-C',
+        'PHP',
+        'Python',
+        'Ruby',
+        'Scala',
+        'Swift',
+        'TypeScript',
+        'Dart',
+        'JSP',
+        'Rust',
+      ]
+    languageNotes:
+      text: 'Dart、Kotlin、Objective-C、Rust、Scala、Swiftはベータです。PHPには動的なファイル読み込みに関する制約があります。'
+      sources: ['advanced']
+    integrations:
+      gitlab:
+        coverage: supported
+        text: GitLab CI/CDでUltimateのAdvanced SASTを実行します。
+        sources:
+          - advanced
+    pricing:
+      - models:
+          - quote
+        label: 要見積もり
+        text: 利用する提供形態に応じてGitLabに料金を問い合わせます。
+        sources:
+          - advanced
+          - billing
+    facts:
+      analysis:
+        text: '対応言語で関数間とファイル間のデータフローを追跡します。特定の検出タイプでは結果にデータの流れが表示されます。'
+        sources: ['advanced']
+      delivery:
+        text: SaaS（GitLab.com、GitLab Dedicated）またはセルフホスト（GitLab Self-Managed）。
+        sources: ['advanced']
+      workflow:
+        text: 'GitLab CI/CD上で標準SASTを有効にしたプロジェクトに追加します。全体スキャンのほか、条件に応じて差分解析も選べます。'
+        sources: ['advanced']
+      customization:
+        text: '解析対象の除外やルール設定ができます。独自ファイルの解析やルール適用はアナライザーの仕様で確認します。'
+        sources: ['rules', 'advanced']
+      operations:
+        text: '脆弱性のステータスや重要度、検出位置、対象によってはデータフローを確認できます。'
+        sources: ['advanced', 'billing']
+      eligibility:
+        text: Advanced SASTはUltimateの機能です。標準SASTと解析方式・対応範囲が異なります。
+        sources:
+          - advanced
+    languageRules:
+      - languages:
+          - Dart
+          - Kotlin
+          - Objective-C
+          - Rust
+          - Scala
+          - Swift
+        status: conditional
+        note: ベータです。GitLabのバージョンとアナライザー設定を確認します。
+    capabilities:
+      fullScan:
+        status: supported
+        text: 既定ではリポジトリ全体を対象にします。
+        sources:
+          - advanced
+      prScan:
+        status: conditional
+        text: MRパイプラインで実行でき、条件に応じて差分モードを利用できます。
+        sources:
+          - advanced
+      crossFile:
+        status: conditional
+        text: 対応言語でファイル間を追跡します。PHPの動的なファイル読み込みには制約があります。
+        sources:
+          - advanced
+      customExtensions:
+        status: unverified
+        text: 独自拡張子を解析言語として扱う設定の適用範囲は要確認です。
+        sources:
+          - advanced
+          - rules
+      customRules:
+        status: conditional
+        text: ルールセットの変更を利用できます。アナライザーごとの制約があります。
+        sources:
+          - rules
+      findingManagement:
+        status: supported
+        text: 検出ステータス、重要度、対応する検出種別のコードフローを表示します。
+        sources:
+          - advanced
+    edition: Ultimate

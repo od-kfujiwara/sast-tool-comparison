@@ -1,0 +1,135 @@
+name: 'Coverity'
+vendor: 'Black Duck'
+logo: 'blackduck'
+summary: 'Black Duckの静的解析ツールです。Coverity CLIで全体解析を実行し、Coverity Connectなどで結果を管理できます。'
+verifiedOn: '2026-12-08'
+sources:
+  languages:
+    title: 'Coverity Analysisの対応言語'
+    url: 'https://docs.blackduck.com/r/coverity/2026.9/coverity-documentation/getting-started-with-coverity-analysis.html'
+  platform:
+    title: '解析エンジンと動作環境'
+    url: 'https://docs.blackduck.com/r/coverity/2026.3/coverity-documentation/supported-platforms-for-coverity-analysis.html'
+  product:
+    title: 'Coverity製品情報'
+    url: 'https://www.blackduck.com/static-analysis-tools-sast/coverity.html'
+  cli:
+    title: 'Coverity CLI・Bridge CLI'
+    url: 'https://docs.blackduck.com/r/coverity/latest/coverity-documentation/command-line-clients.html'
+  github:
+    title: 'Black Duck Security GitHub App'
+    url: 'https://news.blackduck.com/2025-08-19-Black-Duck-Security-GitHub-App-Simplifies-and-Automates-Repo-Scanning-at-Scale'
+  price:
+    title: '商用ライセンス・見積もり'
+    url: 'https://www.blackduck.com/static-analysis-tools-sast/coverity/get-pricing.html'
+  oss:
+    title: 'Coverity Scan（OSSプロジェクト向け）'
+    url: 'https://scan.coverity.com/'
+offerings:
+  - id: 'coverity-analysis'
+    name: 'Coverity Analysis'
+    languages:
+      [
+        'Apex',
+        'C',
+        'C++',
+        'C#',
+        'CUDA',
+        'Dart',
+        'Fortran',
+        'Go',
+        'Java',
+        'JavaScript',
+        'Kotlin',
+        'Objective-C',
+        'Objective-C++',
+        'PHP',
+        'Python',
+        'Ruby',
+        'Rust',
+        'Scala',
+        'Swift',
+        'TypeScript',
+        'Visual Basic',
+      ]
+    languageNotes:
+      text: '対応エンジンと実行プラットフォームは言語ごとに異なります。PHPの解析にはSigmaエンジンが使われます。'
+      sources: ['languages', 'platform']
+    integrations:
+      cli:
+        coverage: supported
+        text: Coverity CLIで解析。実行プラットフォームと解析エンジンは言語によります。
+        sources:
+          - cli
+          - languages
+          - platform
+      github:
+        coverage: unverified
+        text: Black Duck Security GitHub Appで対象リポジトリを連携します。
+        sources:
+          - github
+          - platform
+    pricing:
+      - models:
+          - quote
+        label: 要見積もり
+        text: 商用契約は対象コードベースと提供形態に応じた個別見積もり。対象OSSプロジェクト向けには別サービスのCoverity Scanがあります。
+        sources:
+          - price
+          - oss
+    facts:
+      analysis:
+        text: 'コードベース全体を対象に、ファイルやライブラリをまたぐ欠陥を検出します。'
+        sources: ['product']
+      delivery:
+        text: セルフホスト（Coverity）。同じ解析エンジンを使うSaaSはPolaris fAST Staticとして提供されます。
+        sources: ['product']
+      workflow:
+        text: 'Coverity CLIまたはBridge CLIからCIで実行できます。GitHub Appによるリポジトリ連携も提供されています。'
+        sources: ['cli', 'github']
+      customization:
+        text: '独自拡張子の取り込みと独自フレームワークでの検出範囲は、対象言語のエンジンと構成を指定して確認します。'
+        sources: ['platform']
+      operations:
+        text: '販売窓口からガイド付き評価を相談できます。日本語の問い合わせ対応は契約時に確認します。'
+        sources: ['product', 'price']
+      eligibility:
+        summary: Coverity Analysisの商用契約
+        text: Coverity Analysisの商用契約が対象です。PolarisとOSS向けCoverity Scanは別サービスです。
+        sources:
+          - product
+          - price
+          - oss
+    capabilities:
+      fullScan:
+        status: supported
+        text: Coverity Analysisでコードベース全体を解析できます。
+        sources:
+          - product
+      prScan:
+        status: conditional
+        text: Black Duck Security GitHub AppによるPRへの報告があります。
+        sources:
+          - github
+      crossFile:
+        status: conditional
+        text: ファイルやライブラリをまたぐ解析を案内しています。対応範囲は解析エンジンと対象言語によります。
+        sources:
+          - product
+          - platform
+      customExtensions:
+        status: unverified
+        text: 独自拡張子の扱いは対象エンジンの設定を確認します。
+        sources:
+          - platform
+      customRules:
+        status: unverified
+        text: 独自フレームワークに合わせられる範囲は対象エンジンで確認します。
+        sources:
+          - platform
+      findingManagement:
+        status: supported
+        text: Coverityの管理画面で解析結果を優先度に応じて確認できます。
+        sources:
+          - product
+          - cli

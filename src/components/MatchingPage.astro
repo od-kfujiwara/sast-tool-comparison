@@ -1,0 +1,501 @@
+---
+import { getCollection } from 'astro:content';
+import Icon from './Icon.astro';
+import MatchingChoice from './MatchingChoice.astro';
+import MatchingDeliveryDiagram from './MatchingDeliveryDiagram.astro';
+import ToolLogo from './ToolLogo.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { getMatchingConfigurations } from '../lib/matching-evidence';
+import { commonLanguages, deliveryLabels, matchingQuestions } from '../lib/matching-options';
+import type { Delivery } from '../lib/matching-options';
+import type { Candidate } from '../lib/matching';
+import '../styles/matching.css';
+
+const tools = (await getCollection('tools')).sort((left, right) =>
+  left.data.name.localeCompare(right.data.name, 'en'),
+);
+const cards = tools.flatMap(({ id, data }) => {
+  const firstSource = ({ sources }: { sources: string[] }) => data.sources[sources[0]].url;
+  const configurations = data.offerings.flatMap((offering) => {
+    const key = `${id}/${offering.id}`;
+    return getMatchingConfigurations(key).map((configuration) => {
+      const additionalOfferings = data.offerings.filter(({ id }) =>
+        configuration.additionalOfferings?.includes(id),
+      );
+      const pricing = configuration.pricingModel
+        ? [offering, ...additionalOfferings]
+            .flatMap(({ pricing }) => pricing)
+            .filter(({ models }) => models.some((model) => model === configuration.pricingModel))
+        : configuration.contract
+          ? []
+          : offering.pricing;
+      return {
+        ...offering,
+        key: [key, configuration.id].filter(Boolean).join('/'),
+        product: data.name,
+        logo: data.logo,
+        documentation: configuration.documentation ?? firstSource(offering.facts.analysis),
+        name: configuration.name ?? offering.name,
+        shortName: configuration.shortName ?? configuration.name ?? offering.name,
+        edition: configuration.edition ?? offering.edition,
+        contract: configuration.contract,
+        contractVariant: configuration.contractVariant,
+        relatedFeature: configuration.relatedFeature,
+        basePrice: configuration.id ? data.basePrices?.[configuration.id] : undefined,
+        priceSources: data.sources,
+        pricing,
+        routes: configuration.routes,
+        languages: configuration.languages?.names ?? offering.languages,
+        languageNote: configuration.languages?.note,
+        languageSource: configuration.languages?.source ?? firstSource(offering.languageNotes),
+        referenceUrls: Object.fromEntries([
+          ...Object.entries({ ...offering.facts, ...offering.capabilities }).map(([key, fact]) => [
+            key,
+            firstSource(fact),
+          ]),
+          ...Object.entries(offering.integrations).map(([key, fact]) => [
+            `integrations/${key}`,
+            firstSource(fact),
+          ]),
+        ]),
+        customization: configuration.customization,
+        additionalOfferings,
+        additionalCoverage: Object.fromEntries(
+          additionalOfferings.map((analyzer) => [
+            analyzer.id,
+            {
+              coverage: {
+                languages: analyzer.languages,
+                languageScope: analyzer.languageScope,
+                languageRules: analyzer.languageRules,
+                integrations: analyzer.integrations,
+              },
+              source: firstSource(analyzer.languageNotes),
+            },
+          ]),
+        ),
+        analyzerDetails: additionalOfferings.length
+          ? [offering, ...additionalOfferings].map((analyzer) => ({
+              name: analyzer.name,
+              languages: analyzer.languages,
+              analysis: analyzer.facts.analysis.text,
+              note: analyzer.languageNotes.text,
+              source: firstSource(analyzer.languageNotes),
+            }))
+          : [],
+      };
+    });
+  });
+  const showName = new Set(configurations.map(({ name }) => name)).size > 1;
+  const showEdition = new Set(configurations.map(({ edition }) => edition)).size > 1;
+  return configurations.map((configuration) => ({
+    ...configuration,
+    subtitle: [showName && configuration.shortName, showEdition && configuration.edition]
+      .filter(Boolean)
+      .join(' · '),
+  }));
+});
+const allLanguages = [
+  ...new Set(
+    cards.flatMap(({ languages, additionalOfferings }) => [
+      ...languages,
+      ...additionalOfferings.flatMap(({ languages }) => languages),
+    ]),
+  ),
+].sort((left, right) => left.localeCompare(right, 'en'));
+const topLanguages = commonLanguages.filter((language) => allLanguages.includes(language));
+const questions = matchingQuestions([
+  ...topLanguages,
+  ...allLanguages.filter((language) => !topLanguages.includes(language)),
+]);
+const candidates: Candidate[] = cards.map((card) => {
+  const note = card.languageNote;
+  const customization = Object.entries(card.customization ?? {}).map(
+    ([key, { status, note, source, cardNote }]) => [key, { status, text: note, source, cardNote }],
+  );
+  return {
+    key: card.key,
+    routes: card.routes,
+    coverage: {
+      languages: card.languages,
+      languageScope: card.languageScope,
+      languageRules: note
+        ? [{ languages: card.languages, status: 'unverified', note }]
+        : card.languageRules,
+      integrations: card.integrations,
+    },
+    capabilities: { ...card.capabilities, ...Object.fromEntries(customization) },
+    languageNotes: card.languageNotes.text,
+    languageSource: card.languageSource,
+    referenceUrls: card.referenceUrls,
+    additionalCoverage: card.additionalOfferings.length ? card.additionalCoverage : undefined,
+  };
+});
+const groups = {
+  matches: '条件に合う候補',
+  review: '追加確認が必要な候補',
+  mismatch: '条件が合わない構成',
+};
+const deliveries = Object.keys(deliveryLabels) as Delivery[];
+const deliveryDescriptions: Record<Delivery, string> = {
+  standalone:
+    '手元のPCやGitHub ActionsなどのCIで、解析からログやファイルへの結果出力まで完結できます。',
+  'self-hosted': '解析や結果管理に使う仕組みを、自社の環境で運用します。',
+  saas: 'サービス提供元の環境で解析し、サービス上で結果を確認します。',
+  hybrid:
+    '自社環境やCIで解析し、連携先のサービスで結果を管理するなど、役割を複数の環境に分けます。',
+};
+---
+
+<SiteLayout
+  title="SAST導入診断"
+  description="言語、実行方法、データの扱いなどを選び、公開資料に基づいてSASTの導入候補を確認できます。"
+>
+  <div
+    class="container matching-page"
+    data-matching
+    data-candidates={JSON.stringify(candidates)}
+    data-questions={JSON.stringify(questions)}
+  >
+    <h1>SAST導入診断</h1>
+    <noscript>
+      <p class="matching-no-script">診断を利用するにはJavaScriptを有効にしてください。</p>
+    </noscript>
+
+    <form class="matching-form" data-matching-form hidden>
+      <div class="matching-progress">
+        <label for="matching-progress">
+          質問 <span data-step-number>1</span> / <span data-step-total>{questions.length}</span>
+        </label>
+        <progress id="matching-progress" max={questions.length} value="1"></progress>
+      </div>
+
+      <div class="matching-steps">
+        {questions.map((question, index) => (
+          <section
+            class="matching-step"
+            data-step={question.id}
+            hidden={index !== 0}
+            inert={index !== 0}
+            aria-labelledby={`question-${question.id}`}
+          >
+            <h2 id={`question-${question.id}`} tabindex="-1">
+              {question.title}
+            </h2>
+            <fieldset>
+              <legend class="matching-visually-hidden">{question.title}</legend>
+              <div
+                class:list={[
+                  'matching-choices',
+                  { 'matching-language-choices': question.id === 'language' },
+                ]}
+              >
+                {question.choices
+                  .slice(0, question.id === 'language' ? topLanguages.length : undefined)
+                  .map((choice) => (
+                    <MatchingChoice
+                      choice={choice}
+                      name={question.id}
+                      single={question.mode === 'one'}
+                    />
+                  ))}
+              </div>
+              {question.id === 'language' && question.choices.length > topLanguages.length && (
+                <details class="matching-more-languages">
+                  <summary>その他の言語</summary>
+                  <div class="matching-choices matching-language-choices">
+                    {question.choices.slice(topLanguages.length).map((choice) => (
+                      <MatchingChoice choice={choice} name={question.id} />
+                    ))}
+                  </div>
+                </details>
+              )}
+            </fieldset>
+          </section>
+        ))}
+      </div>
+
+      <div class="matching-navigation">
+        <button class="button button-quiet" type="button" data-back hidden>
+          戻る
+        </button>
+        <button class="button matching-quiet" type="button" data-clear-choice hidden>
+          選択を解除
+        </button>
+        <button class="button button-primary" type="submit" data-next>
+          次へ
+        </button>
+      </div>
+    </form>
+
+    <section
+      class="matching-results"
+      data-matching-results
+      aria-labelledby="matching-results-title"
+      hidden
+    >
+      <div class="matching-results-header">
+        <h2 tabindex="-1" id="matching-results-title">
+          診断結果
+        </h2>
+        <div class="matching-results-actions">
+          <button type="button" class="button button-quiet" data-edit-answers>
+            回答を見直す
+          </button>
+          <button type="button" class="button matching-quiet" data-reset-answers>
+            最初からやり直す
+          </button>
+        </div>
+      </div>
+      <section
+        class="matching-recommendations"
+        data-recommendations
+        aria-labelledby="recommendation-title"
+        hidden
+      >
+        <h3 id="recommendation-title" data-recommendation-title></h3>
+        <p class="matching-empty" data-recommendation-empty hidden>
+          選んだ条件すべてに合う提供形態を確認できませんでした。候補ごとの判定理由を確認できます。
+        </p>
+        <div class="matching-recommendation-list" data-recommendation-list></div>
+      </section>
+      <ul class="matching-answers" data-answers aria-label="選んだ条件" hidden></ul>
+      {Object.entries(groups).map(([id, label]) =>
+        id === 'matches' ? (
+          <section class="matching-group" data-match-group={id} hidden>
+            <h3>
+              {label} <span class="matching-count" data-group-count></span>
+            </h3>
+            <div class="matching-cards" data-match-list></div>
+          </section>
+        ) : (
+          <details class="matching-group" data-match-group={id} open={id === 'review'} hidden>
+            <summary>
+              {label} <span class="matching-count" data-group-count></span>
+              <Icon name="chevron" size={16} />
+            </summary>
+            <div class="matching-cards" data-match-list></div>
+          </details>
+        ),
+      )}
+    </section>
+
+    <dialog
+      class="matching-detail-dialog"
+      data-match-dialog
+      aria-labelledby="matching-detail-title"
+      aria-describedby="matching-detail-configuration"
+    >
+      <div class="matching-detail-heading">
+        <h2 id="matching-detail-title" tabindex="-1" data-match-detail-title></h2>
+        <form method="dialog">
+          <button class="button icon-button" aria-label="詳細を閉じる">
+            <Icon name="close" />
+          </button>
+        </form>
+      </div>
+      <div class="matching-detail-body" data-match-detail-body></div>
+    </dialog>
+
+    {deliveries.map((delivery) => (
+      <template data-recommendation-card={delivery}>
+        <article class="matching-recommendation" data-recommended-delivery={delivery}>
+          <MatchingDeliveryDiagram delivery={delivery} />
+          <div>
+            <h4 data-recommendation-label>{deliveryLabels[delivery]}</h4>
+            <p>{deliveryDescriptions[delivery]}</p>
+          </div>
+        </article>
+      </template>
+    ))}
+
+    {cards.map((offering) => {
+      const name = [offering.name, offering.edition].filter(Boolean).join(' · ');
+      const offeringDeliveries = new Set(
+        offering.routes
+          .filter(
+            ({ evidence }) => evidence.status === 'supported' || evidence.status === 'conditional',
+          )
+          .map(({ delivery }) => delivery),
+      );
+      const priceRows = [
+        ...(offering.basePrice ? [{ ...offering.basePrice, heading: '基本料金' }] : []),
+        ...offering.pricing.map((price, index) => ({
+          ...price,
+          heading:
+            offering.basePrice && index === 0
+              ? '追加料金'
+              : price.plan === offering.edition
+                ? undefined
+                : price.plan,
+        })),
+      ];
+      const contractLinks = new Map<string, string>();
+      if (offering.contract) contractLinks.set(offering.contract, '契約・利用条件');
+      for (const id of new Set(priceRows.flatMap(({ sources }) => sources))) {
+        const source = offering.priceSources[id];
+        if (!contractLinks.has(source.url)) contractLinks.set(source.url, source.title);
+      }
+      if (offering.contractVariant) {
+        contractLinks.set(offering.contractVariant.href, offering.contractVariant.label);
+      }
+      return (
+        <template data-match-card={offering.key}>
+          <article class="matching-card" data-offering-key={offering.key}>
+            <div class="matching-card-heading">
+              <ToolLogo logo={offering.logo} />
+              <div class="matching-card-product">
+                <h4>{offering.product}</h4>
+                <div class="matching-card-configuration">
+                  {offeringDeliveries.size > 0 && (
+                    <ul class="matching-deliveries" aria-label="選べる提供形態">
+                      {[...offeringDeliveries].map((delivery) => (
+                        <li class="matching-delivery" data-route-delivery={delivery}>
+                          {deliveryLabels[delivery]}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {offering.subtitle && <p>{offering.subtitle}</p>}
+                </div>
+                <p
+                  class="matching-card-condition"
+                  id={`matching-card-condition-${offering.key}`}
+                  data-card-condition
+                  hidden
+                ></p>
+              </div>
+              <button
+                class="matching-card-open"
+                type="button"
+                data-open-match-detail
+                aria-haspopup="dialog"
+                aria-label={`${offering.product} ${name}の構成詳細を開く`}
+              >
+                <Icon name="chevron-right" />
+              </button>
+            </div>
+          </article>
+          <template data-match-detail>
+            <p class="matching-detail-configuration" id="matching-detail-configuration">
+              <span>{name}</span>
+              <span class="matching-delivery" data-detail-delivery hidden></span>
+            </p>
+            <section class="matching-detail-section">
+              <h3>実行環境とデータの送信</h3>
+              <ul class="matching-detail-checks" data-execution></ul>
+              <details class="matching-other-routes" data-other-routes hidden>
+                <summary>他の実行方法</summary>
+                <ul class="matching-detail-checks"></ul>
+              </details>
+            </section>
+            <section class="matching-detail-section">
+              <h3>対応言語</h3>
+              <ul class="matching-detail-checks" data-selected-languages hidden></ul>
+              <details class="matching-other-languages" data-detail-languages>
+                <summary>対応言語の一覧</summary>
+                {offering.analyzerDetails.length ? (
+                  <ul class="matching-detail-checks matching-analyzer-languages">
+                    {offering.analyzerDetails.map((analyzer) => (
+                      <li>
+                        <strong>{analyzer.name}</strong>
+                        <p>{analyzer.analysis}</p>
+                        <p>{analyzer.note}</p>
+                        <ul class="tag-list language-list">
+                          {analyzer.languages.map((language) => (
+                            <li class="tag" data-detail-language>
+                              {language}
+                            </li>
+                          ))}
+                        </ul>
+                        <a class="section-link" href={analyzer.source}>
+                          対応範囲・出典
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <>
+                    {offering.languages.length > 0 && (
+                      <ul class="tag-list language-list">
+                        {offering.languages.map((language) => (
+                          <li class="tag" data-detail-language>
+                            {language}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    <a class="section-link" href={offering.languageSource}>
+                      対応範囲・出典
+                    </a>
+                  </>
+                )}
+              </details>
+            </section>
+            <section class="matching-detail-section">
+              <h3>スキャンのタイミング</h3>
+              <ul class="matching-detail-checks" data-scan-facts></ul>
+            </section>
+            <section class="matching-detail-section">
+              <h3>スキャンの範囲</h3>
+              <ul class="matching-detail-checks" data-scan-scopes></ul>
+              {offering.relatedFeature && (
+                <ul class="matching-detail-checks">
+                  <li>
+                    <strong>{offering.relatedFeature.name}</strong>
+                    <p>{offering.relatedFeature.note}</p>
+                    <a class="section-link" href={offering.relatedFeature.href}>
+                      公式の利用条件
+                    </a>
+                  </li>
+                </ul>
+              )}
+            </section>
+            <section class="matching-detail-section">
+              <h3>解析結果の確認先</h3>
+              <ul class="matching-detail-checks" data-result-locations></ul>
+            </section>
+            <section class="matching-detail-section">
+              <h3>カスタマイズ</h3>
+              <ul class="matching-detail-checks" data-customization-facts></ul>
+            </section>
+            <section class="matching-detail-section matching-detail-pricing">
+              <h3>契約・料金</h3>
+              {priceRows.length > 0 && (
+                <ul class="matching-price-list">
+                  {priceRows.map(({ heading, label, text }) => (
+                    <li>
+                      <p class="matching-price-line">
+                        {heading && <span>{heading}</span>}
+                        <strong>{label}</strong>
+                      </p>
+                      {text && <p class="matching-price-note">{text}</p>}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {contractLinks.size > 0 && (
+                <ul class="source-links" aria-label="契約・料金の出典">
+                  {[...contractLinks].map(([url, label]) => (
+                    <li>
+                      <a href={url}>{label}</a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+            <div class="matching-detail-links">
+              <a class="section-link" href={offering.documentation} data-offering-link>
+                公式資料を見る
+              </a>
+            </div>
+          </template>
+        </template>
+      );
+    })}
+  </div>
+</SiteLayout>
+
+<script>
+  import '../lib/matching-browser';
+</script>

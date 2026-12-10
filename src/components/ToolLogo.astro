@@ -1,0 +1,14 @@
+---
+import { sitePath } from '../lib/site-path';
+
+interface Props {
+  logo: string;
+}
+
+const { logo } = Astro.props;
+const filenames: Record<string, string> = { blackduck: 'blackduck.webp', veracode: 'veracode.png' };
+---
+
+<span class="tool-logo" aria-hidden="true">
+  <img src={sitePath(`logos/${filenames[logo] ?? `${logo}.svg`}`)} alt="" width="24" height="24" />
+</span>

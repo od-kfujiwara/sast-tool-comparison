@@ -1,0 +1,303 @@
+name: 'SonarQube'
+vendor: 'SonarSource'
+logo: 'sonarqube'
+summary: 'コード品質とセキュリティを継続的に確認するプラットフォームです。Community BuildとSonarQube Server Developer Editionを掲載します。'
+verifiedOn: '2026-12-08'
+sources:
+  editions:
+    title: 'エディション間の機能比較'
+    url: 'https://docs.sonarsource.com/sonarqube-community-build/feature-comparison-table'
+  download:
+    title: 'エディション別の対応言語'
+    url: 'https://www.sonarsource.com/products/sonarqube/downloads/'
+  community:
+    title: 'Community Build製品情報'
+    url: 'https://www.sonarsource.com/open-source-editions/sonarqube-community-edition/'
+  server:
+    title: 'Serverの言語・料金・連携'
+    url: 'https://www.sonarsource.com/get-started/server/'
+  pricing:
+    title: 'SonarQube Serverの価格'
+    url: 'https://www.sonarsource.com/plans-and-pricing/sonarqube/'
+  suffix:
+    title: '言語ごとのファイル拡張子設定'
+    url: 'https://docs.sonarsource.com/sonarqube-community-build/project-administration/adjusting-analysis/setting-analysis-scope/excluding-based-on-file-extension'
+  php:
+    title: 'Community BuildのPHP対応'
+    url: 'https://docs.sonarsource.com/sonarqube-community-build/analyzing-source-code/languages/php-analysis'
+  rules:
+    title: 'Serverのセキュリティルール'
+    url: 'https://docs.sonarsource.com/sonarqube-server/quality-standards-administration/managing-rules/security-related-rules'
+  custom-rules:
+    title: '独自のコード解析ルールの追加'
+    url: 'https://docs.sonarsource.com/sonarqube-server/extension-guide/adding-coding-rules'
+offerings:
+  - id: 'community-build'
+    name: 'Community Build'
+    languages:
+      [
+        'Azure Resource Manager/Bicep',
+        'C#',
+        'CloudFormation',
+        'CSS',
+        'Dockerfile',
+        'Flex',
+        'Go',
+        'HTML',
+        'Java',
+        'JavaScript',
+        'Kotlin',
+        'Kubernetes/Helm',
+        'PHP',
+        'Python',
+        'R',
+        'Ruby',
+        'Rust',
+        'Scala',
+        'Terraform',
+        'TypeScript',
+        'VB.NET',
+        'XML',
+      ]
+    languageNotes:
+      text: 'ダウンロードページ掲載の言語・構成形式です。Community Buildの公式資料ではPHP 5.0–8.4が完全対応とされています。'
+      sources: ['download', 'php']
+    integrations:
+      jenkins:
+        coverage: supported
+        text: JenkinsからCommunity Buildのスキャナーを実行できます。
+        sources:
+          - community
+          - editions
+      actions:
+        coverage: supported
+        text: GitHub Actionsからメインブランチの解析を実行できます。
+        sources:
+          - community
+          - editions
+      gitlab:
+        coverage: supported
+        text: GitLab CI/CDでメインブランチのスキャナーを実行できます。
+        sources:
+          - community
+          - editions
+      cli:
+        coverage: supported
+        text: 対象プロジェクト用のSonarScannerを使います。
+        sources:
+          - community
+          - php
+    pricing:
+      - models:
+          - free-private
+        label: 無料
+        text: 非公開ソースにも利用できる無料版です。サーバーや運用にかかる費用を見込みます。
+        sources:
+          - community
+    facts:
+      analysis:
+        text: 'コード品質の問題、基本的な脆弱性、手動で確認するSecurity Hotspotを検出します。インジェクション検出用のデータフロー解析はServerなどの有償構成で利用できます。'
+        sources: ['download', 'editions']
+      delivery:
+        text: セルフホスト（SonarQube Community Build）。
+        sources: ['download']
+      workflow:
+        text: 'スキャナーをJenkinsなどから実行できます。Community Buildのブランチ解析はメインブランチが対象です。'
+        sources: ['community', 'editions']
+      customization:
+        text: '言語ごとの拡張子を設定できます。独自拡張子を追加した場合は、解析ログと結果で取り込みを確認します。'
+        sources: ['suffix', 'php']
+      operations:
+        text: 'ダッシュボードで課題を確認し、品質プロファイルと品質ゲートを設定できます。'
+        sources: ['community', 'editions']
+      eligibility:
+        summary: セルフホスト
+        text: Community Buildの無料・セルフホスト構成が対象です。
+        sources:
+          - community
+          - editions
+    versions:
+      PHP:
+        text: Community BuildではPHP 5.0–8.4が完全対応とされています。
+        ranges:
+          - from: '5.0'
+            through: '8.4'
+    capabilities:
+      fullScan:
+        status: supported
+        text: メインブランチの全体解析を実行できます。
+        sources:
+          - community
+          - editions
+      prScan:
+        status: unsupported
+        text: Community Buildのエディション表ではPR解析は提供外です。
+        sources:
+          - editions
+      crossFile:
+        status: unsupported
+        text: インジェクション検出用のデータフロー解析はCommunity Buildの対象外です。
+        sources:
+          - editions
+      customExtensions:
+        status: supported
+        text: スキャナーの言語設定で解析するファイル拡張子を指定できます。
+        sources:
+          - suffix
+      customRules:
+        status: conditional
+        text: PHPなど対象言語の追加ルールは、対応APIを使ってプラグインを作成し、サーバーに導入する必要があります。
+        cardNote: 独自ルールの追加には対象言語のプラグインが必要
+        sources:
+          - php
+      findingManagement:
+        status: supported
+        text: ダッシュボードで課題を確認し、品質ゲートを設定できます。
+        sources:
+          - community
+          - editions
+  - id: 'server-developer'
+    name: 'Server'
+    languages:
+      [
+        'Azure Resource Manager/Bicep',
+        'C#',
+        'CloudFormation',
+        'CSS',
+        'Dockerfile',
+        'Flex',
+        'Go',
+        'HTML',
+        'Java',
+        'JavaScript',
+        'Kotlin',
+        'Kubernetes/Helm',
+        'PHP',
+        'Python',
+        'R',
+        'Ruby',
+        'Rust',
+        'Scala',
+        'Terraform',
+        'TypeScript',
+        'VB.NET',
+        'XML',
+        'ABAP',
+        'Ansible',
+        'Azure Pipelines',
+        'C',
+        'C++',
+        'Dart',
+        'GitHub Actions',
+        'Groovy',
+        'JSON',
+        'Jupyter Notebooks',
+        'Objective-C',
+        'PL/SQL',
+        'PostgreSQL',
+        'PowerShell',
+        'Shell',
+        'Swift',
+        'T-SQL',
+        'YAML',
+      ]
+    languageNotes:
+      text: 'Developer Editionで掲載されている言語・形式です。インジェクション検出の対象言語は、エディションのダウンロードページで確認できます。'
+      sources: ['server', 'download']
+    integrations:
+      github:
+        coverage: supported
+        text: GitHubリポジトリのブランチやPRの結果を連携できます。
+        sources:
+          - server
+          - editions
+      jenkins:
+        coverage: supported
+        text: JenkinsからServerのスキャナーを実行できます。
+        sources:
+          - server
+          - pricing
+      actions:
+        coverage: supported
+        text: GitHub Actionsからスキャナーを実行できます。
+        sources:
+          - server
+          - pricing
+      gitlab:
+        coverage: supported
+        text: GitLab CI/CDからスキャナーを実行できます。
+        sources:
+          - server
+          - pricing
+      cli:
+        coverage: supported
+        text: 対象プロジェクト用のSonarScannerを使います。
+        sources:
+          - server
+          - pricing
+    pricing:
+      - models:
+          - quote
+        label: 要見積もり
+        text: 解析対象のLOC上限に応じてインスタンスごとに年間契約で課金されます。
+        sources:
+          - server
+          - pricing
+    facts:
+      analysis:
+        text: '対応言語でインジェクションのデータフロー解析を実行し、品質の問題も同じ画面で確認できます。'
+        sources: ['download', 'rules']
+      delivery:
+        text: セルフホスト（SonarQube Server）。
+        sources: ['server']
+      workflow:
+        text: 'JenkinsなどのCIと連携できます。Developer Editionはブランチやプルリクエストの解析にも対応します。'
+        sources: ['server', 'editions']
+      customization:
+        text: '独自フレームワークの入力源などをセキュリティエンジンへ追加する設定はEnterprise Edition以上に掲載されています。'
+        sources: ['editions', 'rules']
+      operations:
+        text: 'サーバー上で解析結果を管理し、品質ゲートに利用できます。日本語窓口や応答条件は契約時に確認します。'
+        sources: ['server', 'editions']
+      eligibility:
+        text: SonarQube ServerのDeveloper Editionが対象です。上位エディション限定の機能は各項目に条件を記載しています。
+        sources:
+          - pricing
+          - editions
+    capabilities:
+      fullScan:
+        status: supported
+        text: 解析対象に指定したプロジェクトをスキャンできます。
+        sources:
+          - server
+          - pricing
+      prScan:
+        status: supported
+        text: Developer EditionでブランチとPRを解析できます。
+        sources:
+          - editions
+          - pricing
+      crossFile:
+        status: conditional
+        text: 対応言語で関数間・ファイル間のデータフローを追跡します。
+        sources:
+          - pricing
+          - rules
+      customExtensions:
+        status: supported
+        text: 言語設定で解析するファイル拡張子を指定できます。
+        sources:
+          - suffix
+      customRules:
+        status: conditional
+        text: 独自ルールの追加方法は言語依存です。Java APIでの拡張にはプラグインの作成・導入が必要で、XPathルールはXMLが対象です。
+        cardNote: 独自ルールの追加方法は言語によって異なる
+        sources:
+          - custom-rules
+      findingManagement:
+        status: supported
+        text: サーバー上で課題を管理し、PR結果や品質ゲートに利用できます。
+        sources:
+          - server
+          - pricing
+    edition: Developer Edition

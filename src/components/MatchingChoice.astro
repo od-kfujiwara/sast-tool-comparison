@@ -1,0 +1,16 @@
+---
+import type { Choice } from '../lib/matching-options';
+import MatchingChoiceDiagram from './MatchingChoiceDiagram.astro';
+interface Props {
+  choice: Choice;
+  name: string;
+  single?: boolean;
+}
+const { choice, name, single = false } = Astro.props;
+---
+
+<label class:list={['matching-choice', { 'matching-choice-illustrated': name !== 'language' }]}>
+  {name !== 'language' && <MatchingChoiceDiagram name={choice.id} />}
+  <input type={single ? 'radio' : 'checkbox'} name={name} value={choice.id} />
+  <strong>{choice.label}</strong>
+</label>

@@ -1,0 +1,167 @@
+name: 'Fortify'
+vendor: 'OpenText'
+logo: 'opentext'
+summary: 'OpenTextのSAST製品群です。スキャナーを導入する構成とホスト型サービスがあり、結果の一元管理やパイプラインでの検査に利用できます。'
+verifiedOn: '2026-12-08'
+sources:
+  product:
+    title: 'OpenText Fortify SAST製品情報'
+    url: 'https://www.opentext.com/products/static-application-security-testing'
+  sheet:
+    title: '機能・対応言語データシート'
+    url: 'https://www.opentext.com/en/media/data-sheet/opentext-fortify-sast-ds-en.pdf'
+  versions:
+    title: 'Fortify SAST 26.4の言語互換性'
+    url: 'https://www.microfocus.com/documentation/fortify-static-code-analyzer-and-tools/2640/sast-ugd-html-26.4.0/a4ad5abf950e_sca_supportedlangs.html'
+  config:
+    title: '拡張子設定の例（SCA 21.1）'
+    url: 'https://www.microfocus.com/documentation/fortify-static-code-analyzer-and-tools/2110/SCA_Guide_21.1.0.pdf#page=186'
+  jenkins:
+    title: 'Fortify公式Jenkinsプラグイン'
+    url: 'https://plugins.jenkins.io/fortify/'
+offerings:
+  - id: 'fortify-sast'
+    name: 'Fortify SAST'
+    languages:
+      [
+        'ABAP',
+        'ActionScript',
+        'Apex',
+        'ASP',
+        'Bicep',
+        'C',
+        'C++',
+        'C#',
+        'COBOL',
+        'ColdFusion',
+        'Dart',
+        'Dockerfile',
+        'Flex',
+        'Go',
+        'HCL',
+        'HTML',
+        'Java',
+        'JavaScript',
+        'JSON',
+        'JSP',
+        'Kotlin',
+        'Objective-C',
+        'Objective-C++',
+        'PHP',
+        'PL/SQL',
+        'Python',
+        'Ruby',
+        'Scala',
+        'Solidity',
+        'Swift',
+        'T-SQL',
+        'TypeScript',
+        'VB.NET',
+        'VB6',
+        'VBScript',
+        'XML',
+        'YAML',
+      ]
+    languageNotes:
+      text: '26.4の互換性表を掲載しています。検証済み範囲はPHP 7.3–8.5、Python 2.6–3.14です。COBOLとRubyなど、AI解析の対応条件は方式別に確認できます。'
+      sources: ['versions']
+    integrations:
+      github:
+        coverage: unverified
+        text: 提供形態によってリポジトリと結果の連携方法が異なります。
+        sources:
+          - product
+          - sheet
+      actions:
+        coverage: unverified
+        text: GitHub Actions連携が案内されています。版・言語ごとの構成を確認します。
+        sources:
+          - product
+          - versions
+      jenkins:
+        coverage: supported
+        text: 公式プラグインでスキャナーを起動し、解析結果をSoftware Security Centerに送信できます。
+        sources:
+          - jenkins
+          - versions
+      gitlab:
+        coverage: unverified
+        text: GitLab CI/CD連携が案内されています。版・言語ごとの構成を確認します。
+        sources:
+          - product
+          - versions
+    pricing:
+      - models:
+          - quote
+        label: 要問い合わせ
+        text: 提供形態と利用機能に応じて販売窓口へ問い合わせます。
+        sources:
+          - product
+    facts:
+      analysis:
+        text: 'ソースコードやビルド成果物を静的に解析し、検出結果をCWEなどと関連付けて管理できます。'
+        sources: ['product', 'sheet']
+      delivery:
+        text: セルフホスト、専用ホスティング、SaaS（Fortify on Demand）。
+        sources: ['product']
+      workflow:
+        text: 'GitHub、GitHub Actions、GitLab CI、Jenkinsとの連携が案内されています。採用する提供形態に対応した連携方式を確認します。'
+        sources: ['product', 'sheet']
+      customization:
+        text: 'Static Code Analyzerの資料には、ファイル拡張子をPHPなどの解析言語に割り当てる設定例があります。対象の製品版で設定の適用範囲を確認します。'
+        sources: ['config', 'versions']
+      operations:
+        text: '監査向けレポートとポリシーによる管理機能があります。日本語の問い合わせ対応は契約時に確認します。'
+        sources: ['product']
+      eligibility:
+        summary: セルフホスト／専用ホスティング／Fortify on Demand
+        text: Fortify SASTが対象です。セルフホスト、専用ホスティング、Fortify on Demandの契約によって利用範囲が異なります。
+        sources:
+          - product
+    versions:
+      PHP:
+        text: Fortify SAST 26.4で検証済みのPHPは7.3–8.5。
+        ranges:
+          - from: '7.3'
+            through: '8.5'
+      Python:
+        text: Fortify SAST 26.4で検証済みのPythonは2.6–3.14。
+        ranges:
+          - from: '2.6'
+            through: '3.14'
+    capabilities:
+      fullScan:
+        status: supported
+        text: 既存アプリのソースやビルド成果物を解析できます。
+        sources:
+          - product
+          - sheet
+      prScan:
+        status: conditional
+        text: CI連携があり、PRで起動する条件や結果の表示は提供形態に応じて設定します。
+        sources:
+          - product
+          - sheet
+      crossFile:
+        status: conditional
+        text: データフロー解析を利用できます。対応範囲は言語と版によります。
+        sources:
+          - sheet
+          - versions
+      customExtensions:
+        status: conditional
+        text: セルフホスト版の設定例では、拡張子を解析言語に割り当てられます。この設定は採用するスキャナーの版で確認してください。
+        cardNote: 独自拡張子の設定可否はスキャナーの版による
+        sources:
+          - config
+      customRules:
+        status: unverified
+        text: 標準ルールパックが提供されます。独自ルールの契約や対象言語は確認が必要です。
+        sources:
+          - sheet
+          - versions
+      findingManagement:
+        status: supported
+        text: ダッシュボード、ポリシーに基づく結果管理とレポートを案内しています。
+        sources:
+          - product

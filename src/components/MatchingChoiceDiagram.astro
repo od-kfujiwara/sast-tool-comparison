@@ -1,0 +1,429 @@
+---
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+const part = (id: string) => `#diagram-${name}-${id}`;
+const arrow = `url(${part('arrow')})`;
+const transfer = name === 'code' || name === 'findings' || name === 'none';
+const codeTop = name === 'code' ? 76 : 59;
+---
+
+<svg
+  class="matching-diagram"
+  viewBox="0 0 216 160"
+  width="216"
+  height="160"
+  aria-hidden="true"
+  focusable="false"
+>
+  <defs>
+    <marker
+      id={part('arrow').slice(1)}
+      viewBox="0 0 8 8"
+      refX="7"
+      refY="4"
+      markerWidth="6"
+      markerHeight="6"
+      orient="auto"
+    >
+      <path d="m2 1 4 3-4 3" class="diagram-link" />
+    </marker>
+    <g id={part('cloud').slice(1)}>
+      <path class="diagram-panel" d="M16 39a12 12 0 0 1-2-24 17 17 0 0 1 31-4 14 14 0 1 1 7 28Z" />
+    </g>
+    <g id={part('branch').slice(1)}>
+      <path class="diagram-link" d="M0 12V-8m0 13c0-7 10-3 10-12" />
+      <circle class="diagram-active" r="2.5" cy="-8" />
+      <circle class="diagram-active" r="2.5" cy="12" />
+      <circle class="diagram-active" r="2.5" cx="10" cy="-8" />
+    </g>
+  </defs>
+
+  {(name === 'full' || name === 'diff') && (
+    <g>
+      <rect class="diagram-panel" x="14" y="16" width="188" height="128" rx="7" />
+      <path class="diagram-wire" d="M14 44h188" />
+      {name === 'full' ? (
+        <>
+          <path class="diagram-icon" d="M27 28h6l3 3h7v8H27Z" />
+          <text x="50" y="35" class="diagram-label">
+            リポジトリ
+          </text>
+          <rect class="diagram-active" x="26" y="54" width="164" height="77" rx="4" />
+          <path class="diagram-link" d="M37 69v47m0-46h6m-6 23h6m-6 23h6" />
+          <path
+            class="diagram-icon"
+            d="M47 63h5l3 3h6v10H47Zm0 23h5l3 3h6v10H47Zm0 23h8l6 6v8H47Zm8 0v6h6"
+          />
+          <g class="diagram-mono diagram-accent-text">
+            <text x="70" y="73">
+              src/
+            </text>
+            <text x="70" y="96">
+              tests/
+            </text>
+            <text x="70" y="119">
+              config.yml
+            </text>
+          </g>
+          <path class="diagram-link" d="m166 70 3 3 6-6m-9 26 3 3 6-6m-9 26 3 3 6-6" />
+        </>
+      ) : (
+        <>
+          <use href={part('branch')} transform="translate(31 31) scale(.7)" />
+          <text x="50" y="35" class="diagram-label">
+            コードの変更
+          </text>
+          <text x="28" y="63" class="diagram-mono">
+            app.php
+          </text>
+          <rect class="diagram-active" x="26" y="85" width="164" height="29" rx="4" />
+          <path class="diagram-wire" d="M50 85v29m-24-14h164" />
+          <path class="diagram-lines" d="M59 75h92m-92 50h104" />
+          <path class="diagram-link" d="M34 93h8m-8 14h8m-4-4v8" />
+          <path class="diagram-lines" d="M59 93h67m-67 14h95" />
+        </>
+      )}
+    </g>
+  )}
+
+  {name === 'push-or-pull' && (
+    <g>
+      <rect class="diagram-panel" x="12" y="24" width="116" height="112" rx="7" />
+      <text x="25" y="42" class="diagram-label">
+        GitHub リポジトリ
+      </text>
+      <path class="diagram-wire" d="M12 51h116" />
+
+      <rect class="diagram-inset" x="23" y="60" width="92" height="27" rx="4" />
+      <path class="diagram-icon" d="M31 78h12m-6-4V65m-4 4 4-4 4 4" />
+      <text x="54" y="77" class="diagram-mono">
+        Push
+      </text>
+
+      <rect class="diagram-inset" x="23" y="98" width="92" height="27" rx="4" />
+      <use href={part('branch')} transform="translate(35 111) scale(.64)" />
+      <text x="50" y="115" class="diagram-small">
+        Pull request
+      </text>
+
+      <path class="diagram-link" d="M115 74h22v18m-22 19h22V92" />
+      <path class="diagram-link" d="M137 92h13" marker-end={arrow} />
+      <rect class="diagram-active" x="154" y="72" width="49" height="40" rx="6" />
+      <path class="diagram-link" d="M169 86v-4h18v10h-18v-3m-4-2h25" />
+      <text x="178" y="105" class="diagram-small diagram-accent-text" text-anchor="middle">
+        スキャン
+      </text>
+    </g>
+  )}
+
+  {name === 'schedule' && (
+    <g>
+      <rect class="diagram-panel" x="19" y="21" width="115" height="109" rx="7" />
+      <path class="diagram-wire" d="M19 46h115" />
+      <path class="diagram-icon" d="M43 16v10m66-10v10" />
+      <text x="30" y="38" class="diagram-label">
+        毎週月曜
+      </text>
+      <g class="diagram-markers">
+        <path d="M61 63h2m24 0h2m24 0h2M61 85h2m24 0h2m24 0h2M61 107h2m24 0h2m24 0h2" />
+      </g>
+      <circle class="diagram-active" cx="39" cy="63" r="6" />
+      <circle class="diagram-active" cx="39" cy="85" r="6" />
+      <circle class="diagram-active" cx="39" cy="107" r="6" />
+      <path
+        class="diagram-link"
+        d="m37 63 1.5 1.5 3-3m-4.5 23.5 1.5 1.5 3-3m-4.5 23.5 1.5 1.5 3-3"
+      />
+      <path class="diagram-link" d="M139 85h16" marker-end={arrow} />
+      <circle class="diagram-active" cx="178" cy="85" r="19" />
+      <path class="diagram-link" d="M178 75v11l6 3" />
+      <text x="178" y="120" text-anchor="middle" class="diagram-mono">
+        09:00
+      </text>
+    </g>
+  )}
+
+  {name === 'manual' && (
+    <g>
+      <rect class="diagram-panel" x="20" y="25" width="176" height="110" rx="7" />
+      <text x="33" y="43" class="diagram-label">
+        ワークフロー
+      </text>
+      <path class="diagram-wire" d="M20 53h176" />
+      <text x="34" y="73" class="diagram-mono">
+        SAST scan
+      </text>
+      <path class="diagram-lines" d="M35 84h55m-55 9h39" />
+      <rect class="diagram-active" x="108" y="75" width="75" height="25" rx="5" />
+      <path class="diagram-link" d="m118 83 6 4.5-6 4.5Z" />
+      <text x="132" y="91" class="diagram-label diagram-accent-text">
+        実行する
+      </text>
+      <path class="diagram-cursor" d="m161 94 17 15-8 1-3 7Z" />
+      <path class="diagram-lines" d="M34 117h33m11 0h27" />
+    </g>
+  )}
+
+  {name === 'vscode-live' && (
+    <g>
+      <rect class="diagram-panel" x="11" y="16" width="194" height="128" rx="7" />
+      <path class="diagram-wire" d="M11 36h194M55 36v108" />
+      <text x="24" y="30" class="diagram-label">
+        VS Code
+      </text>
+      <text x="66" y="52" class="diagram-mono">
+        app.ts
+      </text>
+      <path class="diagram-wire" d="M55 58h150" />
+      <path
+        class="diagram-lines"
+        d="M21 52h22m-18 12h17m-17 11h19m-19 11h12M65 70h6m-6 13h6m-6 13h6m7-26h92m-92 26h45"
+      />
+      <rect class="diagram-active" x="76" y="77" width="117" height="14" rx="3" />
+      <text x="82" y="87" class="diagram-mono diagram-accent-text">
+        query(input)
+      </text>
+      <path class="diagram-link" d="m112 90 2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1" />
+      <rect class="diagram-inset" x="86" y="105" width="106" height="25" rx="4" />
+      <path class="diagram-icon" d="m97 112 5 10H92Z" />
+      <text x="108" y="121" class="diagram-small">
+        入力値を確認
+      </text>
+    </g>
+  )}
+
+  {name === 'pr-report' && (
+    <g>
+      <rect class="diagram-panel" x="13" y="14" width="190" height="132" rx="7" />
+      <path class="diagram-wire" d="M13 37h190M13 56h190" />
+      <use href={part('branch')} transform="translate(28 25) scale(.55)" />
+      <text x="41" y="29" class="diagram-label">
+        Pull request
+      </text>
+      <rect class="diagram-active" x="149" y="20" width="42" height="12" rx="6" />
+      <text x="170" y="29" text-anchor="middle" class="diagram-small diagram-accent-text">
+        Open
+      </text>
+      <text x="24" y="50" class="diagram-small diagram-accent-text">
+        会話
+      </text>
+      <text x="57" y="50" class="diagram-small">
+        チェック
+      </text>
+      <text x="105" y="50" class="diagram-small">
+        変更ファイル
+      </text>
+      <path class="diagram-link" d="M22 56h23" />
+      <path class="diagram-wire" d="M35 65v62" />
+      <circle class="diagram-panel" cx="35" cy="127" r="3" />
+      <rect class="diagram-active" x="24" y="67" width="22" height="22" rx="6" />
+      <rect class="diagram-link" x="29" y="75" width="12" height="9" rx="2" />
+      <path class="diagram-link" d="M35 72v3m-3 4h.1m5.9 0h.1" />
+      <path
+        class="diagram-inset"
+        d="M59 66h127a6 6 0 0 1 6 6v51a6 6 0 0 1-6 6H59a5 5 0 0 1-5-5V84l-6-6 6-6a6 6 0 0 1 5-6Z"
+      />
+      <path class="diagram-wire" d="M54 88h138" />
+      <text x="63" y="81" class="diagram-label">
+        SAST
+      </text>
+      <rect class="diagram-panel" x="100" y="71" width="23" height="13" rx="6" />
+      <text x="111.5" y="81" text-anchor="middle" class="diagram-small">
+        bot
+      </text>
+      <circle class="diagram-link" cx="68" cy="101" r="4.5" />
+      <path class="diagram-link" d="M68 98.5V101m0 2h.1" />
+      <text x="78" y="104" class="diagram-label">
+        指摘が2件あります
+      </text>
+      <rect class="diagram-panel" x="63" y="111" width="80" height="12" rx="3" />
+      <text x="68" y="120" class="diagram-mono diagram-accent-text">
+        src/app.php
+      </text>
+    </g>
+  )}
+
+  {name === 'dashboard' && (
+    <g>
+      <rect class="diagram-panel" x="13" y="14" width="190" height="132" rx="7" />
+      <path class="diagram-wire" d="M13 37h190M40 37v109" />
+      <text x="24" y="29" class="diagram-label">
+        解析ダッシュボード
+      </text>
+      <rect class="diagram-inset" x="145" y="20" width="48" height="12" rx="3" />
+      <text x="150" y="29" class="diagram-small">
+        7日間
+      </text>
+      <path class="diagram-icon" d="m183 25 2 2 2-2" />
+      <rect class="diagram-active" x="20" y="45" width="14" height="14" rx="3" />
+      <path class="diagram-link" d="M23.5 48.5h7v7h-7Zm0 3.5h7M27 48.5v7" />
+      <path class="diagram-lines" d="M23 72h8m-8 3h8m-8 3h8M23 101v-9m4 9v-5m4 5V90" />
+      <rect class="diagram-active" x="48" y="45" width="39" height="39" rx="4" />
+      <text x="54" y="57" class="diagram-small">
+        未対応
+      </text>
+      <text x="54" y="77" class="diagram-count diagram-accent-text">
+        12
+      </text>
+      <rect class="diagram-inset" x="92" y="45" width="42" height="39" rx="4" />
+      <text x="96" y="57" class="diagram-small">
+        対応済
+      </text>
+      <text x="96" y="77" class="diagram-count">
+        8
+      </text>
+      <rect class="diagram-inset" x="139" y="45" width="54" height="39" rx="4" />
+      <text x="145" y="57" class="diagram-small">
+        検出推移
+      </text>
+      <path class="diagram-wire" d="M146 64v13h40m-40-6h40" />
+      <path class="diagram-link" d="m148 73 8-5 6 2 8-5 7 4 8-6" />
+      <rect class="diagram-panel" x="48" y="91" width="145" height="46" rx="4" />
+      <text x="56" y="102" class="diagram-small">
+        指摘一覧
+      </text>
+      <text x="155" y="102" class="diagram-small">
+        重要度
+      </text>
+      <path class="diagram-wire" d="M48 107h145m-145 15h145" />
+      <circle class="diagram-active" cx="58" cy="114" r="2" />
+      <text x="66" y="118" class="diagram-mono">
+        app.php
+      </text>
+      <rect class="diagram-active" x="154" y="109" width="29" height="11" rx="5.5" />
+      <text x="168.5" y="118" text-anchor="middle" class="diagram-small diagram-accent-text">
+        高
+      </text>
+      <circle class="diagram-panel" cx="58" cy="129" r="2" />
+      <text x="66" y="133" class="diagram-mono">
+        report.py
+      </text>
+      <rect class="diagram-inset" x="154" y="124" width="29" height="11" rx="5.5" />
+      <text x="168.5" y="133" text-anchor="middle" class="diagram-small">
+        中
+      </text>
+    </g>
+  )}
+
+  {name === 'rules' && (
+    <g>
+      <rect class="diagram-panel" x="14" y="14" width="188" height="57" rx="7" />
+      <path class="diagram-wire" d="M14 35h188" />
+      <text x="26" y="28" class="diagram-mono">
+        app.php
+      </text>
+      <rect class="diagram-inset" x="24" y="42" width="168" height="21" rx="4" />
+      <text x="31" y="56" class="diagram-mono">
+        error_log(...)
+      </text>
+      <path
+        class="diagram-link"
+        d="M31 60l3-1 3 1 3-1 3 1 3-1 3 1 3-1 3 1 3-1 3 1 3-1 3 1 3-1 3 1 3-1 3 1 3-1 3 1"
+      />
+      <text x="184" y="56" text-anchor="end" class="diagram-small">
+        組み込み関数
+      </text>
+      <path class="diagram-link" d="M46 71v15" marker-end={arrow} />
+      <text x="58" y="83" class="diagram-small">
+        独自ルールで検出
+      </text>
+      <rect class="diagram-active" x="14" y="89" width="188" height="57" rx="7" />
+      <path class="diagram-link" d="m31 101-5 10h10Zm0 4v2m0 2h.1" />
+      <text x="44" y="110" class="diagram-label">
+        社内ライブラリを使ってください
+      </text>
+      <rect class="diagram-panel" x="43" y="117" width="148" height="18" rx="4" />
+      <text x="51" y="130" class="diagram-mono diagram-accent-text">
+        AppLogger::error(...)
+      </text>
+    </g>
+  )}
+
+  {name === 'extensions' && (
+    <g>
+      <rect class="diagram-panel" x="13" y="25" width="95" height="110" rx="7" />
+      <text x="24" y="44" class="diagram-label">
+        ファイル
+      </text>
+      <path class="diagram-wire" d="M13 54h95" />
+      <text x="24" y="73" class="diagram-mono">
+        app.php
+      </text>
+      <rect class="diagram-active" x="22" y="83" width="76" height="23" rx="4" />
+      <text x="29" y="98" class="diagram-mono diagram-accent-text">
+        view.tplx
+      </text>
+      <path class="diagram-link" d="M101 95h21" marker-end={arrow} />
+      <rect class="diagram-panel" x="128" y="73" width="75" height="45" rx="5" />
+      <text x="165" y="92" class="diagram-label" text-anchor="middle">
+        PHPとして
+      </text>
+      <text x="165" y="107" class="diagram-label diagram-accent-text" text-anchor="middle">
+        解析
+      </text>
+    </g>
+  )}
+
+  {transfer && (
+    <g>
+      <rect class="diagram-boundary" x="10" y="31" width="99" height="106" rx="7" />
+      <text x="59" y="49" class="diagram-small" text-anchor="middle">
+        自社環境・GitHub
+      </text>
+      <rect
+        class:list={['diagram-panel', name === 'code' && 'diagram-active']}
+        x="21"
+        y={codeTop}
+        width="75"
+        height="25"
+        rx="4"
+      />
+      <text
+        x="58"
+        y={codeTop + 16}
+        class:list={['diagram-small', name === 'code' && 'diagram-accent-text']}
+        text-anchor="middle"
+      >
+        ソースコード
+      </text>
+      {name !== 'code' && (
+        <g>
+          <rect
+            class:list={['diagram-panel', name === 'findings' && 'diagram-active']}
+            x="21"
+            y="96"
+            width="75"
+            height="25"
+            rx="4"
+          />
+          <text
+            x="58"
+            y="112"
+            class:list={['diagram-small', name === 'findings' && 'diagram-accent-text']}
+            text-anchor="middle"
+          >
+            解析結果
+          </text>
+        </g>
+      )}
+      <use href={part('cloud')} x="139" y="66" />
+      <text x="172" y="119" class="diagram-label" text-anchor="middle">
+        外部サービス
+      </text>
+      <text x="172" y="132" class="diagram-small" text-anchor="middle">
+        GitHub以外
+      </text>
+      {name === 'code' && <path class="diagram-link" d="M99 89h41" marker-end={arrow} />}
+      {name === 'findings' && <path class="diagram-link" d="M99 108h28V94h13" marker-end={arrow} />}
+      {name === 'none' && (
+        <g>
+          <circle class="diagram-active" cx="109" cy="89" r="12" />
+          <path class="diagram-link" d="M103 89h12" />
+        </g>
+      )}
+    </g>
+  )}
+</svg>

@@ -1,0 +1,194 @@
+name: 'Veracode'
+vendor: 'Veracode'
+logo: 'veracode'
+summary: 'パッケージ化したアプリのStatic Analysisを提供します。継続管理用のUpload and Scanと、パイプライン向けのPipeline Scanがあります。'
+verifiedOn: '2026-12-08'
+sources:
+  overview:
+    title: 'Static Analysisの実行方式'
+    url: 'https://docs.veracode.com/r/c_static_overview'
+  languages:
+    title: 'Static Analysisの対応言語'
+    url: 'https://docs.veracode.com/r/r_supported_table'
+  pipeline:
+    title: 'Pipeline Scanの対応言語'
+    url: 'https://docs.veracode.com/r/Pipeline_Scan_Supported_Languages'
+  php:
+    title: 'PHPのパッケージ化と対象拡張子'
+    url: 'https://docs.veracode.com/r/compilation_php'
+  jenkins:
+    title: 'Veracode Jenkins Plugin'
+    url: 'https://docs.veracode.com/r/c_jenkins_config_plugin/'
+  github:
+    title: 'GitHub Workflow Integrationの対応範囲'
+    url: 'https://docs.veracode.com/r/GitHub_Workflow_Integration_for_Repo_Scanning'
+  sales:
+    title: '販売・サポート窓口'
+    url: 'https://www.veracode.com/contact-us/'
+offerings:
+  - id: 'static-analysis'
+    name: 'Static Analysis'
+    languages:
+      [
+        'Apex',
+        'C',
+        'C++',
+        'C#',
+        'COBOL',
+        'ColdFusion',
+        'Go',
+        'Groovy',
+        'Java',
+        'JavaScript',
+        'Kotlin',
+        'Objective-C',
+        'PHP',
+        'Python',
+        'RPG',
+        'Ruby',
+        'Scala',
+        'Swift',
+        'TypeScript',
+        'VB.NET',
+        'VB6',
+      ]
+    languageNotes:
+      text: '製品の対応表ではPHP 5.2–7.4と8.0–8.5に対応。Pipeline ScanやGitHub Workflow Integrationの構成ごとに対応範囲が異なります。'
+      sources: ['languages', 'pipeline', 'github']
+    integrations:
+      jenkins:
+        coverage: conditional
+        text: 公式プラグインのUpload and Scan。ソースや成果物のパッケージ条件があります。
+        sources:
+          - jenkins
+          - overview
+          - languages
+      actions:
+        coverage: unverified
+        text: 公式GitHub Workflow IntegrationのSAST対応表に基づく範囲です。
+        sources:
+          - github
+        languageRules:
+          - languages:
+              - PHP
+            status: unsupported
+            note: 既製ワークフローでの対応はSCAのみ。
+          - languages:
+              - C#
+              - VB.NET
+              - Go
+              - Java
+              - JavaScript
+              - Kotlin
+              - Python
+              - Ruby
+              - Scala
+              - TypeScript
+            status: conditional
+            note: ワークフロー固有のランタイム・パッケージ条件があります。
+      cli:
+        coverage: unverified
+        text: Pipeline Scanの対応言語とパッケージ条件を確認します。
+        sources:
+          - pipeline
+          - overview
+        versions:
+          PHP:
+            text: Pipeline Scanの対応言語表はPHPのバージョンについてStatic Analysisの対応表を参照しています。
+            ranges:
+              - from: '5.2'
+                through: '7.4'
+              - from: '8.0'
+                through: '8.5'
+        languageRules:
+          - languages:
+              - Apex
+              - C
+              - C++
+              - C#
+              - COBOL
+              - ColdFusion
+              - Go
+              - Groovy
+              - Java
+              - JavaScript
+              - Kotlin
+              - Objective-C
+              - PHP
+              - Python
+              - Ruby
+              - Scala
+              - Swift
+              - TypeScript
+              - VB.NET
+            status: conditional
+            note: Pipeline Scan対象。解析用のパッケージが必要です。
+    pricing:
+      - models:
+          - quote
+        label: 要問い合わせ
+        text: 販売窓口で対象アプリケーション、スキャン方式、契約範囲を確認します。
+        sources:
+          - sales
+    facts:
+      analysis:
+        text: 'アップロードした成果物から制御とデータの流れをモデル化し、脆弱性のパターンを検出します。入力の形式は言語によって異なります。'
+        sources: ['overview']
+      delivery:
+        text: SaaS（Veracode）。
+        sources: ['overview']
+      workflow:
+        text: 'Upload and Scanはプラットフォームで管理するスキャン、Pipeline ScanはCI内の検査に使います。Jenkinsプラグインで自動化できます。PHPのSASTは既製のGitHub Workflow Integrationでは対象外です。'
+        sources: ['overview', 'jenkins', 'github', 'pipeline']
+      customization:
+        text: 'PHP解析は公開仕様に列挙された拡張子に限って事前コンパイルします。独自拡張子がある場合は、アップロード時のパッケージ条件を確認します。'
+        sources: ['php']
+      operations:
+        text: 'スキャン結果を継続管理する場合はUpload and Scanを選択できます。日本語の問い合わせ対応は契約時に確認します。'
+        sources: ['overview', 'sales']
+      eligibility:
+        summary: Static Analysisの契約
+        text: Static Analysisの契約が対象です。Upload and ScanとPipeline Scanで対応言語や結果管理の範囲が異なります。
+        sources:
+          - overview
+          - pipeline
+    versions:
+      PHP:
+        text: Static AnalysisのPHP対応範囲は5.2–7.4と8.0–8.5。
+        ranges:
+          - from: '5.2'
+            through: '7.4'
+          - from: '8.0'
+            through: '8.5'
+    capabilities:
+      fullScan:
+        status: conditional
+        text: Upload and Scanでパッケージ化した既存アプリを検査できます。
+        sources:
+          - overview
+      prScan:
+        status: conditional
+        text: GitHub Workflow IntegrationのPipeline Scanは言語・パッケージ条件があります。
+        sources:
+          - github
+      crossFile:
+        status: unverified
+        text: 対象言語とスキャン方式ごとのファイル間データフローの範囲を確認します。
+        sources:
+          - overview
+          - languages
+      customExtensions:
+        status: unverified
+        text: PHPでは公式資料が指定する拡張子を事前コンパイルします。独自拡張子がある場合はパッケージ条件を確認します。
+        sources:
+          - php
+      customRules:
+        status: unverified
+        text: 公開資料にある対応フレームワークを参照し、独自処理を追加定義できるか確認します。
+        sources:
+          - php
+      findingManagement:
+        status: supported
+        text: Upload and Scanの結果はプラットフォームで管理します。Pipeline Scanではジョブ内で結果を確認します。
+        sources:
+          - overview

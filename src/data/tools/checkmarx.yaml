@@ -1,0 +1,165 @@
+name: 'Checkmarx One'
+vendor: 'Checkmarx'
+logo: 'checkmarx'
+summary: 'CIやリポジトリと連携できるAppSecプラットフォームです。ここではCheckmarx OneのSASTスキャナーを掲載します。'
+verifiedOn: '2026-12-08'
+sources:
+  languages:
+    title: 'SASTスキャナーの対応言語・拡張子'
+    url: 'https://docs.checkmarx.com/en/34965-149060-sast-scanner---supported-languages-and-frameworks.html'
+  jenkins:
+    title: 'Checkmarx One Jenkinsプラグイン'
+    url: 'https://docs.checkmarx.com/en/34965-68685-checkmarx-one-jenkins-plugin.html'
+  actions:
+    title: 'Checkmarx One GitHub Action'
+    url: 'https://github.com/Checkmarx/ast-github-action'
+  github-app:
+    title: 'Checkmarx One GitHub App'
+    url: 'https://docs.checkmarx.com/en/34965-466709-code-repository-integration-using-github-app.html'
+  queries:
+    title: 'SAST Query Editor'
+    url: 'https://docs.checkmarx.com/en/34965-123869-query-editor.html'
+  params:
+    title: 'SASTの解析設定'
+    url: 'https://docs.checkmarx.com/en/34965-324305-sast-scanner-parameters.html'
+  scanner:
+    title: 'Checkmarx SAST Scanner'
+    url: 'https://docs.checkmarx.com/en/34965-324470-sast-scanner.html'
+  deployment:
+    title: 'Checkmarx One Scanners'
+    url: 'https://docs.checkmarx.com/en/34965-322308-checkmarx-one-scanners.html'
+  sales:
+    title: '価格・導入の問い合わせ'
+    url: 'https://checkmarx.com/contact/'
+  support:
+    title: 'サポート窓口'
+    url: 'https://docs.checkmarx.com/en/34965-131495-support.html'
+  japanese:
+    title: 'サービスパッケージの日本語資料'
+    url: 'https://checkmarx.com/wp-content/uploads/2023/04/application_security_platform_service_packages_japanese.pdf'
+offerings:
+  - id: 'one-sast'
+    name: 'SAST Scanner'
+    languages:
+      [
+        'Apex',
+        'ASP',
+        'C',
+        'C++',
+        'C#',
+        'COBOL',
+        'Dart',
+        'Go',
+        'Groovy',
+        'HTML',
+        'Java',
+        'JavaScript',
+        'JSP',
+        'Kotlin',
+        'Lua',
+        'Perl',
+        'PHP',
+        'PL/SQL',
+        'Python',
+        'RPG',
+        'Ruby',
+        'Rust',
+        'Scala',
+        'SQL',
+        'TypeScript',
+        'VB.NET',
+        'VB6',
+        'VBScript',
+      ]
+    languageNotes:
+      text: '主要言語、関連言語、フレームワークの扱いはエンジンの言語表で確認できます。表ではPHPに対応する拡張子も公開されています。'
+      sources: ['languages']
+    integrations:
+      github:
+        coverage: supported
+        text: GitHub AppでSASTを有効にし、連携した対象リポジトリを解析できます。
+        sources: [github-app, languages]
+      jenkins:
+        coverage: supported
+        text: 公式JenkinsプラグインからCheckmarx OneのSASTスキャナーを実行します。
+        sources:
+          - jenkins
+          - params
+          - languages
+      actions:
+        coverage: supported
+        text: 公式GitHub ActionからCheckmarx OneのSASTスキャナーを実行します。
+        sources:
+          - actions
+          - params
+          - languages
+      cli:
+        coverage: supported
+        text: Checkmarx One CLIでコードをパッケージ化し、SASTスキャナーを呼び出します。
+        sources:
+          - jenkins
+          - params
+          - languages
+    pricing:
+      - models:
+          - quote
+        label: 要問い合わせ
+        text: 使用するスキャナーと対象範囲を指定して見積もりを依頼します。
+        sources:
+          - sales
+    facts:
+      analysis:
+        text: 'ソースの構造とデータの流れをグラフにし、クエリで問題を検出します。高速スキャンでは追跡する経路を絞ります。'
+        sources: ['scanner']
+      delivery:
+        text: SaaS（Checkmarx OneのSAST Scanner）。
+        sources: ['deployment']
+      workflow:
+        text: '公式JenkinsプラグインとGitHub Actionからスキャンを起動できます。'
+        sources: ['jenkins', 'actions']
+      customization:
+        text: 'ファイルを含めるフィルターがあります。独自拡張子にPHP解析器が適用されるかは、公開されている拡張子一覧と実機で確認します。'
+        sources: ['languages', 'params']
+      operations:
+        text: '製品内のサポート窓口と、日本語のサービス説明資料があります。日本語での問い合わせ対応は契約時に確認します。'
+        sources: ['support', 'japanese']
+      eligibility:
+        summary: SAST Scannerを利用する契約
+        text: Checkmarx OneでSAST Scannerを利用する契約が対象です。利用範囲と料金は問い合わせます。
+        sources:
+          - deployment
+          - sales
+    capabilities:
+      fullScan:
+        status: supported
+        text: 全体スキャンと増分スキャンの設定があります。
+        sources:
+          - params
+      prScan:
+        status: supported
+        text: GitHub AppやGitHub Actionsの連携でPR時にスキャンし、結果をPR上に表示できます。
+        sources:
+          - actions
+          - github-app
+      crossFile:
+        status: conditional
+        text: 解析モードにより追跡するコード経路が異なります。対象言語・プリセットで確認します。
+        sources:
+          - params
+          - languages
+      customExtensions:
+        status: unverified
+        text: ファイル選択フィルターと、各解析器が認識する拡張子があります。独自拡張子の割り当て可否は要確認です。
+        sources:
+          - languages
+          - params
+      customRules:
+        status: supported
+        text: SAST Query Editorで独自のクエリを追加し、プロジェクトやテナントのスキャンに適用できます。
+        sources: [queries]
+      findingManagement:
+        status: supported
+        text: Checkmarx One上の検出結果を確認できます。Jenkinsプラグインは結果の概要と傾向を表示できます。
+        sources:
+          - jenkins
+          - params

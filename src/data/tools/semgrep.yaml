@@ -1,0 +1,383 @@
+name: 'Semgrep'
+vendor: 'Semgrep'
+logo: 'semgrep'
+summary: 'ソースをパターンやデータフローから検査します。ローカルのCommunity Editionと、Proエンジンを使えるSemgrep Codeを掲載します。'
+verifiedOn: '2026-12-08'
+sources:
+  ce:
+    title: 'Community Editionの仕様'
+    url: 'https://semgrep.dev/products/community-edition'
+  ce-lang:
+    title: 'Community Editionの対応言語'
+    url: 'https://docs.semgrep.dev/semgrep-ce-languages'
+  languages:
+    title: 'Semgrep Codeの対応言語'
+    url: 'https://docs.semgrep.dev/supported-languages'
+  engines:
+    title: 'ProとCommunity Editionの違い'
+    url: 'https://semgrep.dev/products/semgrep-vs-ce'
+  platform:
+    title: 'Semgrep AppSec Platform'
+    url: 'https://semgrep.dev/products/semgrep-appsec-platform/'
+  cli:
+    title: 'Semgrep CLIの設定と出力'
+    url: 'https://docs.semgrep.dev/cli-reference'
+  price:
+    title: 'Semgrepの公開価格'
+    url: 'https://semgrep.dev/pricing/'
+  ci:
+    title: 'CIの設定例'
+    url: 'https://docs.semgrep.dev/semgrep-ci/sample-ci-configs'
+offerings:
+  - id: 'community-edition'
+    name: 'Community Edition'
+    languages:
+      [
+        'Bash',
+        'C#',
+        'Cairo',
+        'Circom',
+        'Clojure',
+        'Dart',
+        'Dockerfile',
+        'Go',
+        'Hack',
+        'HTML',
+        'Java',
+        'JavaScript',
+        'JSX',
+        'JSON',
+        'Jsonnet',
+        'Julia',
+        'Kotlin',
+        'Lisp',
+        'Lua',
+        'Move',
+        'OCaml',
+        'PHP',
+        'Python',
+        'R',
+        'Ruby',
+        'Rust',
+        'Scala',
+        'Scheme',
+        'Solidity',
+        'Swift',
+        'Terraform',
+        'TypeScript',
+        'XML',
+        'YAML',
+      ]
+    languageNotes:
+      text: '公式CE対応表に掲載されたコミュニティ対応・実験的な言語です。言語ごとに利用可能なルールの範囲が異なります。'
+      sources: ['ce-lang']
+    integrations:
+      cli:
+        coverage: supported
+        text: Community EditionのCLIでスキャンします。
+        sources:
+          - ce
+          - ce-lang
+          - cli
+      actions:
+        coverage: supported
+        text: ランナー上でCommunity EditionのCLIを実行します。
+        sources:
+          - ce
+          - ci
+          - ce-lang
+      gitlab:
+        coverage: supported
+        text: GitLab CI/CDからCommunity EditionのCLIを実行します。
+        sources:
+          - ce
+          - ci
+          - ce-lang
+    pricing:
+      - models:
+          - free-private
+        label: 無料
+        text: ソースの公開範囲を問わず利用できるOSSエンジンです。CIの実行環境と運用コストは別途見込みます。
+        sources:
+          - ce
+    facts:
+      analysis:
+        text: 'コミュニティルールと独自ルールを実行できます。関数内のデータフロー解析が中心です。'
+        sources: ['ce', 'ce-lang', 'engines']
+      delivery:
+        text: インストール型の解析エンジン。
+        sources: ['ce']
+      workflow:
+        text: 'CLIでローカルやCIで実行します。結果はターミナル、JSON、SARIFなどに出力できます。'
+        sources: ['ce', 'cli', 'ci']
+      customization:
+        text: 'ルールを独自に記述できます。未知の拡張子には、CLIでファイルを直接指定する場合のオプションがあります。'
+        sources: ['ce', 'cli']
+      operations:
+        text: 'CLIの出力を活用します。製品サポートの条件は商用プラン側で確認します。'
+        sources: ['ce', 'price']
+      eligibility:
+        summary: Community Editionの解析エンジンをローカル実行
+        text: Community Editionの解析エンジンが対象です。クラウド管理付きのFree EditionはSemgrep Codeの利用条件に掲載しています。
+        sources:
+          - ce
+          - price
+    languageRules:
+      - languages:
+          - Bash
+          - Cairo
+          - Circom
+          - Clojure
+          - Dockerfile
+          - Hack
+          - HTML
+          - Jsonnet
+          - Julia
+          - Lisp
+          - Lua
+          - Move
+          - OCaml
+          - R
+          - Scheme
+          - Solidity
+          - XML
+          - YAML
+        status: conditional
+        note: 実験的な対応言語。対応するルールと解析範囲を確認します。
+      - languages:
+          - C#
+          - Dart
+          - Go
+          - Java
+          - JavaScript
+          - JSX
+          - JSON
+          - Kotlin
+          - PHP
+          - Python
+          - Ruby
+          - Rust
+          - Scala
+          - Swift
+          - Terraform
+          - TypeScript
+        status: conditional
+        note: コミュニティ対応。ルールの適用範囲を確認します。
+    capabilities:
+      fullScan:
+        status: supported
+        text: 指定したディレクトリのソースをCLIでスキャンできます。
+        sources:
+          - ce
+          - cli
+      prScan:
+        status: conditional
+        text: CIで差分スキャンや結果のアップロードを構成できます。
+        sources:
+          - ci
+          - cli
+      crossFile:
+        status: unsupported
+        text: Community Editionのデータフロー解析は主に単一関数内です。
+        sources:
+          - ce-lang
+          - engines
+      customExtensions:
+        status: conditional
+        text: CLIでは未知の拡張子のファイルを直接指定できます。ディレクトリから自動で発見されるファイルには適用されません。
+        cardNote: 独自拡張子のファイルはCLIで直接指定
+        sources:
+          - cli
+      customRules:
+        status: supported
+        text: 独自のパターンルールを記述できます。
+        sources:
+          - ce
+          - cli
+      findingManagement:
+        status: conditional
+        text: CLI、JSON、SARIFに出力できます。継続管理には別途ツールや基盤が必要です。
+        sources:
+          - ce
+          - cli
+  - id: 'semgrep-code'
+    name: 'Semgrep Code'
+    languages:
+      [
+        'C#',
+        'Go',
+        'Java',
+        'JavaScript',
+        'JSX',
+        'JSON',
+        'Kotlin',
+        'PHP',
+        'Python',
+        'Ruby',
+        'Rust',
+        'Scala',
+        'Swift',
+        'Terraform',
+        'TypeScript',
+        'Apex',
+        'Bash',
+        'C',
+        'C++',
+        'Cairo',
+        'Circom',
+        'Clojure',
+        'Dart',
+        'Dockerfile',
+        'Elixir',
+        'Hack',
+        'HTML',
+        'Jsonnet',
+        'Julia',
+        'Lisp',
+        'Lua',
+        'Move',
+        'OCaml',
+        'R',
+        'Scheme',
+        'Solidity',
+        'XML',
+        'YAML',
+      ]
+    languageNotes:
+      text: 'GA・ベータ・実験的な言語を含みます。ファイル間解析の可否は言語別です。公式表ではPythonはファイル間、PHPは関数間のデータフロー解析が記載されています。'
+      sources: ['languages']
+    integrations:
+      github:
+        coverage: unverified
+        text: GitHubへの接続やマネージドスキャンはプランとスキャン設定を確認します。
+        sources:
+          - price
+          - languages
+          - ci
+      actions:
+        coverage: supported
+        text: GitHub ActionsのランナーでSemgrep Codeを実行できます。
+        sources:
+          - ci
+          - languages
+          - cli
+      gitlab:
+        coverage: supported
+        text: GitLab CI/CDでSemgrep Codeを実行できます。
+        sources:
+          - ci
+          - languages
+          - cli
+      cli:
+        coverage: supported
+        text: CLIから対象コードをスキャンします。Proエンジンとルールへのアクセスには利用条件があります。
+        sources:
+          - cli
+          - engines
+          - languages
+    pricing:
+      - models:
+          - free-private
+        plan: Free Edition
+        label: 無料
+        text: クラウド管理付きで最大10リポジトリ、10人まで利用できます。スキャン対象とAIクレジットに上限があります。
+        sources:
+          - price
+      - models:
+          - published
+        plan: Teams
+        label: $30〜 / コントリビューター / 月
+        text: Code機能の公開単価です。Supply ChainやSecretsは別の機能です。
+        sources:
+          - price
+      - models:
+          - quote
+        plan: Enterprise
+        label: 要見積もり
+        text: 契約する機能やサポートの条件に応じた個別料金です。
+        sources:
+          - price
+    facts:
+      analysis:
+        text: 'Proルールと高度なデータフロー解析を利用できます。対応範囲は言語ごとに異なります。'
+        sources: ['languages', 'engines']
+      delivery:
+        text: SaaS（Semgrep AppSec Platform）。解析は利用者のCI環境またはSemgrepの管理基盤で実行できます。
+        sources: ['platform', 'price']
+      workflow:
+        text: 'リポジトリに接続する方法やCLIを使うCI構成があります。'
+        sources: ['price', 'ci', 'cli']
+      customization:
+        text: '独自ルールを使えます。独自拡張子は実際に採用するスキャン経路で取り込みを確認します。'
+        sources: ['ce', 'cli']
+      operations:
+        text: 'クラウドのダッシュボードで結果を管理できます。専任の支援などの条件は契約によります。'
+        sources: ['engines', 'price']
+      eligibility:
+        summary: Free Edition / Teams / Enterprise
+        text: Semgrep Codeが対象です。Free Edition、Teams、Enterpriseでリポジトリ数、連携、AIクレジット、サポートの条件が異なります。
+        sources:
+          - price
+    languageRules:
+      - languages:
+          - Apex
+        status: conditional
+        note: ベータとして掲載されています。
+      - languages:
+          - Bash
+          - Cairo
+          - Circom
+          - Clojure
+          - Dart
+          - Dockerfile
+          - Hack
+          - HTML
+          - Jsonnet
+          - Julia
+          - Lisp
+          - Lua
+          - Move
+          - OCaml
+          - R
+          - Scheme
+          - Solidity
+          - XML
+          - YAML
+        status: conditional
+        note: 実験的対応。ルールと解析範囲を確認します。
+    capabilities:
+      fullScan:
+        status: supported
+        text: 対象リポジトリをCIやCLIで全体スキャンできます。
+        sources:
+          - cli
+          - ci
+      prScan:
+        status: conditional
+        text: PR・MRでスキャンを実行し、設定に応じて検出結果を通知できます。
+        sources:
+          - ci
+          - engines
+      crossFile:
+        status: conditional
+        text: 言語により異なります。Pythonはファイル間、PHPは関数間のデータフロー解析が公式表に掲載されています。
+        sources:
+          - languages
+      customExtensions:
+        status: conditional
+        text: CLIにファイルを直接渡す場合は未知の拡張子向けの設定があります。マネージドスキャンは別途確認します。
+        cardNote: 独自拡張子のファイルはCLIで直接指定
+        sources:
+          - cli
+      customRules:
+        status: supported
+        text: 利用する言語・エンジンに応じて独自ルールを作成できます。
+        sources:
+          - cli
+          - engines
+      findingManagement:
+        status: supported
+        text: クラウドのダッシュボードで検出結果を管理できます。
+        sources:
+          - engines
+          - price

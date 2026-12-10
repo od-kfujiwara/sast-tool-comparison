@@ -1,0 +1,220 @@
+name: 'Snyk'
+vendor: 'Snyk'
+logo: 'snyk'
+summary: 'Snyk Codeでソースコードを解析できます。リポジトリ連携、CLI、CI/CDやIDEから利用できます。'
+verifiedOn: '2026-12-08'
+sources:
+  languages:
+    title: 'Snyk Codeの言語対応表'
+    url: 'https://docs.snyk.io/supported-languages/supported-languages-package-managers-and-frameworks'
+  php:
+    title: 'PHPのバージョン・拡張子'
+    url: 'https://docs.snyk.io/supported-languages/supported-languages-list/php.md'
+  python:
+    title: 'Pythonのバージョン・機能'
+    url: 'https://docs.snyk.io/supported-languages/supported-languages-list/python'
+  custom-rules:
+    title: 'Snyk Code Custom Rulesへの言及'
+    url: 'https://docs.snyk.io/snyk-data-and-governance/snyk-terms-of-support-and-services-glossary/snyk-jumpstart-customer-prerequisites'
+  integration:
+    title: 'SCM・CLI・CI/CDの連携'
+    url: 'https://docs.snyk.io/developer-tools/overview'
+  code:
+    title: 'Snyk Codeのドキュメント'
+    url: 'https://docs.snyk.io/scan-with-snyk/snyk-code'
+  hosting:
+    title: 'Regional hosting and data residency'
+    url: 'https://docs.snyk.io/snyk-data-and-governance/regional-hosting-and-data-residency'
+  price:
+    title: 'Snykの公開料金'
+    url: 'https://snyk.io/plans/'
+offerings:
+  - id: 'snyk-code'
+    name: 'Snyk Code'
+    languages:
+      [
+        'Apex',
+        'C',
+        'C++',
+        'C#',
+        'COBOL',
+        'Dart',
+        'Go',
+        'Groovy',
+        'Java',
+        'JavaScript',
+        'Kotlin',
+        'Objective-C',
+        'PHP',
+        'Python',
+        'Ruby',
+        'Rust',
+        'Scala',
+        'Swift',
+        'TypeScript',
+        'VB.NET',
+      ]
+    languageNotes:
+      text: 'Snyk CodeのPHP対応は5.2–8.5です。Dart、Groovy、Objective-C、RustはEarly Accessです。'
+      sources: ['languages', 'php', 'python']
+    integrations:
+      github:
+        coverage: supported
+        text: GitHubでのSCM連携。言語表のSCM対応に基づきます。
+        sources:
+          - integration
+          - languages
+        languageRules:
+          - languages:
+              - Dart
+              - Rust
+            status: unsupported
+            note: 対応表ではこの実行方式は対象外です。
+          - languages:
+              - Groovy
+            status: unverified
+            note: Early Accessの実行方式は要確認です。
+      jenkins:
+        coverage: supported
+        text: JenkinsからのCLI・CI/CD連携。対応言語は公開のCI/CD対応表に基づきます。
+        sources:
+          - integration
+          - languages
+        languageRules:
+          - languages:
+              - Dart
+              - Rust
+            status: unsupported
+            note: 対応表ではこの実行方式は対象外です。
+          - languages:
+              - Groovy
+            status: unverified
+            note: Early Accessの実行方式は要確認です。
+      actions:
+        coverage: supported
+        text: GitHub ActionsからのCLI・CI/CD連携。対応言語は公開のCI/CD対応表に基づきます。
+        sources:
+          - integration
+          - languages
+        languageRules:
+          - languages:
+              - Dart
+              - Rust
+            status: unsupported
+            note: 対応表ではこの実行方式は対象外です。
+          - languages:
+              - Groovy
+            status: unverified
+            note: Early Accessの実行方式は要確認です。
+      cli:
+        coverage: supported
+        text: Snyk CodeのCLI対応は公式の言語別表に基づきます。
+        sources:
+          - integration
+          - languages
+        languageRules:
+          - languages:
+              - Dart
+              - Rust
+            status: unsupported
+            note: 対応表ではこの実行方式は対象外です。
+          - languages:
+              - Groovy
+            status: unverified
+            note: Early Accessの実行方式は要確認です。
+    pricing:
+      - models:
+          - free-private
+        plan: Free
+        label: 無料
+        text: コード検査は月100回までです。対象プロジェクト数などに上限があります。
+        sources:
+          - price
+      - models:
+          - published
+        plan: Team
+        label: $25〜 / 月
+        text: 最大10開発者向け。Codeの検査上限は月1,000回です。
+        sources:
+          - price
+      - models:
+          - usage
+          - quote
+        plan: Enterprise
+        label: 要見積もり
+        text: クレジット制です。Codeの利用量はコントリビューターと日数に基づきます。
+        sources:
+          - price
+    facts:
+      analysis:
+        text: 'ソースのセキュリティルールと、対応言語でのファイル間解析を利用できます。'
+        sources: ['languages', 'code']
+      delivery:
+        text: SaaS（Snyk）。
+        sources: ['hosting', 'code']
+      workflow:
+        text: 'GitHubからの取り込みやPRチェック、CLIからの解析が可能です。Jenkinsを含むCIの手順があります。'
+        sources: ['integration', 'code']
+      customization:
+        text: '対象拡張子は言語別に公開されています。カスタムルールの対応も言語ごとに確認します。'
+        sources: ['php', 'python']
+      operations:
+        text: 'プランによってサポートの条件が異なります。Teamの公開料金表には翌営業日のサポートが記載されています。'
+        sources: ['price']
+      eligibility:
+        summary: Free / Team / Enterprise
+        text: Snyk Codeが対象です。Free、Team、Enterpriseで検査回数や利用可能な機能・サポートが異なります。
+        sources:
+          - price
+          - code
+    languageRules:
+      - languages:
+          - Dart
+          - Groovy
+          - Objective-C
+          - Rust
+        status: conditional
+        note: Early Accessです。実行方式ごとの対応範囲を確認します。
+    versions:
+      PHP:
+        text: Snyk CodeのPHP対応は5.2–8.5。
+        ranges:
+          - from: '5.2'
+            through: '8.5'
+    capabilities:
+      fullScan:
+        status: supported
+        text: 対応するリポジトリを取り込むか、CLIでSnyk Codeの解析を実行できます。
+        sources:
+          - code
+          - integration
+      prScan:
+        status: supported
+        text: 対応するSCMにPRチェックを設定できます。
+        sources:
+          - code
+          - integration
+      crossFile:
+        status: conditional
+        text: 対応言語ではファイル間解析を利用できます。対象言語は言語別の資料で確認します。
+        sources:
+          - languages
+          - php
+          - python
+      customExtensions:
+        status: unverified
+        text: PHPの解析対象は公開されている拡張子を確認します。独自拡張子の追加は要確認です。
+        sources:
+          - php
+      customRules:
+        status: unverified
+        text: 公式資料にCustom Rulesへの言及はありますが、現在の言語別資料では利用できるプラン・言語・設定方法を確認できていません。
+        sources:
+          - custom-rules
+          - python
+      findingManagement:
+        status: supported
+        text: インポートしたプロジェクトの結果を管理できます。組織・グループ横断のレポートはEnterpriseの機能です。
+        sources:
+          - code
+          - price
