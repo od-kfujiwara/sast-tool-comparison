@@ -1,179 +1,383 @@
 name: 'CodeRabbit'
 vendor: 'CodeRabbit'
 logo: 'coderabbit'
-summary: 'コードレビューを支援するサービスです。CodeRabbit Secureでは、PR向けのセキュリティレビューとコードベース全体を対象にするDeep Scanが案内されています。'
-verifiedOn: '2026-12-08'
+summary: 'CodeRabbit SecureはPR向けのセキュリティレビューと、リポジトリ全体を対象にするDeep Scanを提供します。通常のAIコードレビューとは分けて掲載しています。'
+verifiedOn: '2026-12-14'
 sources:
   secure:
-    title: 'CodeRabbit Secureの機能'
-    url: 'https://www.coderabbit.ai/secure'
-  price:
-    title: 'CodeRabbitの料金体系'
+    title: 'CodeRabbit Secureの機能と契約条件'
+    url: 'https://docs.coderabbit.ai/security'
+  deep-scan:
+    title: 'Deep Scanの範囲・契機・結果・料金'
+    url: 'https://docs.coderabbit.ai/security/deep-scan'
+  pr-check:
+    title: 'PRセキュリティレビューとチェック設定'
+    url: 'https://docs.coderabbit.ai/security/pull-request-check'
+  plans:
+    title: 'CodeRabbitの契約プラン'
+    url: 'https://docs.coderabbit.ai/management/plans'
+  pricing:
+    title: 'CodeRabbitの料金'
     url: 'https://www.coderabbit.ai/pricing'
-  docs:
-    title: 'CodeRabbit公式ドキュメント'
-    url: 'https://docs.coderabbit.ai/'
+  review-timing:
+    title: 'PRレビューの実行タイミング'
+    url: 'https://docs.coderabbit.ai/guides/code-review-overview'
+  custom-rules:
+    title: 'PRレビューへの独自ルール追加'
+    url: 'https://docs.coderabbit.ai/pr-reviews/review-instructions'
+  deep-scan-customization:
+    title: 'Deep Scanの対象と指示設定'
+    url: 'https://docs.coderabbit.ai/security/steer-scans'
+  languages:
+    title: 'CodeRabbitが対応するプログラミング言語'
+    url: 'https://www.coderabbit.ai/faq'
+  tool-catalog:
+    title: 'CodeRabbitのコードレビューで使われる解析ツール一覧'
+    url: 'https://docs.coderabbit.ai/tools/list'
+  privacy:
+    title: 'コードの送信・保持・AI学習に関する利用規約'
+    url: 'https://www.coderabbit.ai/legal/terms-of-service'
+  support:
+    title: 'CodeRabbitのサポート窓口'
+    url: 'https://www.coderabbit.ai/ja/contact-us/support'
+  japanese-support:
+    title: 'エクセルソフト経由で購入する場合の日本語サポート'
+    url: 'https://www.xlsoft.com/jp/products/coderabbit/faq.html'
+basePrices:
+  deep-scan-cloud:
+    plan: 'CodeRabbit Reviewの基本料金'
+    label: 'Essentials $1 / Advanced $3 / Enterprise 要見積もり'
+    text: '新規の従量課金契約で、Essentialsは25ファイル、Advancedは50ファイルまでを1 reviewとして計算します。Enterpriseは年次commit契約です。旧シート課金契約は従来料金が維持されます。'
+    sources: [pricing, plans]
 offerings:
-  - id: 'secure'
+  - id: 'deep-scan'
     name: 'Deep Scan'
     languages: []
     languageNotes:
-      text: 'Secureの公式製品情報は検査対象と連携先を掲載しています。言語・バージョン別のDeep Scanの対応範囲は導入前に確認します。'
-      sources: ['secure']
+      text: '全てのプログラミング言語を対象に設計されています。言語別の静的解析ツールやAIの解析精度は異なります。'
+      sources: [languages, tool-catalog]
     integrations:
       github:
-        coverage: unverified
-        text: GitHubに接続できます。Secureの言語別の対応範囲は要確認です。
-        sources:
-          - secure
+        coverage: supported
+        text: 'GitHub.comとGitHub Enterprise Serverのリポジトリを連携できます。'
+        sources: [secure, deep-scan]
+      gitlab:
+        coverage: supported
+        text: 'GitLab.comとSelf-Managed GitLabのリポジトリを連携できます。'
+        sources: [secure]
     pricing:
-      - models:
-          - usage
-        label: 従量課金
-        text: 料金はスキャン内容に応じて変動します。
-        sources:
-          - secure
-          - price
+      - plan: 'Deep Scan'
+        models: [usage]
+        label: '従量課金（$1 / credit）'
+        text: 'プラン料金に含まれません。ファイル数などから事前見積もりされ、最終額はスキャン量で変動します。従量課金プランでは共通creditを使い、旧シート課金契約では別途利用課金です。'
+        sources: [deep-scan, plans]
     facts:
       analysis:
-        text: 'AIでリポジトリ内のソースコードとインフラ構成を調べ、複数ファイルにまたがる脆弱性を検査します。'
-        sources: ['secure']
+        text: 'コミット済みのソースコードとインフラ設定を全体解析し、脆弱性やシークレットを検出します。ルールによる候補をAIがコードの根拠と照合します。'
+        sources: [deep-scan]
       delivery:
-        text: SaaS（CodeRabbit Secure）。
-        sources: ['secure']
+        text: 'SaaS型です。GitHub、GitLab、Azure DevOps、Bitbucketの自社管理版にも接続できますが、CodeRabbit自体はCloudで動作します。'
+        sources: [secure]
       workflow:
-        text: 'リポジトリを接続し、Deep Scanをオンデマンドまたはスケジュールで起動します。'
-        sources: ['secure']
+        text: 'CodeRabbitのWeb画面またはAPIから、リポジトリごとにDeep Scanを開始できます。定期実行と自動差分スキャンはGitHubリポジトリに対応します。'
+        sources: [deep-scan]
       customization:
-        text: '独自拡張子や独自フレームワークで検出できる範囲は、候補リポジトリを使って確認します。'
-        sources: ['secure', 'docs']
+        text: 'パスごとの指示や除外設定を追加できます。独自の検出ルールをDeep Scanに追加できるかは公開資料で確認できません。'
+        sources: [deep-scan-customization]
       operations:
-        text: 'Deep Scanの検出結果はCSV・SARIFでのエクスポートを案内しています。サポート条件はプランで確認します。'
-        sources: ['secure', 'price']
+        text: '結果はCodeRabbit Secureで管理し、CSV・JSON・SARIF・PDFに出力できます。日本語サポートは販売窓口によって条件が異なります。'
+        sources: [deep-scan, japanese-support, support]
       eligibility:
-        summary: Secure
-        text: SecureのDeep Scanが対象です。スキャン内容に応じた変動料金で、PRレビューの契約条件と個別に確認します。
-        sources:
-          - secure
-          - price
-    languageScope: partial
+        summary: '従量利用のDeep Scan'
+        text: 'CodeRabbit SecureのDeep Scanが対象です。利用可能なcreditまたは対象アカウントの無料枠が必要です。Secureは公開資料上Open Betaです。'
+        sources: [secure, deep-scan, plans]
+    languageScope: all
     capabilities:
       fullScan:
         status: supported
-        text: Deep Scanでコードベース全体を検査できます。スキャンに応じた料金がかかります。
-        sources:
-          - secure
-          - price
+        text: 'Deep Scanでコミット済みリポジトリ全体を解析できます。'
+        sources: [deep-scan]
       prScan:
         status: unsupported
-        text: この行はリポジトリ全体を対象とするDeep Scanです。PRごとの検査はPR Security Reviewに掲載しています。
-        sources:
-          - secure
+        text: 'Deep ScanはPR差分のレビューではありません。PRのセキュリティレビューは別機能です。'
+        sources: [secure]
       crossFile:
-        status: conditional
-        text: Deep Scanの分析は複数ファイルを追跡すると案内されています。言語ごとの範囲は要確認です。
-        sources:
-          - secure
+        status: supported
+        text: '複数ファイル、サービス、インフラ設定を横断して解析します。'
+        sources: [deep-scan]
       customExtensions:
         status: unverified
-        text: 独自拡張子の対応範囲は要確認です。
-        sources:
-          - secure
-          - docs
+        text: '独自拡張子を解析対象として登録できるかは、公開資料で確認できません。'
+        sources: [deep-scan]
       customRules:
         status: unverified
-        text: Secureの検出ルールに独自フレームワークを追加する方法は要確認です。
-        sources:
-          - secure
-          - docs
+        text: 'パス単位の解析指示は追加できますが、Deep Scanへ独自検出ルールを登録する機能は公開資料にありません。'
+        sources: [deep-scan-customization]
       findingManagement:
         status: supported
-        text: Deep Scanの結果を管理し、CSVまたはSARIFでエクスポートできます。
-        sources:
-          - secure
-  - id: 'security-review'
+        text: 'Secure > Findingsで管理し、CSV・JSON・SARIF・PDFへ出力できます。'
+        sources: [deep-scan]
+    diagnosis:
+      - id: 'deep-scan-cloud'
+        edition: 'SaaS'
+        pricingModel: usage
+        pricingPlans: ['Deep Scan']
+        pricingCards: true
+        languages:
+          source: 'https://www.coderabbit.ai/faq'
+        serviceFindings:
+          note: 'Deep Scanの指摘とスキャン履歴はCodeRabbit Secureに保存されます。AI処理ではコードや関連情報をモデル提供元へ送信します。CodeRabbitの利用規約では、顧客コードをモデル学習に使用せず、モデル提供元でゼロデータ保持としています。'
+          sources: [deep-scan, privacy]
+        japaneseSupport:
+          note: 'エクセルソフト経由で購入した場合は日本語サポートを利用できます。CodeRabbitへの直接契約での日本語サポートは公開資料で確認できません。'
+          sources: [japanese-support, support]
+        executionMethods:
+          - label: '① Web画面からリポジトリごとに実行'
+            note: 'CodeRabbit Secureで対象リポジトリを選び、全体スキャンまたは条件を満たした差分スキャンを開始します。'
+            sources: [deep-scan]
+          - label: '② GitHubの定期・差分スキャン'
+            note: 'GitHubではリポジトリごとの週次スケジュール、またはマージ後の条件に応じた差分スキャンを設定できます。'
+            sources: [deep-scan]
+          - label: '③ APIからのスキャン開始'
+            note: 'CodeRabbit Security APIからスキャンを開始できます。'
+            sources: [secure, deep-scan]
+        customization:
+          customRules:
+            status: unverified
+            note: 'パス別の指示や除外は設定できます。独自の検出ルールをDeep Scanに追加できるかは公開資料で確認できません。'
+            source: 'https://docs.coderabbit.ai/security/steer-scans'
+          customExtensions:
+            status: unverified
+            note: '独自拡張子を解析対象として登録できるかは、公開資料で確認できません。'
+            source: 'https://docs.coderabbit.ai/security/deep-scan'
+        routes:
+          - delivery: saas
+            transfer: code
+            transferNote: '連携リポジトリのソースコードをCodeRabbit Cloudへ送り、AI解析します。モデル提供元にもコードと関連情報を送ります。'
+            findingsDestination: 'CodeRabbit Secureで管理'
+            evidence:
+              status: supported
+              note: 'CodeRabbit Cloudに接続したGitリポジトリを解析します。自社管理Gitサーバーを使う場合も、解析場所はCodeRabbit Cloudです。'
+              source: delivery
+            scans:
+              push:
+                event:
+                  status: conditional
+                  note: 'GitHubのみ。マージ後、設定したコミット数・経過日数・検証済み範囲の条件に達すると差分スキャンを開始します。'
+                  source: workflow
+                scopes:
+                  diff:
+                    status: conditional
+                    note: 'GitHubのマージ後に条件を満たすと差分スキャンします。通常のPushごとに実行する設定ではありません。'
+                    source: workflow
+              pull:
+                event:
+                  status: unsupported
+                  note: 'PRの変更を対象にする機能はPR Security Reviewです。'
+                  source: prScan
+              schedule:
+                event:
+                  status: conditional
+                  note: 'GitHubリポジトリごとに週1回の定期スキャンを設定できます。GitHub以外の定期実行は公開資料で確認できません。'
+                  source: workflow
+                scopes:
+                  full:
+                    status: supported
+                    note: 'スケジュール実行でリポジトリ全体を解析します。利用可能なcreditまたは月額上限内の利用枠が必要です。'
+                    source: fullScan
+              manual:
+                event:
+                  status: supported
+                  note: '対応Gitプロバイダーのリポジトリから手動で開始できます。'
+                  source: workflow
+                scopes:
+                  full:
+                    status: supported
+                    note: '全体スキャンを選べます。'
+                    source: fullScan
+                  diff:
+                    status: conditional
+                    note: '前回の全体スキャン後に変更されたファイルなどを再確認します。任意のPR差分だけを解析する機能ではありません。'
+                    source: workflow
+            features:
+              repo-dashboard:
+                status: supported
+                note: 'Secure > FindingsとScan historyでリポジトリごとの検出結果と実行履歴を確認できます。'
+                source: findingManagement
+              org-dashboard:
+                status: supported
+                note: 'SecureのFindingsで複数リポジトリの結果を横断して確認できます。'
+                source: findingManagement
+              org-scan:
+                status: conditional
+                note: '連携済み組織のリポジトリを対象にできます。Deep Scanは1回に1リポジトリを選んで開始し、組織全体の一括開始は公開資料で確認できません。'
+                source: workflow
+  - id: 'pr-security-review'
     name: 'PR Security Review'
+    edition: 'Advanced / Enterprise'
     languages: []
     languageNotes:
-      text: 'PRセキュリティレビューの言語・バージョン別の対応範囲は要確認です。'
-      sources: ['secure']
+      text: '全てのプログラミング言語を対象に設計されています。言語別の静的解析ツールやAIの解析精度は異なります。'
+      sources: [languages, tool-catalog]
     integrations:
       github:
-        coverage: unverified
-        text: GitHubに接続できます。Secureの言語別の対応範囲は要確認です。
-        sources:
-          - secure
+        coverage: supported
+        text: 'GitHub CloudとGitHub Enterprise Serverで利用できます。'
+        sources: [secure, pr-check]
+      gitlab:
+        coverage: supported
+        text: 'GitLab.comとSelf-Managed GitLabで利用できます。'
+        sources: [secure, pr-check]
     pricing:
-      - models:
-          - usage
-        plan: Advanced
-        label: 従量課金
-        text: 対象のプランにPRセキュリティレビューが含まれます。レビュー量に応じて課金されます。
-        sources:
-          - price
-          - secure
-      - models:
-          - quote
-        plan: Enterprise
-        label: 要問い合わせ
-        text: 契約料金は営業窓口に問い合わせます。
-        sources:
-          - price
+      - plan: 'Advanced'
+        models: [usage]
+        label: '$3 / review'
+        text: '現行の従量課金契約でPR Security Reviewを含みます。1 reviewあたり50ファイルまで。1 Carrotは$1です。旧シート課金契約は従来料金が維持されます。'
+        sources: [pricing, plans]
+      - plan: 'Enterprise'
+        models: [quote, usage]
+        label: '年次Carrotコミットメント・要見積もり'
+        text: 'PR Security Reviewを含みます。1 reviewあたり100ファイルまで。Enterpriseの契約条件は個別見積もりです。'
+        sources: [pricing, plans]
     facts:
       analysis:
-        text: 'AIでPRの変更をセキュリティレビューし、重要度や悪用可能性などの情報を提示します。'
-        sources: ['secure']
+        text: 'PRの変更をAIでセキュリティレビューし、重要度・悪用可能性・到達可能性を提示します。'
+        sources: [secure]
       delivery:
-        text: SaaS（CodeRabbit Secure）。
-        sources: ['secure']
+        text: 'SaaS型です。自社管理Gitサーバーにも接続できますが、CodeRabbit Cloudで解析します。'
+        sources: [secure]
       workflow:
-        text: 'PRに対するセキュリティレビューを実施します。GitHubでは管理者の設定により指摘をマージ条件にできます。'
-        sources: ['secure']
+        text: 'PR作成時にレビューし、後続commitでは差分レビューします。レビューコメントから手動で再実行することもできます。'
+        sources: [review-timing, pr-check]
       customization:
-        text: '独自拡張子や独自フレームワークで検出できる範囲は、候補リポジトリを使って確認します。'
-        sources: ['secure', 'docs']
+        text: 'PRレビューにast-grepの独自ルールを追加できます。Secureのセキュリティ検出結果として扱われる範囲は個別確認が必要です。'
+        sources: [custom-rules]
       operations:
-        text: 'PR上で指摘を確認します。マージをブロックする条件とサポートは利用するプランで確認します。'
-        sources: ['secure', 'price']
+        text: '指摘はPR／MRとCodeRabbit Secureで確認できます。日本語サポートは販売窓口によって条件が異なります。'
+        sources: [secure, pr-check, japanese-support]
       eligibility:
-        summary: 旧Enterprise契約は適用可否を要確認
-        text: Advancedと現行Enterpriseに含まれるPRセキュリティレビューが対象です。旧Enterprise契約は適用可否を確認します。
-        sources:
-          - secure
-          - price
-    languageScope: partial
+        summary: 'Advanced / 現行Enterprise'
+        text: 'PR Security ReviewはAdvancedと現行Enterpriseに含まれます。Secure提供開始前のEnterprise契約は利用可否を確認してください。Essentialsには含まれません。'
+        sources: [plans, pricing]
+    languageScope: all
     capabilities:
       fullScan:
         status: unsupported
-        text: PRの変更を対象とします。既存コードベース全体の検査はDeep Scanに掲載しています。
-        sources:
-          - secure
+        text: 'PRの変更をレビューします。リポジトリ全体の検査はDeep Scanです。'
+        sources: [secure]
       prScan:
         status: supported
-        text: Advancedと現行のEnterprise契約でPRセキュリティレビューを利用できます。
-        sources:
-          - secure
-          - price
+        text: 'Advancedと現行EnterpriseでPR Security Reviewを利用できます。'
+        sources: [secure, plans]
       crossFile:
-        status: unverified
-        text: PRレビューにおける言語別のファイル間解析範囲は要確認です。
-        sources:
-          - secure
+        status: conditional
+        text: 'PRの変更をリポジトリ全体のコンテキストとともにレビューします。言語ごとのSecure解析範囲は公開資料で確認できません。'
+        sources: [secure]
       customExtensions:
         status: unverified
-        text: 独自拡張子の対応範囲は要確認です。
-        sources:
-          - secure
-          - docs
+        text: '独自拡張子を解析対象として登録できるかは、公開資料で確認できません。'
+        sources: [secure]
       customRules:
-        status: unverified
-        text: Secureの検出ルールに独自フレームワークを追加する方法は要確認です。
-        sources:
-          - secure
-          - docs
+        status: conditional
+        text: 'PRレビューにはast-grepの独自ルールを追加できます。これらをSecureのセキュリティ判定として利用できる範囲は公開資料で確認できません。'
+        sources: [custom-rules, secure]
       findingManagement:
         status: supported
-        text: PR上で指摘を確認できます。GitHubでのマージ制御には管理者の設定が必要です。
-        sources:
-          - secure
-    edition: Advanced / Enterprise
+        text: 'PR／MR上のコメント・チェックに加え、CodeRabbit SecureのPR Security Reviewsで組織横断の結果を確認できます。'
+        sources: [secure, pr-check]
+    diagnosis:
+      - id: 'pr-security-review-cloud'
+        edition: 'Advanced / Enterprise'
+        pricingModel: usage
+        pricingPlans: ['Advanced', 'Enterprise']
+        pricingCards: true
+        languages:
+          source: 'https://www.coderabbit.ai/faq'
+        serviceFindings:
+          note: 'SecureのPRセキュリティレビューをCodeRabbit Cloudで処理し、指摘はCodeRabbit SecureとGitプロバイダーへ連携します。コードと関連情報はAI処理のためモデル提供元にも送信されます。利用規約では顧客コードをモデル学習に使用せず、モデル提供元でゼロデータ保持としています。'
+          sources: [secure, privacy]
+        japaneseSupport:
+          note: 'エクセルソフト経由で購入した場合は日本語サポートを利用できます。CodeRabbitへの直接契約での日本語サポートは公開資料で確認できません。'
+          sources: [japanese-support, support]
+        executionMethods:
+          - label: '① Gitプロバイダーと連携'
+            note: 'GitHub、GitLab、Azure DevOps、Bitbucketのリポジトリに連携し、PR／MRのセキュリティレビューを実行します。'
+            sources: [secure, plans]
+          - label: '② PR上から手動で再レビュー'
+            note: '既存PRにレビューコマンドを投稿すると、手動で再レビューを開始できます。'
+            sources: [review-timing, pr-check]
+        customization:
+          customRules:
+            status: conditional
+            note: 'PRレビューにast-grepのYAMLルールを追加できます。ルールは変更ファイルの自動レビューで実行されますが、Secureのセキュリティ指摘として扱われる範囲は公開資料で確認できません。'
+            source: 'https://docs.coderabbit.ai/pr-reviews/review-instructions'
+          customExtensions:
+            status: unverified
+            note: '独自拡張子を解析対象として登録できるかは、公開資料で確認できません。'
+            source: 'https://docs.coderabbit.ai/security'
+        routes:
+          - delivery: saas
+            transfer: code
+            transferNote: 'PRの変更と解析に必要なコードコンテキストをCodeRabbit Cloudへ送り、モデル提供元にも送信して解析します。'
+            findingsDestination: 'PR／MRとCodeRabbit Secureで管理'
+            evidence:
+              status: supported
+              note: 'CodeRabbit Cloudが対応GitプロバイダーのPR／MRをレビューします。PR Security ReviewはAdvancedと現行Enterpriseで利用できます。'
+              source: eligibility
+            scans:
+              push:
+                event:
+                  status: conditional
+                  note: '開いているPR／MRへの追加commitで差分レビューを実行します。PR／MRに紐づかない通常のPushは対象外です。'
+                  source: workflow
+                scopes:
+                  diff:
+                    status: supported
+                    note: '追加commitによる差分レビューを実行します。'
+                    source: workflow
+              pull:
+                event:
+                  status: supported
+                  note: 'PR／MR作成時にレビューを実行します。'
+                  source: workflow
+                scopes:
+                  diff:
+                    status: supported
+                    note: 'PR／MRの変更を対象にします。'
+                    source: prScan
+                  full:
+                    status: unsupported
+                    note: 'リポジトリ全体のスキャンはDeep Scanです。'
+                    source: fullScan
+              manual:
+                event:
+                  status: supported
+                  note: '既存PR／MRからレビューコマンドを使って再実行できます。'
+                  source: workflow
+                scopes:
+                  diff:
+                    status: supported
+                    note: 'PR／MRの変更をレビューします。'
+                    source: prScan
+              schedule:
+                event:
+                  status: unsupported
+                  note: 'PR Security Reviewの定期実行は公開資料に記載されていません。'
+                  source: workflow
+            features:
+              repo-dashboard:
+                status: supported
+                note: 'CodeRabbit SecureのPR Security Reviewsでリポジトリごとのレビュー結果を確認できます。'
+                source: findingManagement
+              org-dashboard:
+                status: supported
+                note: 'PR Security ReviewsとAnalyticsで組織横断の結果を確認できます。'
+                source: findingManagement
+              pr-report:
+                status: supported
+                note: 'コメントをPR／MRへ投稿できます。Security checkは初期状態で無効です。結果を公開する設定が必要で、マージ制御にはGitプロバイダー側の設定も必要です。'
+                source: findingManagement
+              org-scan:
+                status: conditional
+                note: '連携した各リポジトリのPR／MRを対象にできます。対象リポジトリへの導入とSecurity設定が必要です。'
+                source: workflow

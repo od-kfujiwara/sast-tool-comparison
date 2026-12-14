@@ -1,33 +1,90 @@
 name: 'Snyk'
 vendor: 'Snyk'
 logo: 'snyk'
-summary: 'Snyk Codeでソースコードを解析できます。リポジトリ連携、CLI、CI/CDやIDEから利用できます。'
-verifiedOn: '2026-12-08'
+summary: 'Snyk CodeはIDE、SCM、CI/CD、CLIから利用できるSaaS型のコード解析サービスです。'
+verifiedOn: '2026-12-14'
 sources:
   languages:
-    title: 'Snyk Codeの言語対応表'
+    title: 'Snyk Codeの対応言語と実行方式'
     url: 'https://docs.snyk.io/supported-languages/supported-languages-package-managers-and-frameworks'
   php:
-    title: 'PHPのバージョン・拡張子'
-    url: 'https://docs.snyk.io/supported-languages/supported-languages-list/php.md'
+    title: 'PHPの対応バージョンとファイル形式'
+    url: 'https://docs.snyk.io/supported-languages/supported-languages-list/php'
   python:
-    title: 'Pythonのバージョン・機能'
+    title: 'Pythonの対応バージョンと機能'
     url: 'https://docs.snyk.io/supported-languages/supported-languages-list/python'
-  custom-rules:
-    title: 'Snyk Code Custom Rulesへの言及'
-    url: 'https://docs.snyk.io/snyk-data-and-governance/snyk-terms-of-support-and-services-glossary/snyk-jumpstart-customer-prerequisites'
-  integration:
-    title: 'SCM・CLI・CI/CDの連携'
+  cobol:
+    title: 'COBOLのEarly Access条件'
+    url: 'https://docs.snyk.io/supported-languages/supported-languages-list/cobol'
+  dart:
+    title: 'DartのEarly Access条件'
+    url: 'https://docs.snyk.io/supported-languages/supported-languages-list/dart-and-flutter'
+  groovy:
+    title: 'GroovyのEarly Access条件'
+    url: 'https://docs.snyk.io/supported-languages/supported-languages-list/groovy'
+  objective-c:
+    title: 'Objective-CのEarly Access条件'
+    url: 'https://docs.snyk.io/supported-languages/supported-languages-list/swift-and-objective-c'
+  rust:
+    title: 'RustのEarly Access条件'
+    url: 'https://docs.snyk.io/supported-languages/supported-languages-list/rust'
+  workflow:
+    title: 'SnykのSCM・CI/CD・CLI連携'
     url: 'https://docs.snyk.io/developer-tools/overview'
   code:
-    title: 'Snyk Codeのドキュメント'
-    url: 'https://docs.snyk.io/scan-with-snyk/snyk-code'
-  hosting:
-    title: 'Regional hosting and data residency'
-    url: 'https://docs.snyk.io/snyk-data-and-governance/regional-hosting-and-data-residency'
+    title: 'Snyk Codeの機能と提供方式'
+    url: 'https://docs.snyk.io/scan-fix-and-prevent/scan-with-snyk/snyk-code'
+  counts:
+    title: 'スキャン契機とテスト数の定義'
+    url: 'https://docs.snyk.io/snyk-data-and-governance/what-counts-as-a-test'
+  cli:
+    title: 'CLIでのSnyk Code解析と結果出力'
+    url: 'https://docs.snyk.io/developer-tools/snyk-cli/commands/code-test'
+  ide:
+    title: 'IDE拡張での解析'
+    url: 'https://docs.snyk.io/developer-tools/integrations/snyk-ide-plugins-and-extensions'
+  data:
+    title: 'ソースコードと解析結果の取り扱い'
+    url: 'https://docs.snyk.io/snyk-data-and-governance/how-snyk-handles-your-data'
+  deployment:
+    title: 'SnykのSaaS・Private Cloud・オンプレミス提供'
+    url: 'https://snyk.io/platform/deployment-options/'
+  local-engine:
+    title: 'Local Engineの提供状況と解析データ'
+    url: 'https://docs.snyk.io/scan-fix-and-prevent/scan-with-snyk/snyk-code/snyk-code-local-engine'
   price:
-    title: 'Snykの公開料金'
-    url: 'https://snyk.io/plans/'
+    title: 'Snykの現行プランと料金'
+    url: 'https://snyk.io/jp/plans/'
+  custom-rules:
+    title: 'Rule Extensionsの機能と利用条件'
+    url: 'https://docs.snyk.io/scan-fix-and-prevent/scan-with-snyk/snyk-code/rule-extensions'
+  custom-extensions:
+    title: '対応言語・ファイル形式一覧'
+    url: 'https://docs.snyk.io/supported-languages/supported-languages-package-managers-and-frameworks'
+  pr-checks:
+    title: 'Snyk Code PR Checksの設定と対応範囲'
+    url: 'https://updates.snyk.io/pr-checks-for-snyk-code-are-now-generally-available-309526/'
+  pr-comments:
+    title: 'PRの要約コメントとインラインコメント'
+    url: 'https://learn.snyk.io/lesson/checking-your-code-with-pr-checks/'
+  pr-summary:
+    title: 'PRチェックの要約コメント'
+    url: 'https://updates.snyk.io/redesigned-summary-comments-for-pull-requests/'
+  analytics:
+    title: '組織・グループ単位のAnalytics'
+    url: 'https://updates.snyk.io/analytics-now-available-for-groups-and-organizations/'
+  issue-analytics:
+    title: 'Enterprise Issue Analyticsの利用条件'
+    url: 'https://learn.snyk.io/lesson/using-issue-analytics/'
+  support:
+    title: 'サポートプランとSuccess Offering'
+    url: 'https://docs.snyk.io/snyk-data-and-governance/snyk-terms-of-support-and-services-glossary'
+  japanese:
+    title: '日本語サポートの案内'
+    url: 'https://go.snyk.io/jp-lp'
+  success-options:
+    title: 'Success Offeringの内容'
+    url: 'https://snyk.io/jp/services/'
 offerings:
   - id: 'snyk-code'
     name: 'Snyk Code'
@@ -55,166 +112,407 @@ offerings:
         'VB.NET',
       ]
     languageNotes:
-      text: 'Snyk CodeのPHP対応は5.2–8.5です。Dart、Groovy、Objective-C、RustはEarly Accessです。'
-      sources: ['languages', 'php', 'python']
+      text: 'COBOL、Dart、Groovy、Objective-C、RustはEnterprise限定のEarly Accessです。PHPは5.2–8.0、Pythonは3.12まで。Rubyはファイル間解析に対応しません。'
+      sources: [languages, php, python, cobol, dart, groovy, objective-c, rust]
     integrations:
       github:
         coverage: supported
-        text: GitHubでのSCM連携。言語表のSCM対応に基づきます。
-        sources:
-          - integration
-          - languages
-        languageRules:
-          - languages:
-              - Dart
-              - Rust
-            status: unsupported
-            note: 対応表ではこの実行方式は対象外です。
-          - languages:
-              - Groovy
-            status: unverified
-            note: Early Accessの実行方式は要確認です。
+        sources: [workflow, languages]
       jenkins:
         coverage: supported
-        text: JenkinsからのCLI・CI/CD連携。対応言語は公開のCI/CD対応表に基づきます。
-        sources:
-          - integration
-          - languages
-        languageRules:
-          - languages:
-              - Dart
-              - Rust
-            status: unsupported
-            note: 対応表ではこの実行方式は対象外です。
-          - languages:
-              - Groovy
-            status: unverified
-            note: Early Accessの実行方式は要確認です。
+        text: JenkinsからSnyk CLIを実行できます。
+        sources: [workflow, cli]
       actions:
         coverage: supported
-        text: GitHub ActionsからのCLI・CI/CD連携。対応言語は公開のCI/CD対応表に基づきます。
-        sources:
-          - integration
-          - languages
-        languageRules:
-          - languages:
-              - Dart
-              - Rust
-            status: unsupported
-            note: 対応表ではこの実行方式は対象外です。
-          - languages:
-              - Groovy
-            status: unverified
-            note: Early Accessの実行方式は要確認です。
+        text: GitHub ActionsからSnyk CLIを実行できます。
+        sources: [workflow, cli]
       cli:
         coverage: supported
-        text: Snyk CodeのCLI対応は公式の言語別表に基づきます。
-        sources:
-          - integration
-          - languages
-        languageRules:
-          - languages:
-              - Dart
-              - Rust
-            status: unsupported
-            note: 対応表ではこの実行方式は対象外です。
-          - languages:
-              - Groovy
-            status: unverified
-            note: Early Accessの実行方式は要確認です。
+        text: Snyk CLIからSnyk Codeの解析を実行できます。
+        sources: [cli, languages]
     pricing:
-      - models:
-          - free-private
-        plan: Free
-        label: 無料
-        text: コード検査は月100回までです。対象プロジェクト数などに上限があります。
-        sources:
-          - price
-      - models:
-          - published
-        plan: Team
-        label: $25〜 / 月
-        text: 最大10開発者向け。Codeの検査上限は月1,000回です。
-        sources:
-          - price
-      - models:
-          - usage
-          - quote
-        plan: Enterprise
-        label: 要見積もり
-        text: クレジット制です。Codeの利用量はコントリビューターと日数に基づきます。
-        sources:
-          - price
+      - plan: 'Free'
+        models: [free-private]
+        label: '$0 / 月'
+        text: 'Snyk Codeは月100テスト、5 Projectsまで。テスト上限は非公開リポジトリに適用されます。'
+        sources: [price, counts]
+      - plan: 'Team'
+        models: [published]
+        label: '$25〜 / 月'
+        text: '最大10開発者向け。Snyk Codeは月1,000テスト、100 Projectsまで。料金の課金単位は公開資料で確認できません。'
+        sources: [price, counts]
+      - plan: 'Enterprise'
+        models: [usage, quote]
+        label: '要見積もり'
+        text: '前払いクレジット制。Codeは1 credit（$1）/ Active Contributor / 日です。'
+        sources: [price]
+      - plan: 'Flex Success'
+        addOn: true
+        models: [quote]
+        label: '別途見積もり'
+        text: 'Enterprise向け追加サポート。年12回の予約制Success Manager相談などを含みます。'
+        sources: [support, success-options]
+      - plan: 'Gold Success'
+        addOn: true
+        models: [quote]
+        label: '別途見積もり'
+        text: 'Enterprise向け追加サポート。24x7受付と専任Success Managerを含みます。'
+        sources: [support, success-options]
+      - plan: 'Platinum Success'
+        addOn: true
+        models: [quote]
+        label: '別途見積もり'
+        text: 'Enterprise向け追加サポート。24x7受付、専任技術支援、優先対応を含みます。'
+        sources: [support, success-options]
     facts:
       analysis:
-        text: 'ソースのセキュリティルールと、対応言語でのファイル間解析を利用できます。'
-        sources: ['languages', 'code']
+        text: '対応言語のソースコードを解析し、ルールに基づく脆弱性やファイル間のデータフローを検出します。'
+        sources: [code, languages]
       delivery:
-        text: SaaS（Snyk）。
-        sources: ['hosting', 'code']
+        text: '通常の解析はSnykのSaaSで実行します。社内設置のBrokerはSCM接続の中継です。EnterpriseはSnyk管理のPrivate Cloudも選べます。ローカル解析は非推奨のLocal Engineを持つ既存顧客のみで、新規導入できません。'
+        sources: [deployment, local-engine, data]
       workflow:
-        text: 'GitHubからの取り込みやPRチェック、CLIからの解析が可能です。Jenkinsを含むCIの手順があります。'
-        sources: ['integration', 'code']
+        text: 'GitHubなどのSCM連携、IDE、CLI、CI/CDから実行できます。'
+        sources: [workflow, code]
       customization:
-        text: '対象拡張子は言語別に公開されています。カスタムルールの対応も言語ごとに確認します。'
-        sources: ['php', 'python']
+        text: 'EnterpriseのRule Extensionsで既存ルールにカスタム関数を加えられます。任意ルールの新規作成とは異なります。'
+        sources: [custom-rules]
       operations:
-        text: 'プランによってサポートの条件が異なります。Teamの公開料金表には翌営業日のサポートが記載されています。'
-        sources: ['price']
+        text: 'Free／Teamは翌営業日対応、Enterpriseは標準24x5です。Enterpriseでは追加Success Offeringを選べます。'
+        sources: [support]
       eligibility:
         summary: Free / Team / Enterprise
-        text: Snyk Codeが対象です。Free、Team、Enterpriseで検査回数や利用可能な機能・サポートが異なります。
-        sources:
-          - price
-          - code
-    languageRules:
-      - languages:
-          - Dart
-          - Groovy
-          - Objective-C
-          - Rust
-        status: conditional
-        note: Early Accessです。実行方式ごとの対応範囲を確認します。
+        text: 'コード解析の利用量、分析機能、組織管理、サポート内容がプランで異なります。'
+        sources: [price, support]
     versions:
       PHP:
-        text: Snyk CodeのPHP対応は5.2–8.5。
+        text: 'Snyk CodeのPHP対応は5.2–8.0です。'
         ranges:
           - from: '5.2'
-            through: '8.5'
+            through: '8.0'
     capabilities:
       fullScan:
         status: supported
-        text: 対応するリポジトリを取り込むか、CLIでSnyk Codeの解析を実行できます。
-        sources:
-          - code
-          - integration
+        text: 'SCM連携またはCLIからリポジトリを解析できます。'
+        sources: [code, cli]
       prScan:
         status: supported
-        text: 対応するSCMにPRチェックを設定できます。
-        sources:
-          - code
-          - integration
+        text: '対応SCMでPR Checksを有効にできます。'
+        sources: [pr-checks]
       crossFile:
         status: conditional
-        text: 対応言語ではファイル間解析を利用できます。対象言語は言語別の資料で確認します。
-        sources:
-          - languages
-          - php
-          - python
+        text: 'Ruby以外の対応言語でファイル間解析を利用できます。Early Access言語はEnterprise契約と機能有効化が必要です。'
+        sources: [code, languages]
       customExtensions:
         status: unverified
-        text: PHPの解析対象は公開されている拡張子を確認します。独自拡張子の追加は要確認です。
-        sources:
-          - php
+        text: '対応ファイル形式は公開されていますが、任意の拡張子を追加する設定方法は確認できません。'
+        sources: [custom-extensions]
       customRules:
-        status: unverified
-        text: 公式資料にCustom Rulesへの言及はありますが、現在の言語別資料では利用できるプラン・言語・設定方法を確認できていません。
-        sources:
-          - custom-rules
-          - python
+        status: conditional
+        text: 'Enterprise限定で既存ルールにカスタム関数を追加できます。任意の新規ルール作成は公開資料で確認できません。'
+        sources: [custom-rules]
       findingManagement:
         status: supported
-        text: インポートしたプロジェクトの結果を管理できます。組織・グループ横断のレポートはEnterpriseの機能です。
-        sources:
-          - code
-          - price
+        text: 'Snyk Web UIでProjectごとの指摘を確認できます。Group／Org Analyticsの提供は案内されていますが、Issue Analyticsのプラン別条件は公開資料で確認できません。'
+        sources: [code, analytics, issue-analytics]
+    diagnosis:
+      - id: 'free'
+        edition: 'Free'
+        contract: 'https://snyk.io/plans/'
+        pricingPlans: ['Free']
+        pricingCards: true
+        languages:
+          source: 'https://docs.snyk.io/supported-languages/supported-languages-package-managers-and-frameworks'
+          rules:
+            - languages: [COBOL, Dart, Groovy, Objective-C, Rust]
+              status: unsupported
+              note: 'はEnterprise限定のEarly Accessです。'
+        editor: &snyk-editor
+          transfer: code
+          evidence:
+            status: supported
+            note: '対応IDEの拡張機能で編集中に解析できます。保存時または自動保存時の動作はIDEにより異なります。'
+            source: 'https://docs.snyk.io/developer-tools/integrations/snyk-ide-plugins-and-extensions'
+        customization: &snyk-free-customization
+          customRules:
+            status: unsupported
+            note: 'Rule ExtensionsはEnterprise限定です。'
+            source: customRules
+          customExtensions:
+            status: unverified
+            note: '任意の拡張子を登録して解析する方法は公開資料で確認できません。'
+            source: customExtensions
+        serviceFindings: &snyk-service-findings
+          note: 'Snykは解析時にソースコードへアクセスし、一時的にキャッシュした後に削除します。指摘位置と解析結果はSnykに保存されます。'
+          sources: [data]
+        japaneseSupport: &snyk-free-japanese
+          note: '日本語サポートがあります。Freeの技術サポートは翌営業日（現地営業時間内）です。'
+          sources: [japanese, support]
+        executionMethods: &snyk-execution-methods
+          - label: '① GitHubリポジトリ連携'
+            note: 'GitHubリポジトリをSnykに連携し、Snyk Codeで解析します。'
+            sources: [workflow, code]
+          - label: '② CI/CDパイプラインからの解析'
+            note: 'GitHub ActionsやJenkinsなどからSnyk CLIを実行し、解析を依頼します。'
+            sources: [workflow, cli]
+          - label: '③ CLIからの直接実行'
+            note: 'ローカルPCやサーバーでSnyk CLIを実行し、解析を依頼します。'
+            sources: [cli]
+          - label: '④ IDE拡張機能からの解析'
+            note: '対応IDEの拡張機能から、コーディング中に診断できます。'
+            sources: [ide]
+        routes:
+          - &snyk-editor-route
+            delivery: saas
+            transfer: code
+            findingsDestination: 'IDEに表示'
+            evidence:
+              status: supported
+              note: 'Snyk IDE拡張からSnyk Codeの解析を実行します。'
+              source: 'https://docs.snyk.io/developer-tools/integrations/snyk-ide-plugins-and-extensions'
+            method: 'Snyk IDE'
+            editorOnly: true
+          - &snyk-github-route
+            delivery: saas
+            transfer: code
+            findingsDestination: '提供元のサービスで管理'
+            evidence:
+              status: supported
+              note: '連携したGitHubリポジトリをSnykの環境で解析します。'
+              source: analysis
+            integration: github-app
+            scans: &snyk-scm-scans
+              push:
+                event:
+                  status: supported
+                  note: '連携SCMでPush時のテストを設定できます。'
+                  source: 'https://docs.snyk.io/snyk-data-and-governance/what-counts-as-a-test'
+                scopes:
+                  full:
+                    status: supported
+                    note: '連携したProjectのリポジトリ全体を解析します。'
+                    source: fullScan
+                  diff:
+                    status: unverified
+                    note: 'Push時の解析は可能ですが、差分だけに限定する機能は公開資料で確認できません。'
+                    source: 'https://docs.snyk.io/snyk-data-and-governance/what-counts-as-a-test'
+              pull:
+                event:
+                  status: supported
+                  note: '対応SCMでSnyk Code PR Checksを有効にできます。'
+                  source: prScan
+                scopes:
+                  full:
+                    status: unverified
+                    note: 'PR Checksは対応しますが、Snyk Codeの解析対象がリポジトリ全体か差分だけかは公開資料に記載されていません。'
+                    source: 'https://updates.snyk.io/pr-checks-for-snyk-code-are-now-generally-available-309526/'
+                  diff:
+                    status: unverified
+                    note: 'PR Checksは対応しますが、Snyk Codeの解析対象がリポジトリ全体か差分だけかは公開資料に記載されていません。'
+                    source: 'https://updates.snyk.io/pr-checks-for-snyk-code-are-now-generally-available-309526/'
+              schedule:
+                event:
+                  status: supported
+                  note: '連携Projectを設定した頻度で再テストできます。'
+                  source: 'https://docs.snyk.io/snyk-data-and-governance/what-counts-as-a-test'
+                scopes:
+                  full:
+                    status: supported
+                    note: '定期再テストは監視中のProjectを解析します。'
+                    source: 'https://docs.snyk.io/snyk-data-and-governance/what-counts-as-a-test'
+                  diff:
+                    status: unsupported
+                    note: '定期再テストは差分だけの解析ではありません。'
+                    source: 'https://docs.snyk.io/snyk-data-and-governance/what-counts-as-a-test'
+              manual:
+                event:
+                  status: supported
+                  note: 'Web UIからProjectの再テストを実行できます。'
+                  source: analysis
+                scopes:
+                  full:
+                    status: supported
+                    note: 'Projectのリポジトリ全体を再解析します。'
+                    source: fullScan
+                  diff:
+                    status: unverified
+                    note: '手動の差分だけの解析を指定する機能は公開資料で確認できません。'
+                    source: 'https://docs.snyk.io/developer-tools/snyk-cli/commands/code-test'
+            features: &snyk-free-github-features
+              repo-dashboard:
+                status: supported
+                note: 'Snyk Web UIで連携Projectの指摘を確認できます。'
+                source: findingManagement
+              pr-report:
+                status: supported
+                note: 'PR Checksと要約コメントに対応します。指摘ごとのインラインコメントはEarly Accessです。'
+                source: 'https://learn.snyk.io/lesson/checking-your-code-with-pr-checks/'
+              org-scan:
+                status: conditional
+                note: 'SCMでアクセスを許可したリポジトリを登録できます。Freeは5 Projects、月100テストまでです。'
+                source: 'https://snyk.io/plans/'
+              org-dashboard:
+                status: unverified
+                note: 'Group／Org Analyticsは提供されていますが、FreeでIssue Analyticsを利用できるかは公開資料で確認できません。'
+                source: 'https://updates.snyk.io/analytics-now-available-for-groups-and-organizations/'
+          - &snyk-actions-route
+            delivery: saas
+            transfer: code
+            findingsDestination: 'CIジョブに出力'
+            transferNote: 'snyk code test --reportを指定すると、Snyk Web UIにも結果を送信できます。'
+            evidence:
+              status: supported
+              note: 'GitHub ActionsからSnyk CLIを実行します。解析はSnykの環境で行います。'
+              source: 'https://docs.snyk.io/developer-tools/snyk-cli/commands/code-test'
+            scans: *snyk-scm-scans
+            integration: actions-remote
+            features: &snyk-free-ci-features
+              repo-dashboard:
+                status: conditional
+                note: '--reportを指定して結果をSnyk Web UIへ送信します。'
+                source: 'https://docs.snyk.io/developer-tools/snyk-cli/commands/code-test'
+              org-dashboard:
+                status: unverified
+                note: 'Group／Org Analyticsは提供されていますが、FreeでIssue Analyticsを利用できるかは公開資料で確認できません。'
+                source: 'https://updates.snyk.io/analytics-now-available-for-groups-and-organizations/'
+            includeIntegrationLabel: true
+          - &snyk-jenkins-route
+            delivery: saas
+            transfer: code
+            findingsDestination: 'CIジョブに出力'
+            transferNote: 'snyk code test --reportを指定すると、Snyk Web UIにも結果を送信できます。'
+            evidence:
+              status: supported
+              note: 'JenkinsからSnyk CLIを実行します。解析はSnykの環境で行います。'
+              source: 'https://docs.snyk.io/developer-tools/snyk-cli/commands/code-test'
+            scans: *snyk-scm-scans
+            integration: jenkins
+            features: *snyk-free-ci-features
+            includeIntegrationLabel: true
+          - &snyk-cli-route
+            delivery: saas
+            transfer: code
+            findingsDestination: '実行環境に出力'
+            transferNote: 'snyk code test --reportを指定すると、Snyk Web UIにも結果を送信できます。'
+            evidence:
+              status: supported
+              note: 'Snyk CLIからSnyk Codeの解析を実行します。CLIを実行する場所はローカルPCやサーバーを選べますが、解析サービスはSnykです。'
+              source: 'https://docs.snyk.io/developer-tools/snyk-cli/commands/code-test'
+            scans: *snyk-scm-scans
+            method: 'Snyk CLI'
+            features: *snyk-free-ci-features
+      - id: 'team'
+        edition: 'Team'
+        contract: 'https://snyk.io/plans/'
+        pricingPlans: ['Team']
+        pricingCards: true
+        languages:
+          source: 'https://docs.snyk.io/supported-languages/supported-languages-package-managers-and-frameworks'
+          rules:
+            - languages: [COBOL, Dart, Groovy, Objective-C, Rust]
+              status: unsupported
+              note: 'はEnterprise限定のEarly Accessです。'
+        editor: *snyk-editor
+        customization: *snyk-free-customization
+        serviceFindings: *snyk-service-findings
+        japaneseSupport:
+          note: '日本語サポートがあります。Teamの技術サポートは翌営業日（現地営業時間内）です。'
+          sources: [japanese, support]
+        executionMethods: *snyk-execution-methods
+        routes:
+          - *snyk-editor-route
+          - <<: *snyk-github-route
+            features: &snyk-team-github-features
+              repo-dashboard:
+                status: supported
+                note: 'Snyk Web UIで連携Projectの指摘を確認できます。'
+                source: findingManagement
+              pr-report:
+                status: supported
+                note: 'PR Checksと要約コメントに対応します。指摘ごとのインラインコメントはEarly Accessです。'
+                source: 'https://learn.snyk.io/lesson/checking-your-code-with-pr-checks/'
+              org-scan:
+                status: conditional
+                note: 'SCMでアクセスを許可したリポジトリを登録できます。Teamは100 Projects、月1,000テスト、最大10開発者までです。'
+                source: 'https://snyk.io/jp/plans/'
+              org-dashboard:
+                status: unverified
+                note: 'Group／Org Analyticsは提供されていますが、TeamでIssue Analyticsを利用できるかは公開資料で確認できません。'
+                source: 'https://updates.snyk.io/analytics-now-available-for-groups-and-organizations/'
+          - <<: *snyk-actions-route
+            features: &snyk-team-ci-features
+              repo-dashboard:
+                status: conditional
+                note: '--reportを指定して結果をSnyk Web UIへ送信します。'
+                source: 'https://docs.snyk.io/developer-tools/snyk-cli/commands/code-test'
+              org-dashboard:
+                status: unverified
+                note: 'Group／Org Analyticsは提供されていますが、TeamでIssue Analyticsを利用できるかは公開資料で確認できません。'
+                source: 'https://updates.snyk.io/analytics-now-available-for-groups-and-organizations/'
+          - <<: *snyk-jenkins-route
+            features: *snyk-team-ci-features
+          - <<: *snyk-cli-route
+            features: *snyk-team-ci-features
+      - id: 'enterprise'
+        edition: 'Enterprise'
+        contract: 'https://snyk.io/plans/'
+        pricingPlans: ['Enterprise', 'Flex Success', 'Gold Success', 'Platinum Success']
+        pricingCards: true
+        languages:
+          source: 'https://docs.snyk.io/supported-languages/supported-languages-package-managers-and-frameworks'
+          rules:
+            - languages: [COBOL, Dart, Groovy, Objective-C, Rust]
+              status: conditional
+              note: 'はEnterprise限定のEarly Accessです。Snyk Previewで有効化してください。'
+        editor: *snyk-editor
+        customization: &snyk-enterprise-customization
+          customRules:
+            status: conditional
+            note: 'Enterprise限定で既存ルールに社内サニタイザーなどの関数を追加できます。任意の新規ルール作成は公開資料で確認できません。'
+            source: customRules
+          customExtensions:
+            status: unverified
+            note: '任意の拡張子を登録して解析する方法は公開資料で確認できません。'
+            source: customExtensions
+        serviceFindings:
+          note: '通常のSaaS解析ではコードを一時キャッシュ後に削除し、結果を保存します。既存Local Engine環境ではコードを社内で解析し、結果をSnyk Web UIへ送信します。非推奨で新規導入はできません。'
+          sources: [data, local-engine]
+        japaneseSupport:
+          note: '日本語サポートがあります。標準は24x5です。Gold／Platinumの24x7は営業時間外の対応が英語です。'
+          sources: [japanese, support]
+        executionMethods: *snyk-execution-methods
+        routes:
+          - *snyk-editor-route
+          - <<: *snyk-github-route
+            features:
+              repo-dashboard:
+                status: supported
+                note: 'Snyk Web UIで連携Projectの指摘を確認できます。'
+                source: findingManagement
+              pr-report:
+                status: supported
+                note: 'PR Checksと要約コメントに対応します。指摘ごとのインラインコメントはEarly Accessです。'
+                source: 'https://learn.snyk.io/lesson/checking-your-code-with-pr-checks/'
+              org-scan:
+                status: supported
+                note: 'SCMでアクセスを許可した組織内のリポジトリをまとめて登録・解析できます。'
+                source: findingManagement
+              org-dashboard:
+                status: supported
+                note: 'Enterprise Issue AnalyticsでGroup／Org単位の指摘を確認できます。Group／Org Admin権限が必要です。'
+                source: 'https://learn.snyk.io/lesson/using-issue-analytics/'
+          - <<: *snyk-actions-route
+            features: &snyk-enterprise-ci-features
+              repo-dashboard:
+                status: conditional
+                note: '--reportを指定して結果をSnyk Web UIへ送信します。'
+                source: 'https://docs.snyk.io/developer-tools/snyk-cli/commands/code-test'
+              org-dashboard:
+                status: conditional
+                note: '--reportで結果を送信し、EnterpriseのGroup／Org Analytics権限を設定してください。'
+                source: 'https://updates.snyk.io/analytics-now-available-for-groups-and-organizations/'
+          - <<: *snyk-jenkins-route
+            features: *snyk-enterprise-ci-features
+          - <<: *snyk-cli-route
+            features: *snyk-enterprise-ci-features
+        documentation: 'https://docs.snyk.io/scan-fix-and-prevent/scan-with-snyk/snyk-code'

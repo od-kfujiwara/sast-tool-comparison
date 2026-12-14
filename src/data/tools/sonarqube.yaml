@@ -1,46 +1,126 @@
 name: 'SonarQube'
-vendor: 'SonarSource'
+vendor: 'Sonar'
 logo: 'sonarqube'
-summary: 'コード品質とセキュリティを継続的に確認するプラットフォームです。Community BuildとSonarQube Server Developer Editionを掲載します。'
-verifiedOn: '2026-12-08'
+summary: 'Community Build、SonarQube Cloud、SonarQube Serverの契約構成を掲載します。'
+verifiedOn: '2026-12-14'
 sources:
-  editions:
-    title: 'エディション間の機能比較'
-    url: 'https://docs.sonarsource.com/sonarqube-community-build/feature-comparison-table'
-  download:
-    title: 'エディション別の対応言語'
-    url: 'https://www.sonarsource.com/products/sonarqube/downloads/'
   community:
-    title: 'Community Build製品情報'
-    url: 'https://www.sonarsource.com/open-source-editions/sonarqube-community-edition/'
-  server:
-    title: 'Serverの言語・料金・連携'
-    url: 'https://www.sonarsource.com/get-started/server/'
-  pricing:
-    title: 'SonarQube Serverの価格'
+    title: 'Community Buildの機能比較'
+    url: 'https://docs.sonarsource.com/sonarqube-community-build/feature-comparison-table'
+  community-download:
+    title: 'Community Buildのダウンロード'
+    url: 'https://www.sonarsource.com/products/sonarqube/downloads/'
+  community-languages:
+    title: 'Community Buildの対応言語'
+    url: 'https://docs.sonarsource.com/sonarqube-community-build/analyzing-source-code/languages/overview'
+  cloud-plans:
+    title: 'SonarQube Cloudのプランと機能'
+    url: 'https://docs.sonarsource.com/sonarqube-cloud/administering-sonarcloud/managing-subscription/subscription-plans'
+  cloud-pricing:
+    title: 'SonarQube Cloudの料金'
+    url: 'https://www.sonarsource.com/plans-and-pricing/'
+  cloud-languages:
+    title: 'SonarQube Cloudの対応言語'
+    url: 'https://docs.sonarsource.com/sonarqube-cloud/discovering-sonarcloud/overview'
+  server-plans:
+    title: 'SonarQube Serverのプランと料金'
     url: 'https://www.sonarsource.com/plans-and-pricing/sonarqube/'
-  suffix:
+  server-languages:
+    title: 'SonarQube Serverの対応言語'
+    url: 'https://docs.sonarsource.com/sonarqube-server/analyzing-source-code/languages/overview'
+  php-server:
+    title: 'ServerとCommunity BuildのPHP対応'
+    url: 'https://docs.sonarsource.com/sonarqube-server/analyzing-source-code/languages/php-analysis'
+  php-cloud:
+    title: 'CloudのPHP対応'
+    url: 'https://docs.sonarsource.com/sonarqube-cloud/analyzing-source-code/languages/php-analysis'
+  cloud-concepts:
+    title: 'Cloudの自動解析・CI解析と結果'
+    url: 'https://docs.sonarsource.com/sonarqube-cloud/analyzing-source-code/concepts'
+  cloud-github:
+    title: 'CloudとGitHubの連携'
+    url: 'https://docs.sonarsource.com/sonarqube-cloud/getting-started/github'
+  cloud-ci:
+    title: 'CloudのCI/CD解析設定'
+    url: 'https://docs.sonarsource.com/sonarqube-cloud/analyzing-source-code/ci-based-analysis/overview-of-integrated-cis'
+  cloud-pr:
+    title: 'CloudのPull Request解析'
+    url: 'https://docs.sonarsource.com/sonarqube-cloud/analyzing-source-code/pull-request-analysis'
+  cloud-results:
+    title: 'Cloudの解析結果とプロジェクト画面'
+    url: 'https://docs.sonarsource.com/sonarqube-cloud/managing-your-projects/retrieving-projects'
+  cloud-dashboard:
+    title: 'Cloudのダッシュボードとプラン条件'
+    url: 'https://docs.sonarsource.com/sonarqube-cloud/managing-your-projects/dashboards/viewing-and-managing-dashboards'
+  cloud-import:
+    title: 'Cloudへのリポジトリ一括インポート'
+    url: 'https://docs.sonarsource.com/sonarqube-cloud/managing-your-projects/administering-your-projects/setting-up-project'
+  cloud-data:
+    title: 'SonarQube Cloudのデータ取扱い'
+    url: 'https://www.sonarsource.com/trust-center/'
+  server-ci:
+    title: 'ServerのCI/CD解析'
+    url: 'https://docs.sonarsource.com/sonarqube-server/analyzing-source-code/ci-integration/overview'
+  server-actions:
+    title: 'GitHub ActionsでServerを解析'
+    url: 'https://docs.sonarsource.com/sonarqube-server/analyzing-source-code/ci-integration/github-actions'
+  server-jenkins:
+    title: 'JenkinsでServerを解析'
+    url: 'https://docs.sonarsource.com/sonarqube-server/analyzing-source-code/ci-integration/jenkins-integration/add-analysis-to-job'
+  server-pr:
+    title: 'ServerのPull Request解析'
+    url: 'https://docs.sonarsource.com/sonarqube-server/discovering/code-analysis/pull-request-analysis'
+  server-github:
+    title: 'ServerとGitHubのPull Request連携'
+    url: 'https://docs.sonarsource.com/sonarqube-server/devops-platform-integration/github-integration/setting-up-at-project-level'
+  server-results:
+    title: 'Serverの解析結果画面'
+    url: 'https://docs.sonarsource.com/sonarqube-server/user-guide/viewing-projects/retrieving-projects'
+  server-applications:
+    title: '複数プロジェクトをまとめるApplications'
+    url: 'https://docs.sonarsource.com/sonarqube-server/user-guide/applications'
+  server-portfolios:
+    title: 'Enterprise以上のポートフォリオ'
+    url: 'https://docs.sonarsource.com/sonarqube-server/user-guide/viewing-reports/portfolios'
+  server-data-center:
+    title: 'Data Center Editionの高可用性構成'
+    url: 'https://docs.sonarsource.com/sonarqube-server/server-installation/data-center-edition/dce-topology'
+  server-extensions:
     title: '言語ごとのファイル拡張子設定'
+    url: 'https://docs.sonarsource.com/sonarqube-server/project-administration/adjusting-analysis/setting-analysis-scope/excluding-based-on-file-extension'
+  cloud-extensions:
+    title: 'Cloudのファイル拡張子設定'
+    url: 'https://docs.sonarsource.com/sonarqube-cloud/managing-your-projects/project-analysis/setting-analysis-scope/excluding-based-on-file-extension'
+  community-extensions:
+    title: 'Community Buildのファイル拡張子設定'
     url: 'https://docs.sonarsource.com/sonarqube-community-build/project-administration/adjusting-analysis/setting-analysis-scope/excluding-based-on-file-extension'
-  php:
-    title: 'Community BuildのPHP対応'
-    url: 'https://docs.sonarsource.com/sonarqube-community-build/analyzing-source-code/languages/php-analysis'
-  rules:
-    title: 'Serverのセキュリティルール'
-    url: 'https://docs.sonarsource.com/sonarqube-server/quality-standards-administration/managing-rules/security-related-rules'
   custom-rules:
-    title: '独自のコード解析ルールの追加'
+    title: '独自ルールの追加方法'
     url: 'https://docs.sonarsource.com/sonarqube-server/extension-guide/adding-coding-rules'
+  cloud-security:
+    title: 'Cloud Advanced Securityの利用条件'
+    url: 'https://docs.sonarsource.com/sonarqube-community-build/feature-comparison-table'
+  editor:
+    title: 'SonarQube for IDEの解析と接続モード'
+    url: 'https://docs.sonarsource.com/sonarqube-cloud/analyzing-source-code/connected-mode'
+  support:
+    title: 'Sonarのサポート窓口・サポート内容'
+    url: 'https://www.sonarsource.com/support/'
+  japanese:
+    title: '日本語の製品案内と問い合わせ先'
+    url: 'https://www.sonarsource.com/jp/company/contact/'
 offerings:
   - id: 'community-build'
     name: 'Community Build'
+    edition: 'Community Build'
+    integrations: {}
     languages:
       [
-        'Azure Resource Manager/Bicep',
-        'C#',
+        'Azure Resource Manager',
         'CloudFormation',
+        'C#',
         'CSS',
-        'Dockerfile',
+        'Docker',
         'Flex',
         'Go',
         'HTML',
@@ -50,254 +130,908 @@ offerings:
         'Kubernetes/Helm',
         'PHP',
         'Python',
-        'R',
-        'Ruby',
-        'Rust',
-        'Scala',
+        'Secrets',
         'Terraform',
         'TypeScript',
         'VB.NET',
         'XML',
       ]
     languageNotes:
-      text: 'ダウンロードページ掲載の言語・構成形式です。Community Buildの公式資料ではPHP 5.0–8.4が完全対応とされています。'
-      sources: ['download', 'php']
-    integrations:
-      jenkins:
-        coverage: supported
-        text: JenkinsからCommunity Buildのスキャナーを実行できます。
-        sources:
-          - community
-          - editions
-      actions:
-        coverage: supported
-        text: GitHub Actionsからメインブランチの解析を実行できます。
-        sources:
-          - community
-          - editions
-      gitlab:
-        coverage: supported
-        text: GitLab CI/CDでメインブランチのスキャナーを実行できます。
-        sources:
-          - community
-          - editions
-      cli:
-        coverage: supported
-        text: 対象プロジェクト用のSonarScannerを使います。
-        sources:
-          - community
-          - php
+      text: 'Ruby、Rust、Scalaは26.11以降、別途コミュニティ製プラグインが必要です。PHP 5.0–8.4は完全対応です。'
+      sources: [community-languages, php-server]
     pricing:
-      - models:
-          - free-private
-        label: 無料
-        text: 非公開ソースにも利用できる無料版です。サーバーや運用にかかる費用を見込みます。
-        sources:
-          - community
+      - plan: Community Build
+        models: [free-private]
+        label: '$0'
+        text: 'ソフトウェアは無料です。サーバーと運用の費用は別途かかります。'
+        sources: [community, community-languages]
     facts:
       analysis:
-        text: 'コード品質の問題、基本的な脆弱性、手動で確認するSecurity Hotspotを検出します。インジェクション検出用のデータフロー解析はServerなどの有償構成で利用できます。'
-        sources: ['download', 'editions']
+        text: '対応言語の品質問題、基本的な脆弱性、Security Hotspotsを検出します。'
+        sources: [community, community-languages]
       delivery:
-        text: セルフホスト（SonarQube Community Build）。
-        sources: ['download']
+        text: 'セルフホスト型。'
+        sources: [community]
       workflow:
-        text: 'スキャナーをJenkinsなどから実行できます。Community Buildのブランチ解析はメインブランチが対象です。'
-        sources: ['community', 'editions']
+        text: 'SonarScannerをCIやコマンドラインから実行できます。解析対象はメインブランチです。'
+        sources: [community, server-ci]
       customization:
-        text: '言語ごとの拡張子を設定できます。独自拡張子を追加した場合は、解析ログと結果で取り込みを確認します。'
-        sources: ['suffix', 'php']
+        text: '独自ルールはプラグインやXPathなどで追加できます。方法と対応範囲は言語によって異なります。'
+        sources: [custom-rules]
       operations:
-        text: 'ダッシュボードで課題を確認し、品質プロファイルと品質ゲートを設定できます。'
-        sources: ['community', 'editions']
+        text: '解析結果は自社管理のSonarQube上で確認します。'
+        sources: [community]
       eligibility:
-        summary: セルフホスト
-        text: Community Buildの無料・セルフホスト構成が対象です。
-        sources:
-          - community
-          - editions
+        summary: '無料・セルフホスト'
+        text: 'Community Buildを自社環境に導入する構成です。'
+        sources: [community]
     versions:
       PHP:
-        text: Community BuildではPHP 5.0–8.4が完全対応とされています。
+        text: 'PHP 5.0–8.4を完全サポートします。'
         ranges:
           - from: '5.0'
             through: '8.4'
     capabilities:
       fullScan:
         status: supported
-        text: メインブランチの全体解析を実行できます。
-        sources:
-          - community
-          - editions
+        text: 'メインブランチの全体解析に対応します。'
+        sources: [community]
       prScan:
         status: unsupported
-        text: Community Buildのエディション表ではPR解析は提供外です。
-        sources:
-          - editions
+        text: 'Community BuildはPull Request解析に対応しません。'
+        sources: [community]
       crossFile:
         status: unsupported
-        text: インジェクション検出用のデータフロー解析はCommunity Buildの対象外です。
-        sources:
-          - editions
+        text: 'Community Buildにはインジェクション脆弱性検出がありません。'
+        sources: [community]
       customExtensions:
         status: supported
-        text: スキャナーの言語設定で解析するファイル拡張子を指定できます。
-        sources:
-          - suffix
+        text: '言語ごとの解析対象拡張子を追加できます。対象ファイルがその言語の構文で書かれている必要があります。'
+        sources: [community-extensions]
       customRules:
         status: conditional
-        text: PHPなど対象言語の追加ルールは、対応APIを使ってプラグインを作成し、サーバーに導入する必要があります。
-        cardNote: 独自ルールの追加には対象言語のプラグインが必要
-        sources:
-          - php
+        text: 'プラグインやXPathなどで追加できます。実装方法と利用できるAPIは言語によって異なります。'
+        sources: [custom-rules]
       findingManagement:
         status: supported
-        text: ダッシュボードで課題を確認し、品質ゲートを設定できます。
-        sources:
-          - community
-          - editions
-  - id: 'server-developer'
-    name: 'Server'
+        text: '自社管理のSonarQube上で課題を管理できます。'
+        sources: [community]
+    diagnosis:
+      - id: community-build
+        contract: 'https://www.sonarsource.com/products/sonarqube/downloads/'
+        pricingModel: free-private
+        pricingPlans: [Community Build]
+        pricingCards: true
+        japaneseSupport: &japanese-support
+          note: '日本語の製品案内と日本法人はありますが、技術サポートの対応言語は公開資料に記載がありません。'
+          sources: [japanese, support]
+        languages:
+          source: 'https://docs.sonarsource.com/sonarqube-community-build/analyzing-source-code/languages/overview'
+        executionMethods: &server-execution-methods
+          - label: '① GitHub Actionsから実行'
+            note: 'GitHub ActionsのランナーでSonarScannerを動かし、自社管理のSonarQubeへ解析結果を送ります。'
+            sources: [server-actions, server-ci]
+          - label: '② Jenkinsから実行'
+            note: 'JenkinsのジョブでSonarScannerを動かし、自社管理のSonarQubeへ解析結果を送ります。'
+            sources: [server-jenkins]
+          - label: '③ CLIから直接実行'
+            note: 'ローカルPCやサーバーからSonarScannerを実行し、自社管理のSonarQubeへ解析結果を送ります。'
+            sources: [server-ci]
+          - label: '④ IDE拡張機能から解析'
+            note: 'SonarQube for IDEが編集中のコードをローカルで解析します。'
+            sources: [editor]
+        routes:
+          - &community-route
+            delivery: self-hosted
+            transfer: none
+            findingsDestination: '自社管理のSonarQubeに保存'
+            evidence:
+              status: supported
+              note: '解析は自社環境で実行し、解析結果を自社管理のSonarQubeに保存します。'
+              source: delivery
+            editor:
+              transfer: none
+              evidence:
+                status: conditional
+                note: 'SonarQube for IDEで編集中に解析できます。Connected Modeでは自社管理サーバーのルールを同期します。'
+                source: 'https://docs.sonarsource.com/sonarqube-for-vs-code/connect-your-ide/connected-mode'
+            scans:
+              push:
+                event:
+                  status: conditional
+                  note: 'CIでPush時に起動するよう設定できます。解析対象はメインブランチです。'
+                  source: workflow
+                scopes:
+                  full:
+                    status: supported
+                    note: 'メインブランチのプロジェクト全体を解析します。'
+                    source: fullScan
+                  diff:
+                    status: unsupported
+                    note: 'Push時はプロジェクトを解析します。変更ファイルだけに限定した解析はできません。'
+                    source: 'https://docs.sonarsource.com/sonarqube-community-build/feature-comparison-table'
+              schedule:
+                event:
+                  status: supported
+                  note: 'CI側のスケジューラーで解析ジョブを定期起動できます。'
+                  source: workflow
+                scopes:
+                  full:
+                    status: supported
+                    note: 'メインブランチのプロジェクト全体を解析します。'
+                    source: fullScan
+              manual:
+                event:
+                  status: supported
+                  note: 'CIジョブまたはSonarScannerを手動で起動できます。'
+                  source: workflow
+                scopes:
+                  full:
+                    status: supported
+                    note: 'メインブランチのプロジェクト全体を解析します。'
+                    source: fullScan
+              pull:
+                event:
+                  status: unsupported
+                  note: 'Community BuildはPull Request解析に対応しません。'
+                  source: prScan
+            features:
+              repo-dashboard:
+                status: supported
+                note: 'プロジェクトの課題と品質指標を確認できます。'
+                source: findingManagement
+              pr-report:
+                status: unsupported
+                note: 'Pull Request解析に対応しません。'
+                source: prScan
+              org-dashboard:
+                status: unsupported
+                note: '組織横断のポートフォリオ画面はCommunity Buildにありません。'
+                source: 'https://docs.sonarsource.com/sonarqube-community-build/feature-comparison-table'
+              org-scan:
+                status: conditional
+                note: '各リポジトリにCIスキャンを設定すれば解析できます。一括で全リポジトリを登録する機能はありません。'
+                source: workflow
+            customization: &server-customization
+              customRules:
+                status: conditional
+                note: '独自ルールを追加できます。プラグインの実装方法と対応範囲は言語によって異なります。'
+                source: customRules
+              customExtensions:
+                status: supported
+                note: '言語ごとの解析対象拡張子を追加できます。対象ファイルをその言語の解析器が扱えることが条件です。'
+                source: 'https://docs.sonarsource.com/sonarqube-community-build/project-administration/adjusting-analysis/setting-analysis-scope/excluding-based-on-file-extension'
+        documentation: 'https://docs.sonarsource.com/sonarqube-community-build/'
+
+  - id: 'sonarqube-cloud'
+    name: 'SonarQube Cloud'
+    integrations: {}
     languages:
-      [
-        'Azure Resource Manager/Bicep',
+      &cloud-enterprise-languages [
+        'ABAP',
+        'Ansible',
+        'Apex',
+        'Azure Pipelines',
+        'Azure Resource Manager',
+        'C',
+        'C++',
         'C#',
         'CloudFormation',
+        'COBOL',
         'CSS',
-        'Dockerfile',
+        'Dart',
+        'Docker',
         'Flex',
+        'GitHub Actions',
         'Go',
+        'Gosu',
+        'Groovy',
         'HTML',
         'Java',
         'JavaScript',
+        'JCL',
+        'JSON',
         'Kotlin',
         'Kubernetes/Helm',
+        'MuleSoft DataWeave',
+        'Objective-C',
         'PHP',
+        'PL/I',
+        'PL/SQL',
+        'PowerShell',
         'Python',
         'R',
+        'RPG',
         'Ruby',
         'Rust',
         'Scala',
-        'Terraform',
-        'TypeScript',
-        'VB.NET',
-        'XML',
-        'ABAP',
-        'Ansible',
-        'Azure Pipelines',
-        'C',
-        'C++',
-        'Dart',
-        'GitHub Actions',
-        'Groovy',
-        'JSON',
-        'Jupyter Notebooks',
-        'Objective-C',
-        'PL/SQL',
-        'PostgreSQL',
-        'PowerShell',
+        'Secrets',
         'Shell',
         'Swift',
+        'Terraform',
+        'TypeScript',
         'T-SQL',
+        'VB.NET',
+        'VB6',
+        'XML',
         'YAML',
       ]
-    languageNotes:
-      text: 'Developer Editionで掲載されている言語・形式です。インジェクション検出の対象言語は、エディションのダウンロードページで確認できます。'
-      sources: ['server', 'download']
-    integrations:
-      github:
-        coverage: supported
-        text: GitHubリポジトリのブランチやPRの結果を連携できます。
-        sources:
-          - server
-          - editions
-      jenkins:
-        coverage: supported
-        text: JenkinsからServerのスキャナーを実行できます。
-        sources:
-          - server
-          - pricing
-      actions:
-        coverage: supported
-        text: GitHub Actionsからスキャナーを実行できます。
-        sources:
-          - server
-          - pricing
-      gitlab:
-        coverage: supported
-        text: GitLab CI/CDからスキャナーを実行できます。
-        sources:
-          - server
-          - pricing
-      cli:
-        coverage: supported
-        text: 対象プロジェクト用のSonarScannerを使います。
-        sources:
-          - server
-          - pricing
     pricing:
-      - models:
-          - quote
-        label: 要見積もり
-        text: 解析対象のLOC上限に応じてインスタンスごとに年間契約で課金されます。
-        sources:
-          - server
-          - pricing
+      - plan: Free
+        models: [free-private]
+        label: '$0'
+        text: '非公開コードは最大50K LOC、組織メンバーは5人までです。OSS planは公開OSS専用で、非公開コードを解析できません。'
+        sources: [cloud-plans]
+      - plan: Team
+        models: [published]
+        label: '$34 / 月〜'
+        text: '100K LOCから。料金は組織単位のLOC上限で変わります。'
+        sources: [cloud-pricing, cloud-plans]
+      - plan: Enterprise
+        models: [quote]
+        label: '要見積もり'
+        text: 'Enterprise全体のLOC上限を選びます。'
+        sources: [cloud-plans, cloud-pricing]
+      - plan: Advanced Security
+        addOn: true
+        models: [quote]
+        label: '別途契約'
+        text: 'Advanced SASTとSCAは追加契約です。Teamの試用期間にはAdvanced Securityが含まれる場合があります。'
+        sources: [cloud-security, cloud-plans, cloud-pricing]
     facts:
       analysis:
-        text: '対応言語でインジェクションのデータフロー解析を実行し、品質の問題も同じ画面で確認できます。'
-        sources: ['download', 'rules']
+        text: '品質問題、脆弱性、Security Hotspotsを検出します。Advanced SASTとSCAはAdvanced Securityの追加契約です。'
+        sources: [cloud-plans, cloud-security]
       delivery:
-        text: セルフホスト（SonarQube Server）。
-        sources: ['server']
+        text: 'SaaS型（SonarQube Cloud）。'
+        sources: [cloud-plans]
       workflow:
-        text: 'JenkinsなどのCIと連携できます。Developer Editionはブランチやプルリクエストの解析にも対応します。'
-        sources: ['server', 'editions']
+        text: 'GitHub連携の自動解析、またはCI/CDからのScanner解析を利用できます。'
+        sources: [cloud-concepts, cloud-github, cloud-ci]
       customization:
-        text: '独自フレームワークの入力源などをセキュリティエンジンへ追加する設定はEnterprise Edition以上に掲載されています。'
-        sources: ['editions', 'rules']
+        text: 'Team／Enterpriseでは組み込みルールを品質プロファイルで調整できます。新しいルールやプラグインは追加できません。'
+        sources: [cloud-plans, custom-rules]
       operations:
-        text: 'サーバー上で解析結果を管理し、品質ゲートに利用できます。日本語窓口や応答条件は契約時に確認します。'
-        sources: ['server', 'editions']
+        text: '課題と解析結果はSonarQube Cloudで確認します。日本語サポートの対応言語は公開資料に記載がありません。'
+        sources: [cloud-results, support]
       eligibility:
-        text: SonarQube ServerのDeveloper Editionが対象です。上位エディション限定の機能は各項目に条件を記載しています。
-        sources:
-          - pricing
-          - editions
+        summary: 'Free / Team / Enterprise'
+        text: 'プランごとに非公開コードのLOC上限、ブランチ・PR解析、管理機能が異なります。'
+        sources: [cloud-plans, cloud-pricing]
+    versions:
+      PHP:
+        text: 'PHP 5.0–8.4を完全サポートします。'
+        ranges:
+          - from: '5.0'
+            through: '8.4'
     capabilities:
       fullScan:
         status: supported
-        text: 解析対象に指定したプロジェクトをスキャンできます。
-        sources:
-          - server
-          - pricing
+        text: 'メインブランチの全コードを解析します。'
+        sources: [cloud-concepts]
       prScan:
-        status: supported
-        text: Developer EditionでブランチとPRを解析できます。
-        sources:
-          - editions
-          - pricing
+        status: conditional
+        text: 'FreeはターゲットがメインブランチのPRに限られます。Team／EnterpriseはPR解析に対応します。'
+        sources: [cloud-plans, cloud-pr]
       crossFile:
         status: conditional
-        text: 対応言語で関数間・ファイル間のデータフローを追跡します。
-        sources:
-          - pricing
-          - rules
+        text: 'Advanced SASTの利用にはTeam／EnterpriseとAdvanced Securityの追加契約が必要です。'
+        sources: [cloud-security]
       customExtensions:
         status: supported
-        text: 言語設定で解析するファイル拡張子を指定できます。
-        sources:
-          - suffix
+        text: '言語ごとの解析対象拡張子を追加できます。対象ファイルをその言語の解析器が扱えることが条件です。'
+        sources: [cloud-extensions]
       customRules:
-        status: conditional
-        text: 独自ルールの追加方法は言語依存です。Java APIでの拡張にはプラグインの作成・導入が必要で、XPathルールはXMLが対象です。
-        cardNote: 独自ルールの追加方法は言語によって異なる
-        sources:
-          - custom-rules
+        status: unsupported
+        text: 'Cloudに独自ルールや解析プラグインは追加できません。組み込みルールの調整はTeam／Enterpriseで可能です。'
+        sources: [cloud-plans, custom-rules]
       findingManagement:
         status: supported
-        text: サーバー上で課題を管理し、PR結果や品質ゲートに利用できます。
-        sources:
-          - server
-          - pricing
-    edition: Developer Edition
+        text: 'SonarQube Cloud上でプロジェクトごとの課題を確認できます。'
+        sources: [cloud-results]
+    diagnosis:
+      - id: cloud-free
+        name: 'SonarQube Cloud'
+        edition: 'Free'
+        contract: 'https://www.sonarsource.com/plans-and-pricing/'
+        pricingModel: free-private
+        pricingPlans: [Free]
+        pricingCards: true
+        japaneseSupport: *japanese-support
+        languages: &cloud-free-languages
+          names:
+            [
+              'Ansible',
+              'Azure Pipelines',
+              'Azure Resource Manager',
+              'C',
+              'C++',
+              'CloudFormation',
+              'C#',
+              'CSS',
+              'Dart',
+              'Docker',
+              'Flex',
+              'GitHub Actions',
+              'Go',
+              'Groovy',
+              'HTML',
+              'Java',
+              'JavaScript',
+              'JSON',
+              'Kotlin',
+              'Kubernetes/Helm',
+              'Objective-C',
+              'PHP',
+              'PL/SQL',
+              'PowerShell',
+              'Python',
+              'Ruby',
+              'Rust',
+              'Scala',
+              'Secrets',
+              'Shell',
+              'Swift',
+              'Terraform',
+              'TypeScript',
+              'T-SQL',
+              'VB.NET',
+              'VB6',
+              'XML',
+              'YAML',
+            ]
+          source: 'https://docs.sonarsource.com/sonarqube-cloud/discovering-sonarcloud/overview'
+        executionMethods: &cloud-execution-methods
+          - label: '① GitHubリポジトリの自動解析'
+            note: 'GitHubリポジトリをSonarQube Cloudに連携し、Cloudがコードを取得して解析します。'
+            sources: [cloud-github, cloud-concepts]
+          - label: '② CI/CDパイプラインから解析'
+            note: 'GitHub ActionsやJenkinsなどでScannerを実行し、解析レポートをSonarQube Cloudへ送ります。'
+            sources: [cloud-ci, cloud-concepts]
+          - label: '③ CLIから直接実行'
+            note: 'ローカルPCやサーバーでSonarScannerを実行し、解析レポートをSonarQube Cloudへ送ります。'
+            sources: [cloud-ci]
+          - label: '④ IDE拡張機能から解析'
+            note: 'SonarQube for IDEが編集中のコードをローカルで解析します。'
+            sources: [editor]
+        routes:
+          - delivery: saas
+            transfer: code
+            findingsDestination: 'SonarQube Cloudで管理'
+            evidence:
+              status: supported
+              note: '自動解析ではCloudが連携リポジトリからコードを取得します。CI解析ではScannerがレポートをCloudへ送信し、結果をCloudで管理します。'
+              source: 'https://docs.sonarsource.com/sonarqube-cloud/analyzing-source-code/concepts'
+            editor:
+              transfer: none
+              evidence:
+                status: conditional
+                note: 'SonarQube for IDEでローカル解析できます。Connected Modeを設定するとCloudのルールや解析設定を同期します。'
+                source: 'https://docs.sonarsource.com/sonarqube-cloud/analyzing-source-code/connected-mode'
+            scans: &cloud-free-scans
+              push:
+                event:
+                  status: conditional
+                  note: '自動解析はメインブランチの変更時に実行します。Freeで解析できるブランチはメインブランチです。'
+                  source: 'https://docs.sonarsource.com/sonarqube-cloud/administering-sonarcloud/managing-subscription/subscription-plans'
+                scopes:
+                  full:
+                    status: supported
+                    note: 'メインブランチの全コードを解析します。'
+                    source: fullScan
+                  diff:
+                    status: unsupported
+                    note: 'Push時はブランチの全コードを解析します。変更ファイルだけに限定する解析ではありません。'
+                    source: 'https://docs.sonarsource.com/sonarqube-cloud/analyzing-source-code/concepts'
+              pull:
+                event:
+                  status: conditional
+                  note: 'ターゲットがメインブランチのPRに限り解析できます。'
+                  source: 'https://docs.sonarsource.com/sonarqube-cloud/administering-sonarcloud/managing-subscription/subscription-plans'
+                scopes:
+                  full:
+                    status: conditional
+                    note: 'PRブランチを解析し、指摘と品質ゲートはPRで追加されたコードを対象に表示します。'
+                    source: 'https://docs.sonarsource.com/sonarqube-cloud/analyzing-source-code/pull-request-analysis'
+                  diff:
+                    status: supported
+                    note: 'PRで追加された変更を解析し、結果をPRとCloudに表示します。'
+                    source: 'https://docs.sonarsource.com/sonarqube-cloud/analyzing-source-code/pull-request-analysis'
+              schedule:
+                event:
+                  status: supported
+                  note: 'CI側で解析ジョブの定期実行を設定できます。'
+                  source: 'https://docs.sonarsource.com/sonarqube-cloud/analyzing-source-code/ci-based-analysis/overview-of-integrated-cis'
+                scopes:
+                  full:
+                    status: supported
+                    note: '対象ブランチの全コードを解析します。'
+                    source: fullScan
+              manual:
+                event:
+                  status: supported
+                  note: 'CIジョブまたはScannerを手動で起動できます。'
+                  source: 'https://docs.sonarsource.com/sonarqube-cloud/analyzing-source-code/ci-based-analysis/overview-of-integrated-cis'
+                scopes:
+                  full:
+                    status: supported
+                    note: '対象ブランチの全コードを解析します。'
+                    source: fullScan
+            features: &cloud-free-features
+              repo-dashboard:
+                status: supported
+                note: 'プロジェクトの課題と指標を確認できます。'
+                source: findingManagement
+              pr-report:
+                status: conditional
+                note: 'ターゲットがメインブランチのPRに結果を表示できます。'
+                source: 'https://docs.sonarsource.com/sonarqube-cloud/analyzing-source-code/pull-request-analysis'
+              org-dashboard:
+                status: unsupported
+                note: '組織横断のカスタムダッシュボードとポートフォリオはEnterprise限定です。'
+                source: 'https://docs.sonarsource.com/sonarqube-cloud/managing-your-projects/dashboards/viewing-and-managing-dashboards'
+              org-scan:
+                status: conditional
+                note: 'リポジトリを一括インポートして解析を設定できます。非公開コードは50K LOCまでです。'
+                source: 'https://docs.sonarsource.com/sonarqube-cloud/managing-your-projects/administering-your-projects/setting-up-project'
+            customization: &cloud-customization
+              customRules:
+                status: unsupported
+                note: '新しい検出ルールやプラグインは追加できません。既存ルールの調整にはTeam／Enterpriseが必要です。'
+                source: customRules
+              customExtensions:
+                status: supported
+                note: '言語ごとの解析対象拡張子を追加できます。対象ファイルをその言語の解析器が扱えることが条件です。'
+                source: 'https://docs.sonarsource.com/sonarqube-cloud/managing-your-projects/project-analysis/setting-analysis-scope/excluding-based-on-file-extension'
+        documentation: 'https://docs.sonarsource.com/sonarqube-cloud/'
+      - id: cloud-team
+        name: 'SonarQube Cloud'
+        edition: 'Team'
+        contract: 'https://www.sonarsource.com/plans-and-pricing/'
+        pricingModel: published
+        pricingPlans: [Team, Advanced Security]
+        pricingCards: true
+        japaneseSupport: *japanese-support
+        languages:
+          <<: *cloud-free-languages
+        executionMethods: *cloud-execution-methods
+        routes:
+          - delivery: saas
+            transfer: code
+            findingsDestination: 'SonarQube Cloudで管理'
+            evidence:
+              status: supported
+              note: '自動解析ではCloudが連携リポジトリからコードを取得します。CI解析ではScannerがレポートをCloudへ送信し、結果をCloudで管理します。'
+              source: 'https://docs.sonarsource.com/sonarqube-cloud/analyzing-source-code/concepts'
+            editor:
+              transfer: none
+              evidence:
+                status: conditional
+                note: 'SonarQube for IDEでローカル解析できます。Connected Modeを設定するとCloudのルールや解析設定を同期します。'
+                source: 'https://docs.sonarsource.com/sonarqube-cloud/analyzing-source-code/connected-mode'
+            scans: &cloud-paid-scans
+              push:
+                event:
+                  status: supported
+                  note: 'メインブランチへのPushで解析できます。追加ブランチの解析はCI方式で設定します。'
+                  source: 'https://docs.sonarsource.com/sonarqube-cloud/analyzing-source-code/concepts'
+                scopes:
+                  full:
+                    status: supported
+                    note: 'メインブランチの全コードを解析します。'
+                    source: fullScan
+                  diff:
+                    status: unsupported
+                    note: 'Push時はブランチの全コードを解析します。変更ファイルだけに限定する解析ではありません。'
+                    source: 'https://docs.sonarsource.com/sonarqube-cloud/analyzing-source-code/concepts'
+              pull:
+                event:
+                  status: supported
+                  note: 'PRを開いた時と、PRブランチへのPush時に解析できます。'
+                  source: 'https://docs.sonarsource.com/sonarqube-cloud/analyzing-source-code/pull-request-analysis'
+                scopes:
+                  full:
+                    status: conditional
+                    note: 'PRブランチを解析し、指摘と品質ゲートはPRで追加されたコードを対象に表示します。'
+                    source: 'https://docs.sonarsource.com/sonarqube-cloud/analyzing-source-code/pull-request-analysis'
+                  diff:
+                    status: supported
+                    note: 'PRで追加された変更を解析し、結果をPRとCloudに表示します。'
+                    source: 'https://docs.sonarsource.com/sonarqube-cloud/analyzing-source-code/pull-request-analysis'
+              schedule:
+                event:
+                  status: supported
+                  note: 'CI側で解析ジョブの定期実行を設定できます。'
+                  source: 'https://docs.sonarsource.com/sonarqube-cloud/analyzing-source-code/ci-based-analysis/overview-of-integrated-cis'
+                scopes:
+                  full:
+                    status: supported
+                    note: '対象ブランチの全コードを解析します。'
+                    source: fullScan
+              manual:
+                event:
+                  status: supported
+                  note: 'CIジョブまたはScannerを手動で起動できます。'
+                  source: 'https://docs.sonarsource.com/sonarqube-cloud/analyzing-source-code/ci-based-analysis/overview-of-integrated-cis'
+                scopes:
+                  full:
+                    status: supported
+                    note: '対象ブランチの全コードを解析します。'
+                    source: fullScan
+            features:
+              repo-dashboard:
+                status: supported
+                note: 'プロジェクトの課題と指標を確認できます。'
+                source: findingManagement
+              pr-report:
+                status: supported
+                note: 'PR解析の結果をDevOpsプラットフォームに表示できます。'
+                source: 'https://docs.sonarsource.com/sonarqube-cloud/analyzing-source-code/pull-request-analysis'
+              org-dashboard:
+                status: unsupported
+                note: '組織横断のカスタムダッシュボードとポートフォリオはEnterprise限定です。'
+                source: 'https://docs.sonarsource.com/sonarqube-cloud/managing-your-projects/dashboards/viewing-and-managing-dashboards'
+              org-scan:
+                status: conditional
+                note: 'リポジトリを一括インポートして解析を設定できます。Teamは組織あたり1.9M LOCまでです。'
+                source: 'https://docs.sonarsource.com/sonarqube-cloud/managing-your-projects/administering-your-projects/setting-up-project'
+            customization: *cloud-customization
+        documentation: 'https://docs.sonarsource.com/sonarqube-cloud/'
+      - id: cloud-enterprise
+        name: 'SonarQube Cloud'
+        edition: 'Enterprise'
+        contract: 'https://www.sonarsource.com/plans-and-pricing/'
+        pricingModel: quote
+        pricingPlans: [Enterprise, Advanced Security]
+        pricingCards: true
+        japaneseSupport: *japanese-support
+        languages:
+          names: *cloud-enterprise-languages
+          source: 'https://docs.sonarsource.com/sonarqube-cloud/discovering-sonarcloud/overview'
+        executionMethods: *cloud-execution-methods
+        routes:
+          - delivery: saas
+            transfer: code
+            findingsDestination: 'SonarQube Cloudで管理'
+            evidence:
+              status: supported
+              note: '自動解析ではCloudが連携リポジトリからコードを取得します。CI解析ではScannerがレポートをCloudへ送信し、結果をCloudで管理します。'
+              source: 'https://docs.sonarsource.com/sonarqube-cloud/analyzing-source-code/concepts'
+            editor:
+              transfer: none
+              evidence:
+                status: conditional
+                note: 'SonarQube for IDEでローカル解析できます。Connected Modeを設定するとCloudのルールや解析設定を同期します。'
+                source: 'https://docs.sonarsource.com/sonarqube-cloud/analyzing-source-code/connected-mode'
+            scans: *cloud-paid-scans
+            features:
+              repo-dashboard:
+                status: supported
+                note: 'プロジェクトの課題と指標を確認できます。'
+                source: findingManagement
+              pr-report:
+                status: supported
+                note: 'PR解析の結果をDevOpsプラットフォームに表示できます。'
+                source: 'https://docs.sonarsource.com/sonarqube-cloud/analyzing-source-code/pull-request-analysis'
+              org-dashboard:
+                status: supported
+                note: 'ポートフォリオと組織向けダッシュボードで複数プロジェクトを集約できます。'
+                source: 'https://docs.sonarsource.com/sonarqube-cloud/managing-your-projects/dashboards/viewing-and-managing-dashboards'
+              org-scan:
+                status: supported
+                note: '組織のリポジトリを一括インポートして解析を設定できます。'
+                source: 'https://docs.sonarsource.com/sonarqube-cloud/managing-your-projects/administering-your-projects/setting-up-project'
+            customization: *cloud-customization
+        documentation: 'https://docs.sonarsource.com/sonarqube-cloud/'
+
+  - id: 'sonarqube-server'
+    name: 'SonarQube Server'
+    integrations: {}
+    languages:
+      &server-enterprise-languages [
+        'ABAP',
+        'Ansible',
+        'Apex',
+        'Azure Pipelines',
+        'Azure Resource Manager',
+        'C',
+        'C++',
+        'C#',
+        'CloudFormation',
+        'COBOL',
+        'CSS',
+        'Dart',
+        'Delphi',
+        'Docker',
+        'Flex',
+        'GitHub Actions',
+        'Go',
+        'Gosu',
+        'Groovy',
+        'HTML',
+        'Java',
+        'JavaScript',
+        'JCL',
+        'JSON',
+        'Kotlin',
+        'Kubernetes/Helm',
+        'MuleSoft DataWeave',
+        'Objective-C',
+        'PHP',
+        'PL/I',
+        'PL/SQL',
+        'PostgreSQL',
+        'PowerShell',
+        'Python',
+        'R',
+        'RPG',
+        'Ruby',
+        'Rust',
+        'Scala',
+        'Secrets',
+        'Shell',
+        'Swift',
+        'Terraform',
+        'TypeScript',
+        'T-SQL',
+        'VB.NET',
+        'VB6',
+        'XML',
+        'YAML',
+      ]
+    pricing:
+      - plan: Developer Edition
+        models: [quote]
+        label: '要見積もり'
+        text: 'インスタンス単位の年間契約です。料金は解析対象のLOC上限で決まります。'
+        sources: [server-plans]
+      - plan: Enterprise Edition
+        models: [quote]
+        label: '要見積もり'
+        text: 'インスタンス単位の年間契約です。Developerより多い言語と管理機能を含みます。'
+        sources: [server-plans]
+      - plan: Data Center Edition
+        models: [quote]
+        label: '要見積もり'
+        text: 'Enterpriseの機能に、高可用性・冗長化・水平拡張を加えた構成です。'
+        sources: [server-plans, server-data-center]
+      - plan: Advanced Security
+        addOn: true
+        models: [quote]
+        label: '別途契約'
+        text: 'Advanced SASTとSCAの追加契約です。Enterprise／Data Center Editionが必要です。'
+        sources: [cloud-security, server-plans]
+    facts:
+      analysis:
+        text: '品質問題と脆弱性を検出し、対応言語では関数間・ファイル間のデータフローも解析します。'
+        sources: [server-plans, server-languages]
+      delivery:
+        text: 'セルフホスト型（SonarQube Server）。'
+        sources: [server-plans]
+      workflow:
+        text: 'GitHub Actions、Jenkins、CLIからSonarScannerを実行できます。'
+        sources: [server-actions, server-jenkins, server-ci]
+      customization:
+        text: '独自ルールはプラグイン、XPath、外部レポートで追加できます。実装方法と対応範囲は言語によって異なります。'
+        sources: [custom-rules]
+      operations:
+        text: '解析結果は自社管理のSonarQube上で確認します。日本語サポートの対応言語は公開資料に記載がありません。'
+        sources: [server-results, support]
+      eligibility:
+        summary: 'Developer / Enterprise / Data Center'
+        text: 'Developer、Enterprise、Data Centerはインスタンス単位の年間契約です。LOC上限と機能が異なります。'
+        sources: [server-plans]
+    versions:
+      PHP:
+        text: 'PHP 5.0–8.4を完全サポートします。'
+        ranges:
+          - from: '5.0'
+            through: '8.4'
+    capabilities:
+      fullScan:
+        status: supported
+        text: '解析対象に設定したプロジェクト全体を解析します。'
+        sources: [server-ci]
+      prScan:
+        status: supported
+        text: 'Developer Edition以上でブランチとPull Requestを解析できます。'
+        sources: [server-plans, server-pr]
+      crossFile:
+        status: conditional
+        text: '関数間・ファイル間の追跡はJava、C#、JavaScript、TypeScript、Python、PHP、Kotlin、Go、VB.NETが対象です。'
+        sources: [server-plans]
+      customExtensions:
+        status: supported
+        text: '言語ごとの解析対象拡張子を追加できます。対象ファイルをその言語の解析器が扱えることが条件です。'
+        sources: [server-extensions]
+      customRules:
+        status: conditional
+        text: '独自ルールを追加できます。プラグインの実装方法と利用できるAPIは言語によって異なります。'
+        sources: [custom-rules]
+      findingManagement:
+        status: supported
+        text: '自社管理のServer上で課題と解析結果を管理できます。'
+        sources: [server-results]
+    diagnosis:
+      - id: server-developer
+        name: 'SonarQube Server'
+        edition: 'Developer Edition'
+        contract: 'https://www.sonarsource.com/plans-and-pricing/sonarqube/'
+        pricingModel: quote
+        pricingPlans: [Developer Edition]
+        pricingCards: true
+        japaneseSupport: *japanese-support
+        languages:
+          names:
+            [
+              'ABAP',
+              'Ansible',
+              'Azure Pipelines',
+              'Azure Resource Manager',
+              'C',
+              'C++',
+              'CloudFormation',
+              'C#',
+              'CSS',
+              'Dart',
+              'Docker',
+              'Flex',
+              'GitHub Actions',
+              'Go',
+              'Groovy',
+              'HTML',
+              'Java',
+              'JavaScript',
+              'JSON',
+              'Kotlin',
+              'Kubernetes/Helm',
+              'Objective-C',
+              'PHP',
+              'PL/SQL',
+              'PostgreSQL',
+              'PowerShell',
+              'Python',
+              'Ruby',
+              'Rust',
+              'Scala',
+              'Secrets',
+              'Shell',
+              'Swift',
+              'Terraform',
+              'TypeScript',
+              'T-SQL',
+              'VB.NET',
+              'XML',
+              'YAML',
+            ]
+          source: 'https://docs.sonarsource.com/sonarqube-server/analyzing-source-code/languages/overview'
+        executionMethods: *server-execution-methods
+        routes:
+          - &server-developer-route
+            delivery: self-hosted
+            transfer: none
+            findingsDestination: '自社管理のSonarQubeに保存'
+            evidence:
+              status: supported
+              note: '解析は自社環境で実行し、解析結果を自社管理のSonarQubeに保存します。'
+              source: delivery
+            editor:
+              transfer: none
+              evidence:
+                status: conditional
+                note: 'SonarQube for IDEで編集中に解析できます。Connected ModeではServerのルールを同期します。'
+                source: 'https://docs.sonarsource.com/sonarqube-server/user-guide/connected-mode'
+            scans: &server-paid-scans
+              push:
+                event:
+                  status: supported
+                  note: 'CIでPush時に起動するよう設定できます。'
+                  source: workflow
+                scopes:
+                  full:
+                    status: supported
+                    note: '対象ブランチのプロジェクト全体を解析します。'
+                    source: fullScan
+                  diff:
+                    status: unsupported
+                    note: 'Push時はプロジェクトを解析します。変更ファイルだけに限定した解析ではありません。'
+                    source: 'https://docs.sonarsource.com/sonarqube-server/analyzing-source-code/ci-integration/overview'
+              schedule:
+                event:
+                  status: supported
+                  note: 'CI側のスケジューラーで解析ジョブを定期起動できます。'
+                  source: workflow
+                scopes:
+                  full:
+                    status: supported
+                    note: '対象ブランチのプロジェクト全体を解析します。'
+                    source: fullScan
+              manual:
+                event:
+                  status: supported
+                  note: 'CIジョブまたはSonarScannerを手動で起動できます。'
+                  source: workflow
+                scopes:
+                  full:
+                    status: supported
+                    note: '対象ブランチのプロジェクト全体を解析します。'
+                    source: fullScan
+              pull:
+                event:
+                  status: supported
+                  note: 'PRを開いた時と、PRブランチへのPush時に解析できます。'
+                  source: prScan
+                scopes:
+                  full:
+                    status: conditional
+                    note: 'PRブランチを解析し、指摘と品質ゲートはPRで追加されたコードを対象に表示します。'
+                    source: 'https://docs.sonarsource.com/sonarqube-server/discovering/code-analysis/pull-request-analysis'
+                  diff:
+                    status: supported
+                    note: 'PRで追加されたコードの問題を検出し、品質ゲートに反映します。'
+                    source: 'https://docs.sonarsource.com/sonarqube-server/discovering/code-analysis/pull-request-analysis'
+            features: &server-developer-features
+              repo-dashboard:
+                status: supported
+                note: 'プロジェクトの課題と指標を確認できます。'
+                source: findingManagement
+              pr-report:
+                status: supported
+                note: 'GitHub連携を設定すると、Pull Requestに品質ゲートと指摘を表示できます。'
+                source: 'https://docs.sonarsource.com/sonarqube-server/devops-platform-integration/github-integration/setting-up-at-project-level'
+              org-dashboard:
+                status: conditional
+                note: '複数プロジェクトをApplicationにまとめて確認できます。組織横断のPortfolioはEnterprise以上です。'
+                source: 'https://docs.sonarsource.com/sonarqube-server/user-guide/applications'
+              org-scan:
+                status: conditional
+                note: '各リポジトリにCIスキャンを設定すれば解析できます。全リポジトリを一括登録する機能ではありません。'
+                source: 'https://docs.sonarsource.com/sonarqube-server/analyzing-source-code/ci-integration/overview'
+            customization: *server-customization
+        documentation: 'https://docs.sonarsource.com/sonarqube-server/'
+      - id: server-enterprise
+        name: 'SonarQube Server'
+        edition: 'Enterprise / Data Center Edition'
+        contract: 'https://www.sonarsource.com/plans-and-pricing/sonarqube/'
+        pricingModel: quote
+        pricingPlans: [Enterprise Edition, Data Center Edition, Advanced Security]
+        pricingCards: true
+        japaneseSupport: *japanese-support
+        languages:
+          names: *server-enterprise-languages
+          source: 'https://docs.sonarsource.com/sonarqube-server/analyzing-source-code/languages/overview'
+        executionMethods: *server-execution-methods
+        routes:
+          - delivery: self-hosted
+            transfer: none
+            findingsDestination: '自社管理のSonarQubeに保存'
+            evidence:
+              status: supported
+              note: '解析は自社環境で実行し、解析結果を自社管理のSonarQubeに保存します。'
+              source: delivery
+            editor:
+              transfer: none
+              evidence:
+                status: conditional
+                note: 'SonarQube for IDEで編集中に解析できます。Connected ModeではServerのルールを同期します。'
+                source: 'https://docs.sonarsource.com/sonarqube-server/user-guide/connected-mode'
+            scans: *server-paid-scans
+            features:
+              repo-dashboard:
+                status: supported
+                note: 'プロジェクトの課題と指標を確認できます。'
+                source: findingManagement
+              pr-report:
+                status: supported
+                note: 'GitHub連携を設定すると、Pull Requestに品質ゲートと指摘を表示できます。'
+                source: 'https://docs.sonarsource.com/sonarqube-server/devops-platform-integration/github-integration/setting-up-at-project-level'
+              org-dashboard:
+                status: supported
+                note: 'Portfolioで複数プロジェクトの状態を集約できます。'
+                source: 'https://docs.sonarsource.com/sonarqube-server/user-guide/viewing-reports/portfolios'
+              org-scan:
+                status: conditional
+                note: '各リポジトリにCIスキャンを設定すれば解析できます。全リポジトリを一括登録する機能ではありません。'
+                source: 'https://docs.sonarsource.com/sonarqube-server/analyzing-source-code/ci-integration/overview'
+            customization: *server-customization
+        documentation: 'https://docs.sonarsource.com/sonarqube-server/'

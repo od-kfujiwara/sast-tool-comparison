@@ -1,8 +1,8 @@
-name: 'Checkmarx One'
+name: 'Checkmarx'
 vendor: 'Checkmarx'
 logo: 'checkmarx'
-summary: 'CIやリポジトリと連携できるAppSecプラットフォームです。ここではCheckmarx OneのSASTスキャナーを掲載します。'
-verifiedOn: '2026-12-08'
+summary: 'Checkmarx One（SaaS）とCxSAST（オンプレミス）のSAST構成を掲載します。'
+verifiedOn: '2026-12-11'
 sources:
   languages:
     title: 'SASTスキャナーの対応言語・拡張子'
@@ -16,6 +16,39 @@ sources:
   github-app:
     title: 'Checkmarx One GitHub App'
     url: 'https://docs.checkmarx.com/en/34965-466709-code-repository-integration-using-github-app.html'
+  scheduled-scans:
+    title: 'Checkmarx Oneでの定期スキャン設定'
+    url: 'https://docs.checkmarx.com/en/34965-420581-scheduling-scans.html'
+  project-scan:
+    title: 'Web画面での手動スキャン'
+    url: 'https://docs.checkmarx.com/en/34965-68557-scanning-projects.html'
+  incremental-scans:
+    title: 'SASTの増分スキャンと実行条件'
+    url: 'https://docs.checkmarx.com/en/34965-68557-scanning-projects.html#incremental-scans'
+  cli-scan-mode:
+    title: 'CLIでの全体・増分スキャンの指定'
+    url: 'https://docs.checkmarx.com/en/34965-68643-scan.html'
+  cli-scan:
+    title: 'Checkmarx One CLIでのスキャン実行'
+    url: 'https://docs.checkmarx.com/en/34965-350124-running-scans-via-the-cli.html'
+  developer-assist-vscode:
+    title: 'Developer AssistのVS Code設定と利用条件'
+    url: 'https://docs.checkmarx.com/en/34965-754573-developer-assist-for-vs-code.html'
+  pr-results:
+    title: 'GitHubのPRコメントと解析結果'
+    url: 'https://docs.checkmarx.com/en/34965-691561-code-repository-integration-usage---results.html'
+  actions-results:
+    title: 'GitHub Actionsの解析結果とPRコメント'
+    url: 'https://docs.checkmarx.com/en/34965-68706-viewing-github-action-checkmarx-one-scan-results.html'
+  project-results:
+    title: 'プロジェクトの検出結果とスキャン履歴'
+    url: 'https://docs.checkmarx.com/en/34965-165892-viewing-the-project-details-page.html'
+  jenkins-results:
+    title: 'Jenkinsでの解析結果の確認'
+    url: 'https://docs.checkmarx.com/en/34965-68694-viewing-checkmarx-one-results-in-jenkins.html'
+  cli-results:
+    title: 'CLIでの解析レポートの出力'
+    url: 'https://docs.checkmarx.com/en/34965-68640-results.html'
   queries:
     title: 'SAST Query Editor'
     url: 'https://docs.checkmarx.com/en/34965-123869-query-editor.html'
@@ -31,12 +64,87 @@ sources:
   sales:
     title: '価格・導入の問い合わせ'
     url: 'https://checkmarx.com/contact/'
+  plans:
+    title: 'Checkmarx Oneのプランと追加オプション'
+    url: 'https://checkmarx.com/pricing/'
   support:
     title: 'サポート窓口'
     url: 'https://docs.checkmarx.com/en/34965-131495-support.html'
+  toyo-support:
+    title: '東陽テクニカのCheckmarx One技術サポート'
+    url: 'https://www.toyo.co.jp/ss/products/detail/cxone'
   japanese:
     title: 'サービスパッケージの日本語資料'
     url: 'https://checkmarx.com/wp-content/uploads/2023/04/application_security_platform_service_packages_japanese.pdf'
+  application-details-page:
+    title: 'アプリケーション詳細とリスク集計'
+    url: 'https://docs.checkmarx.com/en/34965-166163-application-details-page.html'
+  checkmarx-one-github-actions:
+    title: 'GitHub Actionsの設定'
+    url: 'https://docs.checkmarx.com/en/34965-68702-checkmarx-one-github-actions.html'
+  cxsast-product:
+    title: CxSASTの製品概要・デモ窓口
+    url: https://checkmarx.com/product/cxsast-on-prem-source-code-scanning/
+  cxsast-release:
+    title: CxSAST 9.8.0のリリースノート
+    url: https://docs.checkmarx.com/en/34965-809514-release-notes-for-9-8-0.html
+  cxsast-languages:
+    title: CxSASTの対応言語・フレームワーク・拡張子
+    url: https://docs.checkmarx.com/en/34965-760171-engine-pack-supported-code-languages-and-frameworks--9-7-7-.html
+  cxsast-install:
+    title: CxSASTのインストールとライセンス認証
+    url: https://docs.checkmarx.com/en/34965-46330-installing-cxsast-in-centralized-environment.html
+  cxsast-license:
+    title: CxSASTのライセンス種別・利用条件
+    url: https://checkmarx.com/legal/software-license-types-and-restrictions/
+  cxsast-webhook:
+    title: CxSASTのGitHub Push連携
+    url: https://docs.checkmarx.com/en/34965-8215-github-webhooks.html
+  cxsast-cxflow:
+    title: CxFlowによるPRスキャンと結果通知
+    url: https://info.checkmarx.com/hubfs/Infographics/CxFlow%20in%20Action%20-%20Infographic.pdf
+  cxsast-cxflow-organization:
+    title: CxFlowの組織単位Webhookとプロジェクト作成
+    url: https://github.com/checkmarx-ltd/cx-flow/blob/develop/docs/Workflows.md#webhook-webservice
+  cxsast-actions:
+    title: CxSASTのGitHub Actions連携
+    url: https://docs.checkmarx.com/en/34965-8217-github-actions-integration.html
+  cxsast-jenkins:
+    title: CxSASTのJenkinsプラグイン
+    url: https://docs.checkmarx.com/en/34965-8156-jenkins-plugin-overview.html
+  cxsast-jenkins-scans:
+    title: JenkinsでのCxSASTスキャン設定
+    url: https://docs.checkmarx.com/en/34965-8158-setting-up-scans-in-jenkins.html
+  cxsast-jenkins-schedule:
+    title: Jenkins Pipelineの定期実行
+    url: https://www.jenkins.io/doc/book/pipeline/syntax/#triggers
+  cxsast-cli:
+    title: CxConsoleからのスキャン実行
+    url: https://docs.checkmarx.com/en/34965-8152-running-scans-from-the-cli.html
+  cxsast-projects:
+    title: CxSASTのプロジェクト設定・スケジュール
+    url: https://docs.checkmarx.com/en/34965-46400-creating-and-configuring-a-sast-project.html
+  cxsast-scans:
+    title: CxSASTの全体・増分スキャン
+    url: https://docs.checkmarx.com/en/34965-46404-managing-projects-and-running-scans.html
+  cxsast-project-results:
+    title: CxSASTのプロジェクト詳細・スキャン履歴
+    url: https://docs.checkmarx.com/en/34965-46412-viewing-project-details.html
+  cxsast-dashboard:
+    title: CxSASTのシステムダッシュボード
+    url: https://docs.checkmarx.com/en/34965-46459-getting-to-know-the-system-dashboard.html
+  cxsast-queries:
+    title: CxAuditでの独自クエリ作成
+    url: https://docs.checkmarx.com/en/34965-46542-creating-new-queries.html
+  cxsast-developer-assist:
+    title: SASTオンプレミス契約向けDeveloper Assist
+    url: https://docs.checkmarx.com/en/34965-571571-developer-assist-for-sast-on-prem-accounts.html
+  cxsast-toyo-support:
+    title: 東陽テクニカのCxSAST技術サポート
+    url: https://assets.toyo.co.jp/files/user/ss/pdf/reference/cml/960_CxSAST_installation_guide.pdf#page=30
+  cxsast-support:
+    title: Checkmarx公式サポート
+    url: https://checkmarx.com/support/
 offerings:
   - id: 'one-sast'
     name: 'SAST Scanner'
@@ -101,12 +209,37 @@ offerings:
           - params
           - languages
     pricing:
-      - models:
-          - quote
-        label: 要問い合わせ
-        text: 使用するスキャナーと対象範囲を指定して見積もりを依頼します。
-        sources:
-          - sales
+      - plan: Start with SAST
+        models: [quote]
+        label: 要見積もり
+        text: SASTを利用できるプランです。
+        sources: [plans, sales]
+      - plan: Start with Supply Chain
+        models: [quote]
+        label: 要見積もり
+        text: SCAとコンテナセキュリティなどの供給網向けプランです。標準構成にSASTは含まれません。
+        sources: [plans]
+      - plan: Essentials
+        models: [quote]
+        label: 要見積もり
+        text: SASTに加え、SCA、API Security、ASPMを含みます。
+        sources: [plans]
+      - plan: Professional
+        models: [quote]
+        label: 要見積もり
+        text: Essentialsの機能に加え、DASTやコンテナセキュリティを含みます。
+        sources: [plans]
+      - plan: Enterprise
+        models: [quote]
+        label: 要見積もり
+        text: Professionalの機能に加え、IaC Securityやシークレット検出を含みます。
+        sources: [plans]
+      - plan: Developer Assist
+        addOn: true
+        models: [quote]
+        label: 要見積もり
+        text: IDEでのリアルタイム診断・AI修正支援を利用するには、SAST契約にCheckmarx One Assistライセンスを追加します。
+        sources: [plans]
     facts:
       analysis:
         text: 'ソースの構造とデータの流れをグラフにし、クエリで問題を検出します。高速スキャンでは追跡する経路を絞ります。'
@@ -118,8 +251,8 @@ offerings:
         text: '公式JenkinsプラグインとGitHub Actionからスキャンを起動できます。'
         sources: ['jenkins', 'actions']
       customization:
-        text: 'ファイルを含めるフィルターがあります。独自拡張子にPHP解析器が適用されるかは、公開されている拡張子一覧と実機で確認します。'
-        sources: ['languages', 'params']
+        text: SAST Query Editorで独自ルールを追加できます。CLIで独自拡張子のファイルをアップロード対象に含められますが、解析できるかは要確認です。
+        sources: [queries, cli-scan, languages]
       operations:
         text: '製品内のサポート窓口と、日本語のサービス説明資料があります。日本語での問い合わせ対応は契約時に確認します。'
         sources: ['support', 'japanese']
@@ -149,13 +282,13 @@ offerings:
           - languages
       customExtensions:
         status: unverified
-        text: ファイル選択フィルターと、各解析器が認識する拡張子があります。独自拡張子の割り当て可否は要確認です。
+        text: CLIの --file-include でアップロード対象に含められます。独自の拡張子を特定の言語の解析器に割り当てる方法は、公開資料で確認できません。
         sources:
+          - cli-scan
           - languages
-          - params
       customRules:
         status: supported
-        text: SAST Query Editorで独自のクエリを追加し、プロジェクトやテナントのスキャンに適用できます。
+        text: SAST Query Editorでルールの新規作成や既存ルールの上書きができます。プロジェクト・アプリケーション・テナント単位で適用できます。
         sources: [queries]
       findingManagement:
         status: supported
@@ -163,3 +296,434 @@ offerings:
         sources:
           - jenkins
           - params
+    diagnosis:
+      - name: 'Checkmarx One'
+        routes:
+          - delivery: saas
+            transfer: code
+            findingsDestination: 提供元のサービスで管理
+            evidence:
+              status: supported
+              note: GitHub Appを介してGitHubリポジトリと連携し、Checkmarx OneのSAST機能を使用してソースコードの静的解析を実施します。解析結果はWebダッシュボード上で確認できます。
+              source: https://docs.checkmarx.com/en/34965-466709-code-repository-integration-using-github-app.html
+            scans:
+              push:
+                event:
+                  status: supported
+                  note: 対象ブランチへのPushで、そのリポジトリのスキャンが実行されます。組織側で上書きが許可されていれば、リポジトリごとに設定できます。
+                  source: https://docs.checkmarx.com/en/34965-466709-code-repository-integration-using-github-app.html
+              pull:
+                event:
+                  status: supported
+                  note: 対象ブランチへのPRを作成・更新すると、そのリポジトリのスキャンが実行されます。組織側で上書きが許可されていれば、リポジトリごとに設定できます。
+                  source: https://docs.checkmarx.com/en/34965-466709-code-repository-integration-using-github-app.html
+                scopes:
+                  full:
+                    status: supported
+                    note: 対象ブランチの全体スキャンを実行できます。
+                    source: https://docs.checkmarx.com/en/34965-68557-scanning-projects.html#incremental-scans
+                  diff:
+                    status: supported
+                    note: 増分スキャンは、前回の全体スキャン以降の変更と関連コードを解析します。変更量がしきい値を超えると全体スキャンに切り替わります。
+                    source: https://docs.checkmarx.com/en/34965-68557-scanning-projects.html#incremental-scans
+              schedule:
+                event:
+                  status: supported
+                  note: Checkmarx OneのWeb画面で、連携したリポジトリの対象ブランチを指定し、毎日または毎週のスキャンを設定できます。設定は1プロジェクトにつき1件です。
+                  source: https://docs.checkmarx.com/en/34965-420581-scheduling-scans.html
+                scopes:
+                  full:
+                    status: unverified
+                    note: Checkmarx Oneの定期実行で全体スキャンを明示する方法は、公開資料で確認できません。
+                    source: https://docs.checkmarx.com/en/34965-420581-scheduling-scans.html
+              manual:
+                event:
+                  status: supported
+                  note: Checkmarx Oneのプロジェクト画面で、対象ブランチを指定してスキャンを手動で開始できます。
+                  source: https://docs.checkmarx.com/en/34965-68557-scanning-projects.html
+                scopes:
+                  full:
+                    status: supported
+                    note: ''
+                    source: https://docs.checkmarx.com/en/34965-68557-scanning-projects.html
+            features:
+              repo-dashboard: &repo-dashboard
+                status: supported
+                note: Checkmarx Oneのプロジェクト画面で、リポジトリごとの検出結果とスキャン履歴を確認できます。
+                source: https://docs.checkmarx.com/en/34965-165892-viewing-the-project-details-page.html
+              org-dashboard: &org-dashboard
+                status: supported
+                note: 組織内のプロジェクトをアプリケーションにまとめると、脆弱性の件数と深刻度を横断して確認できます。
+                source: https://docs.checkmarx.com/en/34965-166163-application-details-page.html
+              pr-report:
+                status: supported
+                note: PRの自動コメントに、新たに検出された問題や修正済みの問題の概要と詳細へのリンクを表示できます。
+                source: https://docs.checkmarx.com/en/34965-691561-code-repository-integration-usage---results.html
+              org-scan:
+                status: supported
+                note: GitHub Appにアクセスを許可したリポジトリを一括で取り込み、個別にスキャンできます。全リポジトリへのアクセスを許可すると、新規リポジトリの自動取り込みも設定できます。
+                source: https://docs.checkmarx.com/en/34965-466709-code-repository-integration-using-github-app.html
+            integration: github-app
+          - delivery: saas
+            transfer: code
+            findingsDestination: 提供元のサービスで管理
+            evidence:
+              status: supported
+              note: GitHub Actionsでスキャナーを呼び出し、Checkmarx Oneに解析を依頼します。
+              source: https://docs.checkmarx.com/en/34965-68702-checkmarx-one-github-actions.html
+            scans:
+              push:
+                event:
+                  status: supported
+                  note: CI側でPushイベントをスキャンジョブの起動条件に設定できます。
+                  source: workflow
+                scopes: &actions-scan-scopes
+                  full:
+                    status: supported
+                    note: GitHub Actionsから全体スキャンを指定できます。
+                    source: https://docs.checkmarx.com/en/34965-68643-scan.html
+                  diff:
+                    status: supported
+                    note: GitHub Actionsから増分スキャンを指定できます。前回の全体スキャン以降の変更と関連コードを解析し、変更量がしきい値を超えると全体スキャンに切り替わります。
+                    source: https://docs.checkmarx.com/en/34965-68557-scanning-projects.html#incremental-scans
+              schedule:
+                event:
+                  status: supported
+                  note: CI側のスケジューラーでスキャンジョブを定期起動できます。
+                  source: workflow
+                scopes:
+                  full:
+                    status: supported
+                    note: GitHub Actionsの定期ワークフローで全体スキャンを指定できます。
+                    source: https://docs.checkmarx.com/en/34965-68643-scan.html
+              pull:
+                event:
+                  status: supported
+                  note: ''
+                  source: https://docs.checkmarx.com/en/34965-68702-checkmarx-one-github-actions.html
+                scopes: *actions-scan-scopes
+            features:
+              repo-dashboard: *repo-dashboard
+              org-dashboard: *org-dashboard
+              pr-report:
+                status: supported
+                note: PRを起点にしたスキャンでは、検出・修正された問題の概要をPRの自動コメントで確認できます。
+                source: https://docs.checkmarx.com/en/34965-68706-viewing-github-action-checkmarx-one-scan-results.html
+            integration: actions-remote
+          - delivery: saas
+            transfer: code
+            findingsDestination: 提供元のサービスで管理
+            evidence:
+              status: supported
+              note: CIからCheckmarx Oneのスキャナーを呼び出し、パッケージ化したコードを解析します。
+              source: workflow
+            scans:
+              push:
+                event:
+                  status: supported
+                  note: CI側でPushイベントをスキャンジョブの起動条件に設定できます。
+                  source: workflow
+              schedule:
+                event:
+                  status: supported
+                  note: CI側のスケジューラーでスキャンジョブを定期起動できます。
+                  source: workflow
+            features:
+              repo-dashboard: *repo-dashboard
+              org-dashboard: *org-dashboard
+            integration: jenkins
+            includeIntegrationLabel: true
+          - delivery: saas
+            transfer: code
+            findingsDestination: 提供元のサービスで管理
+            evidence:
+              status: supported
+              note: Checkmarx One CLIからサービス側の解析を起動できます。
+              source: workflow
+            scans:
+              manual:
+                event:
+                  status: supported
+                  note: Checkmarx One CLIを実行し、対象のコードを指定してスキャンを手動で開始できます。
+                  source: https://docs.checkmarx.com/en/34965-350124-running-scans-via-the-cli.html
+                scopes:
+                  full:
+                    status: supported
+                    note: ''
+                    source: fullScan
+            features:
+              repo-dashboard: *repo-dashboard
+              org-dashboard: *org-dashboard
+            method: Checkmarx One CLI
+        editor:
+          languages: [Java, JavaScript, 'C#', Go, Python]
+          evidence:
+            status: conditional
+            note: IDEでのリアルタイム診断には、追加ライセンス（Checkmarx One Assist）と利用テナントでの有効化が必要です。対応言語はJava、JavaScript（Node.js）、C#、Go、Pythonです。
+            source: https://docs.checkmarx.com/en/34965-754573-developer-assist-for-vs-code.html
+        hideLanguageCardDetails: true
+        pricingCards: true
+        japaneseSupport:
+          note: '東陽テクニカ経由で、日本語の導入支援と電話・メールでの技術サポートを受けられます。Checkmarxとの直接契約での日本語対応は要確認です。'
+          sources: [toyo-support, support]
+        serviceFindings:
+          note: 解析結果はCheckmarx OneのWebダッシュボードで確認・管理できます。GitHub連携では、PRスキャンの結果概要を自動コメントで通知できます。Jenkins連携ではビルド画面で結果概要を確認でき、Checkmarx One CLIではレポートを出力できます。
+          sources: [pr-results, jenkins-results, cli-results]
+        executionMethods:
+          - label: ① GitHub Appによるリポジトリ連携
+            note: GitHub Appを介してGitHubリポジトリと連携し、Checkmarx OneのSAST機能を使用してソースコードの静的解析を実施します。
+            sources: [github-app]
+          - label: ② CI/CDパイプラインからの解析依頼
+            note: GitHub ActionsやJenkinsなどのCI/CDパイプラインからCheckmarx One CLIを実行し、ソースコードを送信して静的解析を依頼します。
+            sources: [actions, jenkins, params]
+          - label: ③ CLIからの直接実行
+            note: ローカルPCやサーバーからCheckmarx One CLIを直接実行し、ソースコードを送信して静的解析を依頼します。
+            sources: [scanner, params]
+  - id: on-premises-sast
+    name: SAST
+    languages:
+      - Apex
+      - ASP
+      - C
+      - C++
+      - C#
+      - COBOL
+      - Dart
+      - Go
+      - Groovy
+      - HTML
+      - Java
+      - JavaScript
+      - Kotlin
+      - Lua
+      - Objective-C
+      - Perl
+      - PHP
+      - PL/SQL
+      - Python
+      - RPG
+      - Ruby
+      - Rust
+      - Scala
+      - SQL
+      - Swift
+      - TypeScript
+      - VBScript
+      - Visual Basic
+      - VB.NET
+    languageNotes:
+      text: CxSAST 9.8.0に含まれるEngine Pack 9.7.7の対応表に基づきます。
+      sources:
+        - cxsast-languages
+        - cxsast-release
+    integrations:
+      github:
+        coverage: supported
+        text: GitHub Webhookを使って、Push時やPR作成時にスキャンを開始できます。PRの通知はCxFlowが受け取ります。
+        sources:
+          - cxsast-webhook
+          - cxsast-cxflow
+      actions:
+        coverage: supported
+        text: GitHub Actionsから、到達可能なCxSASTサーバーに解析を依頼できます。
+        sources:
+          - cxsast-actions
+      jenkins:
+        coverage: supported
+        text: CxSAST用Jenkinsプラグインで、ビルドに組み込めます。
+        sources:
+          - cxsast-jenkins
+      cli:
+        coverage: supported
+        text: CxConsoleからCxSASTサーバーに解析を依頼できます。
+        sources:
+          - cxsast-cli
+    pricing:
+      - models:
+          - quote
+        plan: CxSAST商用ライセンス
+        label: 要問い合わせ
+        text: 新規契約の可否、料金、保守期間は販売窓口に確認します。
+        sources:
+          - cxsast-product
+          - cxsast-license
+      - models:
+          - quote
+        plan: Developer Assist
+        addOn: true
+        label: 要問い合わせ
+        text: IDEでのリアルタイム解析やAI修正支援には、SASTオンプレミス契約向けのDeveloper Assistライセンスが必要です。
+        sources:
+          - cxsast-developer-assist
+    facts:
+      analysis:
+        text: CxSASTの解析エンジンでソースコードを静的解析します。
+        sources:
+          - cxsast-product
+          - cxsast-release
+      delivery:
+        text: 自社環境にCxSASTをインストールし、解析と結果管理を行います。
+        sources:
+          - cxsast-install
+      workflow:
+        text: GitHub連携、CI/CD、Webポータル、CxConsoleから解析を実行できます。
+        sources:
+          - cxsast-webhook
+          - cxsast-cxflow
+          - cxsast-actions
+          - cxsast-jenkins
+          - cxsast-scans
+          - cxsast-cli
+      customization:
+        text: CxAuditから独自の検出クエリを追加できます。
+        sources:
+          - cxsast-queries
+      operations:
+        text: 自社でCxSASTサーバーを運用します。保守期間は販売窓口に確認します。
+        sources:
+          - cxsast-install
+          - cxsast-release
+      eligibility:
+        text: CxSASTの商用ライセンスが必要です。
+        sources:
+          - cxsast-license
+    capabilities:
+      fullScan:
+        status: supported
+        text: 選択したプロジェクトのコード全体を解析できます。
+        sources:
+          - cxsast-scans
+      prScan:
+        status: supported
+        text: GitHubのPR作成をWebhookでCxFlowに通知し、CxSASTで解析を開始できます。
+        sources:
+          - cxsast-cxflow
+      crossFile:
+        status: unverified
+        text: ファイル間の追跡範囲は、対象言語と検出ルールで確認します。
+        sources:
+          - cxsast-languages
+      customExtensions:
+        status: unverified
+        text: 拡張子で対象ファイルを絞れます。公式対応表にない拡張子を既存の言語パーサーに割り当てられるかは要確認です。
+        sources:
+          - cxsast-languages
+          - cxsast-jenkins-scans
+      customRules:
+        status: supported
+        text: CxAuditで独自の検出クエリを作成し、通常のスキャンで実行できます。
+        sources:
+          - cxsast-queries
+      findingManagement:
+        status: supported
+        text: Webポータルでプロジェクトの検出結果とスキャン履歴を確認できます。
+        sources:
+          - cxsast-project-results
+          - cxsast-dashboard
+    diagnosis:
+      - name: CxSAST
+        hideLanguageCardDetails: true
+        pricingCards: true
+        japaneseSupport:
+          note: 東陽テクニカ経由で、インストールや製品の使い方を日本語で問い合わせできます。Checkmarxとの直接契約での日本語対応は要確認です。
+          sources:
+            - cxsast-toyo-support
+            - cxsast-support
+        executionMethods:
+          - label: ① GitHub Webhookによるリポジトリ連携
+            note: GitHub
+              Webhookを使って、Push時やPR作成時に自社のCxSASTサーバーで解析を開始できます。PRの場合は、Webhookの通知を受けたCxFlowがCxSASTに解析を依頼します。
+            sources:
+              - cxsast-webhook
+              - cxsast-cxflow
+          - label: ② CI/CDパイプラインからの解析依頼
+            note: JenkinsやGitHub Actionsから、自社のCxSASTサーバーへコードを送って解析を依頼します。
+            sources:
+              - cxsast-jenkins
+              - cxsast-actions
+          - label: ③ WebポータルやCLIからの手動実行
+            note: Webポータルでプロジェクトを選択するか、CxConsoleから対象を指定して解析を開始します。
+            sources:
+              - cxsast-scans
+              - cxsast-cli
+        routes:
+          - delivery: self-hosted
+            transfer: none
+            findingsDestination: 自社管理のCxSASTに保存
+            transferNote: ソースコードの解析と結果の管理は、自社のCxSASTサーバーで行います。PRコメントを有効にした場合は、結果をGitHubにも通知します。
+            evidence:
+              status: supported
+              note: 自社のCxSASTサーバーで解析します。
+              source: delivery
+            editor:
+              languages:
+                - Java
+                - JavaScript
+                - C#
+                - Go
+                - Python
+              evidence:
+                status: conditional
+                note: オンプレミス契約向けのDeveloper
+                  AssistライセンスとAPIキーで、IDEで編集中のファイルをリアルタイムに解析できます。ソースコードのリアルタイム解析はJava、JavaScript（Node.js）、C#、Go、Pythonに対応します。
+                source: https://docs.checkmarx.com/en/34965-571571-developer-assist-for-sast-on-prem-accounts.html
+            scans:
+              push:
+                event:
+                  status: supported
+                  note: リポジトリのGitHub WebhookでPush時のスキャンを設定できます。
+                  source: https://docs.checkmarx.com/en/34965-8215-github-webhooks.html
+                scopes:
+                  full: &a1
+                    status: supported
+                    note: Push・PRで動くJenkinsのビルドに全体スキャンを組み込めます。
+                    source: https://docs.checkmarx.com/en/34965-8158-setting-up-scans-in-jenkins.html
+                  diff: &a2
+                    status: supported
+                    note: Jenkinsのビルドで増分スキャンを有効にします。コード全体を送信し、前回の全体スキャンから変更されたコードを解析します。
+                    source: https://docs.checkmarx.com/en/34965-46404-managing-projects-and-running-scans.html
+              pull:
+                event:
+                  status: supported
+                  note: GitHubのPR作成をWebhookでCxFlowに通知し、CxSASTでスキャンを開始できます。
+                  source: https://info.checkmarx.com/hubfs/Infographics/CxFlow%20in%20Action%20-%20Infographic.pdf
+                scopes:
+                  full: *a1
+                  diff: *a2
+              schedule:
+                event:
+                  status: supported
+                  note: サーバーからコードを取得できるプロジェクトは、CxSASTで週次実行を設定できます。
+                  source: https://docs.checkmarx.com/en/34965-46400-creating-and-configuring-a-sast-project.html
+                scopes:
+                  full:
+                    status: supported
+                    note: Jenkinsで全体スキャンのジョブを定期実行できます。
+                    source: https://www.jenkins.io/doc/book/pipeline/syntax/#triggers
+              manual:
+                event:
+                  status: supported
+                  note: WebポータルまたはCxConsoleからスキャンを開始できます。
+                  source: https://docs.checkmarx.com/en/34965-46404-managing-projects-and-running-scans.html
+                scopes:
+                  full:
+                    status: supported
+                    note: ''
+                    source: fullScan
+            features:
+              org-scan:
+                status: supported
+                note: GitHub組織のWebhookをCxFlowに連携すると、アクセスを許可したリポジトリをPush・PR時に個別にスキャンできます。対象リポジトリのプロジェクトは初回のスキャン依頼時に作成されます。
+                source: https://github.com/checkmarx-ltd/cx-flow/blob/develop/docs/Workflows.md#webhook-webservice
+              pr-report:
+                status: supported
+                note: GitHub Webhookで始めたスキャンの結果を、CxFlowからPRに自動コメントできます。
+                source: https://info.checkmarx.com/hubfs/Infographics/CxFlow%20in%20Action%20-%20Infographic.pdf
+              repo-dashboard:
+                status: supported
+                note: Webポータルでプロジェクトごとの検出結果とスキャン履歴を確認できます。
+                source: findingManagement
+              org-dashboard:
+                status: supported
+                note: システムダッシュボードで、閲覧権限のある複数プロジェクトの状態やリスクを横断して確認できます。
+                source: https://docs.checkmarx.com/en/34965-46459-getting-to-know-the-system-dashboard.html

@@ -6,9 +6,25 @@ interface Props {
 }
 
 const { logo } = Astro.props;
-const filenames: Record<string, string> = { blackduck: 'blackduck.webp', veracode: 'veracode.png' };
+const filenames: Record<string, string> = {
+  blackduck: 'blackduck.webp',
+  veracode: 'veracode.png',
+  'hcl-appscan': 'hcl-appscan.png',
+  mend: 'mend.svg',
+  opengrep: 'opengrep.ico',
+};
 ---
 
-<span class="tool-logo" aria-hidden="true">
-  <img src={sitePath(`logos/${filenames[logo] ?? `${logo}.svg`}`)} alt="" width="24" height="24" />
+<span
+  class="grid size-9.25 flex-none place-items-center rounded-lg bg-[#f5f5f5]"
+  data-tool-logo
+  aria-hidden="true"
+>
+  <img
+    class="block object-contain"
+    src={sitePath(`logos/${filenames[logo] ?? `${logo}.svg`}`)}
+    alt=""
+    width="24"
+    height="24"
+  />
 </span>

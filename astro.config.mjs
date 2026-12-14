@@ -1,3 +1,4 @@
+import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'astro/config';
 
 const repository = process.env.GITHUB_REPOSITORY?.split('/')[1] ?? 'sast-tool-comparison';
@@ -10,4 +11,5 @@ export default defineConfig({
   base,
   output: 'static',
   trailingSlash: 'always',
+  vite: { plugins: [tailwindcss()] },
 });

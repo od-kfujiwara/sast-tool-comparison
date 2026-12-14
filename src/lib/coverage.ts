@@ -18,12 +18,12 @@ type RouteCoverage = {
   coverage?: Status;
   languageRules?: LanguageRule[];
   versions?: Record<string, VersionRanges>;
-  text: string;
+  text?: string;
 };
 
 export type Coverage = {
   languages: string[];
-  languageScope?: 'partial' | 'preview';
+  languageScope?: 'all' | 'partial' | 'preview';
   languageRules?: LanguageRule[];
   versions?: Record<string, VersionRanges>;
   integrations: Partial<Record<Integration, RouteCoverage>>;
@@ -64,6 +64,7 @@ function findLanguageRule(language: string, rules?: LanguageRule[]) {
 function assessLanguage(coverage: Coverage, language: string): LanguageAssessment {
   const rule = findLanguageRule(language, coverage.languageRules);
   if (rule) return { status: rule.status, note: `${language} ${rule.note}` };
+  if (coverage.languageScope === 'all') return { status: 'supported' };
   if (coverage.languageScope === 'preview') return { status: 'conditional' };
   if (coverage.languages.includes(language)) return { status: 'supported' };
   if (coverage.languageScope === 'partial')
@@ -122,6 +123,6 @@ export function assessCoverage(
     for (const note of versionSupport.notes) notes.add(note);
   }
 
-  if (route) notes.add(route.text);
+  if (route?.text) notes.add(route.text);
   return { status, notes: [...notes] };
 }

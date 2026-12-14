@@ -8,6 +8,7 @@ const part = (id: string) => `#diagram-${name}-${id}`;
 const arrow = `url(${part('arrow')})`;
 const transfer = name === 'code' || name === 'findings' || name === 'none';
 const codeTop = name === 'code' ? 76 : 59;
+const budget = ['free-only', 'prefer-free', 'include-paid'].includes(name);
 ---
 
 <svg
@@ -40,6 +41,48 @@ const codeTop = name === 'code' ? 76 : 59;
       <circle class="diagram-active" r="2.5" cx="10" cy="-8" />
     </g>
   </defs>
+
+  {budget && (
+    <g>
+      <rect class="diagram-panel" x="23" y="24" width="170" height="112" rx="7" />
+      <path class="diagram-wire" d="M23 46h170" />
+      <text x="35" y="39" class="diagram-label">
+        候補プラン
+      </text>
+      <rect
+        class="diagram-active"
+        x="35"
+        y="57"
+        width="146"
+        height={name === 'free-only' ? 65 : 28}
+        rx="4"
+      />
+      <text x="47" y={name === 'free-only' ? 94 : 75} class="diagram-label">
+        無料
+      </text>
+      <text x="168" y={name === 'free-only' ? 94 : 75} text-anchor="end" class="diagram-mono">
+        $0
+      </text>
+      {name !== 'free-only' && (
+        <g>
+          <rect
+            class={name === 'include-paid' ? 'diagram-active' : 'diagram-panel'}
+            x="35"
+            y="94"
+            width="146"
+            height="28"
+            rx="4"
+          />
+          <text x="47" y="112" class="diagram-label">
+            有料
+          </text>
+          <text x="168" y="112" text-anchor="end" class="diagram-mono">
+            $
+          </text>
+        </g>
+      )}
+    </g>
+  )}
 
   {(name === 'full' || name === 'diff') && (
     <g>

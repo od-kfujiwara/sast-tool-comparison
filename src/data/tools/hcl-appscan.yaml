@@ -1,0 +1,1212 @@
+name: HCL AppScan
+vendor: HCLSoftware
+logo: hcl-appscan
+summary: AppScan on Cloud、AppScan 360°、AppScan Source、CodeSweepのSAST構成を掲載します。
+verifiedOn: '2026-12-14'
+sources:
+  family:
+    title: HCL AppScan製品ファミリー
+    url: https://help.hcl-software.com/appscan/Welcome.html
+  marketplace:
+    title: AppScan Marketplaceのプランと料金
+    url: https://www.hcl-software.com/appscan/marketplace
+  appscan-360-product:
+    title: AppScan 360°の提供形態と購入方式
+    url: https://www.hcl-software.com/appscan/products/appscan360
+  appscan-360-blog:
+    title: AppScan 360°の提供モデル
+    url: https://www.hcl-software.com/blog/appscan/hcl-appscan-360o-puts-the-power-of-choice-in-your-hands
+  asoc-service:
+    title: AppScan on Cloudのサービス内容・契約方式・サポート言語
+    url: https://www.hcl-software.com/wps/wcm/connect/531d7ddb-76cf-47da-aca0-2d6844bfe038/HCL%2BAppScan%2Bon%2BCloud.pdf?CACHEID=ROOTWORKSPACE-531d7ddb-76cf-47da-aca0-2d6844bfe038-nZENZkY&CONVERT_TO=url&MOD=AJPERES
+  asoc-subscriptions:
+    title: AppScan on Cloudの契約タイプと利用枠
+    url: https://help.hcl-software.com/appscan/ASoC/appseccloud_subscription_management_2.html
+  asoc-languages:
+    title: AppScan on CloudのSAST対応言語と拡張子
+    url: https://help.hcl-software.com/appscan/ASoC/src_language_support.html
+  asoc-workflow:
+    title: AppScan on CloudのSAST実行方法
+    url: https://help.hcl-software.com/appscan/ASoC/src_static_about.html
+  asoc-github:
+    title: GitHub ActionsからAppScan on CloudへSASTを依頼
+    url: https://help.hcl-software.com/appscan/ASoC/src_github.html
+  asoc-repository:
+    title: GitHubリポジトリ連携によるSAST
+    url: https://help.hcl-software.com/appscan/ASoC/src_run_scan_wizard_github.html
+  asoc-schedule:
+    title: AppScan on Cloudの定期スキャン
+    url: https://help.hcl-software.com/appscan/ASoC/src_run_scan_wizard_github.html
+  asoc-results:
+    title: AppScan on Cloudのスキャン結果
+    url: https://help.hcl-software.com/appscan/ASoC/page_scans.html
+  asoc-rescan:
+    title: AppScan on CloudのSAST再スキャン
+    url: https://www.help.hcl-software.com/appscan/ASoC/appseccloud_scanning_rescan_cm.html
+  asoc-integrations:
+    title: AppScan on CloudのJenkins・CLI・IDE連携
+    url: https://help.hcl-software.com/appscan/ASoC/src_integrations.html
+  asoc-extensions:
+    title: SASTで追加拡張子を登録する方法
+    url: https://help.hcl-software.com/appscan/ASoC/src_language_support.html
+  appscan-360-license:
+    title: AppScan 360°のライセンス管理
+    url: https://help.hcl-software.com/appscan/360/2.3.0/appseccloud_subscription_management.html
+  appscan-360-deploy:
+    title: AppScan 360°のインストールとデプロイ
+    url: https://help.hcl-software.com/appscan/360/2.3.0/installation_file_locations.html
+  appscan-360-sast:
+    title: AppScan 360°のSAST実行方法
+    url: https://help.hcl-software.com/appscan/360/2.3.0/src_scanning_360.html
+  appscan-360-languages:
+    title: AppScan 360°のSAST対応言語と拡張子
+    url: https://help.hcl-software.com/appscan/360/2.3.0/src_language_support.html
+  appscan-360-repository:
+    title: AppScan 360°のGitリポジトリ連携・定期実行
+    url: https://help.hcl-software.com/appscan/360/2.3.0/src_run_scan_wizard_github.html
+  appscan-360-results:
+    title: AppScan 360°のスキャン結果
+    url: https://help.hcl-software.com/appscan/360/2.3.0/appseccloud_results_dashboard_cm.html
+  appscan-360-action:
+    title: AppScan SAST GitHub Action（AppScan on Cloud・AppScan 360°対応）
+    url: https://github.com/HCL-TECH-SOFTWARE/appscan-sast-action
+  appscan-360-rules:
+    title: AppScan 360°のカスタムルール
+    url: https://help.hcl-software.com/appscan/360/2.3.0/src_custom_pattern_rules.html
+  appscan-360-japanese:
+    title: AppScan 360°の日本語ドキュメント・画面設定
+    url: https://help.hcl-software.com/appscan/360/ja/2.3.0/appseccloud_main_menu.html
+  source-license:
+    title: AppScan Sourceの契約ライセンス
+    url: https://help.hcl-software.com/appscan/Source/10.11.0/topics/licensing_overview.html
+  source-deployment:
+    title: AppScan Sourceのスタンドアロン・サーバー構成
+    url: https://help.hcl-software.com/appscan/Source/10.13.0/topics/intro_products.html
+  source-languages:
+    title: AppScan SourceのSAST対応言語
+    url: https://help.hcl-software.com/appscan/Source/10.13.0/topics/system_requirements_linux.html
+  source-languages-win:
+    title: AppScan Source for Windowsの対応言語
+    url: https://help.hcl-software.com/appscan/Source/10.13.0/topics/system_requirements_win.html
+  source-scan:
+    title: AppScan Source CLIでのスキャン
+    url: https://help.hcl-software.com/appscan/Source/10.13.0/topics/command_line_interface_commands_scan.html
+  source-results:
+    title: AppScan Sourceの評価結果とEnterprise Console
+    url: https://help.hcl-software.com/appscan/Source/10.13.0/topics/intro_products.html
+  source-rules:
+    title: AppScan Sourceのカスタムルール
+    url: https://help.hcl-software.com/appscan/Source/10.11.0/topics/customizing_the_db_rules.html
+  source-extensions:
+    title: AppScan Sourceの独自拡張子設定
+    url: https://help.hcl-software.com/appscan/Source/10.9.0/topics/preferences_file.html
+  source-japanese:
+    title: AppScan Sourceの日本語UI
+    url: https://help.hcl-software.com/appscan/Source/ja/10.12.0/topics/preferences_general.html
+  codesweep-product:
+    title: AppScan CodeSweepの製品情報
+    url: https://www.hclsoftwareideaverse.com/appscan/products/appscan-codesweep
+  codesweep-marketplace:
+    title: VS CodeのAppScan CodeSweep拡張機能
+    url: https://marketplace.visualstudio.com/items?itemName=HCLTechnologies.hclappscancodesweep
+  codesweep-action:
+    title: AppScan CodeSweep GitHub Action
+    url: https://help.hcl-software.com/appscan/ASoC/src_codesweep.html
+  codesweep-results:
+    title: CodeSweepのPRチェック・結果公開
+    url: https://github.com/HCL-TECH-SOFTWARE/appscan-codesweep-action
+  japanese-contact:
+    title: HCL AppScanの日本語窓口
+    url: https://www.hcl-software.com/jp/products/appscan/documentation-and-support
+  support:
+    title: HCL AppScanのサポート窓口
+    url: https://support.hcltechsw.com/csm
+offerings:
+  - id: codesweep-community
+    name: AppScan CodeSweep
+    edition: Community Edition
+    languages:
+      - Android-Java
+      - Angular
+      - Apex
+      - ASP.NET
+      - C
+      - C++
+      - C#
+      - COBOL
+      - ColdFusion
+      - CSS
+      - Dart
+      - Delphi
+      - Docker
+      - Go
+      - Groovy
+      - HTML
+      - Ionic
+      - Java
+      - JavaScript
+      - jQuery
+      - Kubernetes
+      - Kotlin
+      - Makefile
+      - MooTools
+      - MuleSoft
+      - Node.js
+      - Objective-C
+      - Objective-C++
+      - Perl
+      - PHP
+      - PL/SQL
+      - Python
+      - React
+      - React Native
+      - RPG
+      - Ruby
+      - Rust
+      - Scala
+      - Swift
+      - T-SQL
+      - Terraform
+      - TypeScript
+      - VB.NET
+      - Vue.js
+      - Xamarin
+    languageSource: codesweep-marketplace
+    integrations:
+      actions:
+        coverage: supported
+        text: GitHub ActionsからCodeSweepを実行し、PRの変更箇所をチェックできます。
+        sources: [codesweep-action]
+    pricing:
+      - plan: CodeSweep Community Edition
+        models: [free-private]
+        label: $0
+        text: 無料で利用できます。AppScan on CloudやAppScan 360°への結果公開は別サービスとの連携です。
+        sources: [codesweep-product, codesweep-action]
+    facts:
+      eligibility:
+        summary: 無料のIDE拡張機能・GitHub Action
+        text: CodeSweep Community Editionは無料です。PR結果をAppScanサービスへ公開する場合は、別途サービス契約が必要です。
+        sources: [codesweep-product, codesweep-action]
+      analysis:
+        text: VS Codeでは対応ファイルの保存時に診断します。GitHub ActionではPRの変更コードをチェックします。
+        sources: [codesweep-marketplace, codesweep-action]
+      delivery:
+        text: IDE内またはGitHub Actions上で実行します。AppScan on Cloud・AppScan 360°との接続は任意です。
+        sources: [codesweep-marketplace, codesweep-action]
+      workflow:
+        text: VS Code保存時とGitHub PR作成・更新時に実行できます。
+        sources: [codesweep-marketplace, codesweep-action]
+      customization:
+        text: 組み込みルールの有効・無効は切り替えられます。独自ルールの追加方法は公開資料で確認できません。
+        sources: [codesweep-marketplace]
+      operations:
+        text: VS Codeの問題一覧またはGitHub PRのチェックと差分注釈で結果を確認できます。マージ時に設定するとAppScan on CloudまたはAppScan 360°へ結果を公開できます。
+        sources: [codesweep-marketplace, codesweep-action]
+    capabilities:
+      fullScan:
+        status: unsupported
+        text: IDE拡張機能はリポジトリ全体を一括スキャンできません。保存したファイルを診断します。GitHub ActionはPRの変更箇所を対象にします。
+        sources: [codesweep-marketplace, codesweep-action]
+      prScan:
+        status: supported
+        text: PR作成・更新時に変更コードを解析し、GitHubのチェックと差分注釈を表示できます。
+        sources: [codesweep-action]
+      crossFile:
+        status: unverified
+        text: CodeSweepのファイル間データフロー解析の範囲は公開資料で確認できません。
+        sources: [codesweep-marketplace]
+      customExtensions:
+        status: unverified
+        text: 独自拡張子を追加して解析する方法は公開資料で確認できません。
+        sources: [codesweep-marketplace]
+      customRules:
+        status: unverified
+        text: 公開資料には組み込みルールの有効・無効設定はありますが、独自ルールの追加方法は記載されていません。
+        sources: [codesweep-marketplace]
+      findingManagement:
+        status: supported
+        text: IDEとGitHub PRで結果を確認できます。AppScanのダッシュボードへの集約は別契約のサービス連携が必要です。
+        sources: [codesweep-marketplace, codesweep-action]
+    diagnosis:
+      - id: codesweep-community
+        pricingModel: free-private
+        pricingPlans: [CodeSweep Community Edition]
+        pricingCards: true
+        languages:
+          source: https://marketplace.visualstudio.com/items?itemName=HCLTechnologies.hclappscancodesweep
+        japaneseSupport:
+          note: 日本語の技術サポート対応は公開資料で確認できません。問い合わせ窓口はCodeSweepのコミュニティSlackです。
+          sources: [codesweep-marketplace]
+        serviceFindings:
+          note: PRをマージした後、設定により検出結果をAppScan on CloudまたはAppScan 360°へ公開できます。通常のIDE・PR診断結果はそれぞれIDE・GitHubで確認します。
+          sources: [codesweep-action, codesweep-results]
+        executionMethods:
+          - label: ① VS Code拡張機能
+            note: 対応ファイルを保存するとローカルIDEで診断し、問題一覧に結果を表示します。プロジェクト全体を一括スキャンする機能ではありません。
+            sources: [codesweep-marketplace]
+          - label: ② GitHub Actions
+            note: PRの作成・更新時に変更箇所を解析し、GitHub PRにチェックと差分注釈を表示します。
+            sources: [codesweep-action]
+        routes:
+          - delivery: standalone
+            transfer: none
+            findingsDestination: VS Code内に表示
+            method: VS Code拡張機能
+            evidence:
+              status: supported
+              note: CodeSweep拡張機能で保存時スキャンを実行します。コードはローカルで解析し、結果はVS Code内に表示します。
+              source: https://marketplace.visualstudio.com/items?itemName=HCLTechnologies.hclappscancodesweep
+            editor:
+              evidence:
+                status: supported
+                note: 対応ファイルを保存するとVS Codeで診断します。
+                source: https://marketplace.visualstudio.com/items?itemName=HCLTechnologies.hclappscancodesweep
+            scans:
+              manual:
+                event:
+                  status: conditional
+                  note: VS Codeからワークスペースまたはフォルダーのスキャンを開始できますが、全ファイルを一括診断できるとは案内されていません。
+                  source: https://marketplace.visualstudio.com/items?itemName=HCLTechnologies.hclappscancodesweep
+            features:
+              pr-report:
+                status: unsupported
+                note: GitHub PR上の結果表示はCodeSweep GitHub Actionを使う構成です。
+                source: https://help.hcl-software.com/appscan/ASoC/src_codesweep.html
+              repo-dashboard:
+                status: conditional
+                note: AppScan on CloudまたはAppScan 360°との契約があり、マージ後の結果公開を設定した場合に利用できます。
+                source: https://help.hcl-software.com/appscan/ASoC/src_codesweep.html
+              org-dashboard:
+                status: conditional
+                note: AppScan on CloudまたはAppScan 360°との契約があり、マージ後の結果公開を設定した場合に利用できます。
+                source: https://help.hcl-software.com/appscan/ASoC/src_codesweep.html
+              org-scan:
+                status: unsupported
+                note: CodeSweepはIDEまたはPR単位でスキャンします。
+                source: https://marketplace.visualstudio.com/items?itemName=HCLTechnologies.hclappscancodesweep
+            customization:
+              customRules:
+                status: unverified
+                note: ルールの有効・無効設定はできますが、独自ルール追加は公開資料で確認できません。
+                source: https://marketplace.visualstudio.com/items?itemName=HCLTechnologies.hclappscancodesweep
+              customExtensions:
+                status: unverified
+                note: 独自拡張子を解析対象に追加する方法は公開資料で確認できません。
+                source: https://marketplace.visualstudio.com/items?itemName=HCLTechnologies.hclappscancodesweep
+          - delivery: standalone
+            transfer: findings
+            transferDestination: github
+            findingsDestination: GitHub PRのチェックと差分注釈
+            method: CodeSweep GitHub Action
+            evidence:
+              status: supported
+              note: GitHub Actions上でPRの変更コードを診断し、結果をGitHubへ表示します。
+              source: https://help.hcl-software.com/appscan/ASoC/src_codesweep.html
+            editor:
+              evidence:
+                status: supported
+                note: CodeSweepのVS Code拡張機能を使うと保存時にも診断できます。
+                source: https://marketplace.visualstudio.com/items?itemName=HCLTechnologies.hclappscancodesweep
+            scans:
+              push:
+                event:
+                  status: unsupported
+                  note: 公式の実行例はPR作成・更新時です。Pushを起点にした実行例はありません。
+                  source: https://help.hcl-software.com/appscan/ASoC/src_codesweep.html
+              pull:
+                event:
+                  status: supported
+                  note: PRの作成・更新時に実行できます。
+                  source: https://help.hcl-software.com/appscan/ASoC/src_codesweep.html
+                scopes:
+                  diff:
+                    status: supported
+                    note: PRで追加・変更されたコードを解析します。
+                    source: https://help.hcl-software.com/appscan/ASoC/src_codesweep.html
+                  full:
+                    status: unsupported
+                    note: GitHub ActionはPR差分を対象にし、リポジトリ全体のスキャンを行いません。
+                    source: https://help.hcl-software.com/appscan/ASoC/src_codesweep.html
+              schedule:
+                event:
+                  status: unsupported
+                  note: 定期スキャンの実行は公式資料に記載されていません。
+                  source: https://help.hcl-software.com/appscan/ASoC/src_codesweep.html
+              manual:
+                event:
+                  status: unsupported
+                  note: GitHub Actionの公式実行例はPR作成・更新時です。
+                  source: https://help.hcl-software.com/appscan/ASoC/src_codesweep.html
+            features:
+              pr-report:
+                status: supported
+                note: GitHub PRのチェックと変更行の注釈に指摘を表示できます。
+                source: https://help.hcl-software.com/appscan/ASoC/src_codesweep.html
+              repo-dashboard:
+                status: conditional
+                note: AppScan on CloudまたはAppScan 360°との契約があり、PRマージ後の結果公開を設定した場合に利用できます。
+                source: https://help.hcl-software.com/appscan/ASoC/src_codesweep.html
+              org-dashboard:
+                status: conditional
+                note: AppScan on CloudまたはAppScan 360°との契約があり、PRマージ後の結果公開を設定した場合に利用できます。
+                source: https://help.hcl-software.com/appscan/ASoC/src_codesweep.html
+              org-scan:
+                status: unsupported
+                note: CodeSweep ActionはPRごとの変更箇所を解析します。
+                source: https://help.hcl-software.com/appscan/ASoC/src_codesweep.html
+            customization:
+              customRules:
+                status: unverified
+                note: ルールの有効・無効設定はできますが、独自ルール追加は公開資料で確認できません。
+                source: https://marketplace.visualstudio.com/items?itemName=HCLTechnologies.hclappscancodesweep
+              customExtensions:
+                status: unverified
+                note: 独自拡張子を解析対象に追加する方法は公開資料で確認できません。
+                source: https://marketplace.visualstudio.com/items?itemName=HCLTechnologies.hclappscancodesweep
+  - id: appscan-on-cloud
+    name: AppScan on Cloud
+    edition: SaaS
+    languages:
+      - ABAP
+      - Android
+      - Angular
+      - AngularJS
+      - Apex
+      - ASP Classic
+      - C
+      - C++
+      - C#
+      - COBOL
+      - ColdFusion
+      - CSS
+      - Dart
+      - Delphi
+      - eSQL
+      - Go
+      - Groovy
+      - HTML
+      - Infrastructure as Code
+      - Java
+      - JavaScript
+      - Kotlin
+      - MuleSoft
+      - Node.js
+      - Objective-C
+      - Objective-C++
+      - Perl
+      - PHP
+      - PL/SQL
+      - Python
+      - React
+      - React Native
+      - RPG
+      - Ruby
+      - Rust
+      - Scala
+      - Swift
+      - T-SQL
+      - TypeScript
+      - VB.NET
+      - Visual Basic
+      - Vue.js
+      - Xamarin
+    languageNotes:
+      text: PHPのフレームワークはSymfonyをサポートします。
+      sources: [asoc-extensions]
+    integrations:
+      github:
+        coverage: supported
+        text: GitHubリポジトリ連携からSASTスキャンを開始できます。
+        sources: [asoc-repository]
+      actions:
+        coverage: supported
+        text: GitHub ActionsからSASTを実行し、結果をAppScan on Cloudに保存できます。
+        sources: [asoc-github]
+      jenkins:
+        coverage: supported
+        text: JenkinsプラグインからSASTジョブを設定できます。
+        sources: [asoc-integrations]
+      cli:
+        coverage: supported
+        text: AppScan Go!またはStatic Analyzer CLIから解析を依頼できます。
+        sources: [asoc-workflow]
+    pricing:
+      - plan: Professional（Marketplace従量課金）
+        models: [published, usage]
+        label: $29.99 / scan
+        text: 公式Marketplaceに表示された価格です。同ページでは通常価格$299からの期間限定表示と50スキャン$699のパックも掲載されています。購入時に価格と有効期限を確認してください。
+        sources: [marketplace]
+      - plan: 年間契約（Standard・Professional・Silver・Gold）
+        models: [quote]
+        label: 要見積もり
+        text: Standard（スキャン単位）、Professional（アプリ単位）、Silver・Gold（同時実行数単位）があります。利用技術と上限を選んで契約します。
+        sources: [asoc-subscriptions, asoc-service]
+    facts:
+      eligibility:
+        summary: SaaS契約
+        text: Professionalの従量課金またはStandard・Professional・Silver・Goldの年間ライセンスで利用します。契約方式ごとに対象技術と利用上限が異なります。
+        sources: [marketplace, asoc-subscriptions, asoc-service]
+      analysis:
+        text: SASTのスキャンをHCL AppScan on Cloudで実行し、検出結果と履歴を管理します。
+        sources: [asoc-workflow, asoc-results]
+      delivery:
+        text: SaaS型。AppScan on Cloudがサービス環境を運用します。
+        sources: [asoc-service]
+      workflow:
+        text: リポジトリ連携、GitHub Actions、Jenkins、AppScan Go!、CLIから実行できます。
+        sources: [asoc-repository, asoc-github, asoc-integrations]
+      customization:
+        text: 追加拡張子は登録できます。SAST独自ルールを追加する方法は公開資料で確認できません。
+        sources: [asoc-extensions]
+      operations:
+        text: AppScan on Cloudの画面で検出結果・スキャン履歴・レポートを確認できます。
+        sources: [asoc-results]
+    capabilities:
+      fullScan:
+        status: supported
+        text: リポジトリまたはアップロードしたアーカイブの全体をスキャンできます。
+        sources: [asoc-workflow]
+      prScan:
+        status: supported
+        text: GitHub ActionsをPR時に実行できます。incremental_scanを有効にすると、PRの追加・変更ファイルを解析します。スキャン概要とレポートリンクをPRコメントに表示できます。
+        sources: [asoc-github, appscan-360-action]
+      crossFile:
+        status: unverified
+        text: 対応言語ごとのファイル間解析範囲は公開資料から一律に確認できません。
+        sources: [asoc-languages]
+      customExtensions:
+        status: conditional
+        text: SAClientUtilのfile_extensions.xmlに拡張子を追加できます。追加拡張子をどの言語の解析器で処理するかは、設定と解析結果の確認が必要です。
+        sources: [asoc-extensions]
+      customRules:
+        status: unverified
+        text: AppScan on CloudのSAST向け独自ルール作成方法は公開資料で確認できません。
+        sources: [asoc-workflow]
+      findingManagement:
+        status: supported
+        text: AppScan on Cloud上でアプリケーション別の検出結果とスキャン履歴を管理できます。
+        sources: [asoc-results]
+    diagnosis:
+      - id: appscan-on-cloud
+        name: AppScan on Cloud
+        edition: SaaS
+        pricingModel: usage
+        pricingPlans:
+          - Professional（Marketplace従量課金）
+          - 年間契約（Standard・Professional・Silver・Gold）
+        pricingCards: true
+        languages:
+          source: https://help.hcl-software.com/appscan/ASoC/src_language_support.html
+        japaneseSupport:
+          note: AppScan on Cloudのサービスサポートは英語です。日本語の管理画面とドキュメントは利用できます。
+          sources: [asoc-service, family]
+        serviceFindings:
+          note: 解析結果はAppScan on Cloud上で確認・管理します。SAST GitHub Actionの解析結果もサービスに保存されます。
+          sources: [asoc-results, asoc-github]
+        executionMethods:
+          - label: ① GitHubリポジトリ連携
+            note: GitHubリポジトリをAppScan on Cloudに接続し、対象アプリケーションのスキャンを開始します。
+            sources: [asoc-repository]
+          - label: ② CI/CDパイプラインからの解析依頼
+            note: GitHub ActionsやJenkinsからSASTを起動し、ソースコードをAppScan on Cloudへ送信します。
+            sources: [asoc-github, asoc-integrations]
+          - label: ③ AppScan Go!・CLIからの実行
+            note: ローカルPCやCIランナーで解析用ファイルを作成し、AppScan on Cloudへ送信します。
+            sources: [asoc-workflow]
+        routes:
+          - delivery: saas
+            transfer: code
+            findingsDestination: AppScan on Cloudで管理
+            method: GitHub Actions・CI/CD
+            evidence:
+              status: supported
+              note: GitHub Actionsなどからスキャンを実行し、解析対象コードをAppScan on Cloudへ送信します。
+              source: https://help.hcl-software.com/appscan/ASoC/src_github.html
+            scans:
+              push:
+                event:
+                  status: supported
+                  note: GitHub ActionsのworkflowでPushを起動条件に設定できます。
+                  source: https://help.hcl-software.com/appscan/ASoC/src_github.html
+                scopes:
+                  full:
+                    status: supported
+                    note: 全体スキャンを実行できます。
+                    source: https://help.hcl-software.com/appscan/ASoC/src_github.html
+                  diff:
+                    status: unsupported
+                    note: GitHub Actionの増分スキャン設定はPRの追加・変更ファイルを対象にします。
+                    source: https://help.hcl-software.com/appscan/ASoC/src_github.html
+              pull:
+                event:
+                  status: supported
+                  note: GitHub ActionsのworkflowでPR作成・更新を起動条件に設定できます。
+                  source: https://help.hcl-software.com/appscan/ASoC/src_github.html
+                scopes:
+                  full:
+                    status: supported
+                    note: incremental_scanを有効にしなければ全体をスキャンします。
+                    source: https://help.hcl-software.com/appscan/ASoC/src_github.html
+                  diff:
+                    status: supported
+                    note: incremental_scanを有効にすると、PRで追加・変更されたファイルだけを解析します。
+                    source: https://help.hcl-software.com/appscan/ASoC/src_github.html
+              schedule:
+                event:
+                  status: supported
+                  note: GitHub ActionsのscheduleまたはAppScan on Cloudの予約実行を設定できます。
+                  source: https://help.hcl-software.com/appscan/ASoC/src_run_scan_wizard_github.html
+                scopes:
+                  full:
+                    status: supported
+                    note: 定期実行でも全体スキャンを実行できます。
+                    source: https://help.hcl-software.com/appscan/ASoC/src_run_scan_wizard_github.html
+              manual:
+                event:
+                  status: supported
+                  note: GitHub Actionsのworkflow_dispatch、Web画面またはCLIから手動で開始できます。
+                  source: https://help.hcl-software.com/appscan/ASoC/src_github.html
+                scopes:
+                  full:
+                    status: supported
+                    note: 全体をスキャンできます。
+                    source: https://help.hcl-software.com/appscan/ASoC/src_static_about.html
+            features:
+              pr-report:
+                status: supported
+                note: GitHub ActionsのPR実行で、スキャン概要とレポートリンクをコメントできます。差分注釈はCodeSweep Actionの機能です。
+                source: https://github.com/HCL-TECH-SOFTWARE/appscan-sast-action
+              repo-dashboard:
+                status: supported
+                note: アプリケーションごとにスキャン結果と履歴を確認できます。
+                source: https://help.hcl-software.com/appscan/ASoC/page_scans.html
+              org-dashboard:
+                status: supported
+                note: アプリケーションをまとめ、組織の結果を管理できます。
+                source: https://help.hcl-software.com/appscan/ASoC/page_scans.html
+              org-scan:
+                status: supported
+                note: 複数のGitHubリポジトリをAppScanに接続し、アプリケーション単位でスキャンできます。
+                source: https://help.hcl-software.com/appscan/ASoC/src_run_scan_wizard_github.html
+            customization:
+              customRules:
+                status: unverified
+                note: SAST独自ルールの追加方法は公開資料で確認できません。
+                source: https://help.hcl-software.com/appscan/ASoC/src_static_about.html
+              customExtensions:
+                status: conditional
+                note: file_extensions.xmlで拡張子を登録できます。対象言語として解析できるかは設定とスキャン結果の確認が必要です。
+                source: https://help.hcl-software.com/appscan/ASoC/src_language_support.html
+  - id: appscan-360
+    name: AppScan 360°
+    languages:
+      - ABAP
+      - Android
+      - Angular
+      - AngularJS
+      - Apex
+      - ASP Classic
+      - C
+      - C++
+      - C#
+      - COBOL
+      - ColdFusion
+      - CSS
+      - Dart
+      - Delphi
+      - eSQL
+      - Go
+      - Groovy
+      - HTML
+      - Infrastructure as Code
+      - Java
+      - JavaScript
+      - Kotlin
+      - MuleSoft
+      - Node.js
+      - Objective-C
+      - Objective-C++
+      - Perl
+      - PHP
+      - PL/SQL
+      - Python
+      - React
+      - React Native
+      - RPG
+      - Ruby
+      - Rust
+      - Scala
+      - Swift
+      - T-SQL
+      - TypeScript
+      - VB.NET
+      - Visual Basic
+      - Vue.js
+      - Xamarin
+    languageNotes:
+      text: PHPのフレームワークはSymfonyをサポートします。
+      sources: [appscan-360-languages]
+    integrations:
+      actions:
+        coverage: supported
+        text: GitHub ActionsからAppScan 360°のインスタンスに解析を依頼できます。
+        sources: [appscan-360-action]
+      github:
+        coverage: supported
+        text: GitHub、GitLab、Bitbucketのリポジトリを接続して解析できます。
+        sources: [appscan-360-repository]
+      cli:
+        coverage: supported
+        text: AppScan Go!またはStatic Analyzer CLIで解析用IRXを作成して送信します。
+        sources: [appscan-360-sast]
+    pricing:
+      - plan: Per Contributing User
+        models: [quote]
+        label: 要見積もり
+        text: アプリ数を基準にせず、開発に参加するユーザー数を基準に契約します。
+        sources: [appscan-360-product]
+      - plan: Per Application
+        models: [quote]
+        label: 要見積もり
+        text: 対象アプリケーション数を基準に契約します。
+        sources: [appscan-360-product]
+      - plan: Per Concurrent
+        models: [quote]
+        label: 要見積もり
+        text: 同時実行数を基準に契約します。
+        sources: [appscan-360-product]
+    facts:
+      eligibility:
+        summary: AppScan 360°ライセンス
+        text: Per Contributing User、Per Application、Per Concurrentの契約方式があります。価格は公開されていません。
+        sources: [appscan-360-product, appscan-360-license]
+      analysis:
+        text: 自社管理のクラウドネイティブなプラットフォームでSASTを実行し、アプリケーションごとに検出結果を管理します。
+        sources: [appscan-360-sast, appscan-360-results]
+      delivery:
+        text: セルフホスト型を基本に、オンプレミス、プライベート・パブリッククラウドに導入できます。HCLはas-a-serviceも提供形態として案内しています。
+        sources: [appscan-360-deploy, appscan-360-blog]
+      workflow:
+        text: Gitリポジトリ連携、GitHub Actions、AppScan Go!、CLI、各種IDE・CI/CD連携を利用できます。
+        sources: [appscan-360-sast, appscan-360-repository, appscan-360-action]
+      customization:
+        text: 正規表現のカスタムパターンルールと、ファイル拡張子の追加に対応します。
+        sources: [appscan-360-rules, appscan-360-languages]
+      operations:
+        text: AppScan 360°のダッシュボードでスキャンと検出結果を確認できます。セルフホスト構成では自社管理環境に保存します。
+        sources: [appscan-360-results, appscan-360-deploy]
+    capabilities:
+      fullScan:
+        status: supported
+        text: アプリケーションのリポジトリまたはアップロードファイルをスキャンできます。
+        sources: [appscan-360-repository, appscan-360-sast]
+      prScan:
+        status: supported
+        text: GitHub ActionsをPR時に実行できます。incremental_scanを有効にするとPRの追加・変更ファイルを解析し、スキャン概要とレポートリンクをPRコメントに表示できます。
+        sources: [appscan-360-action]
+      crossFile:
+        status: unverified
+        text: 対応言語ごとのファイル間解析範囲は公開資料から一律に確認できません。
+        sources: [appscan-360-languages]
+      customExtensions:
+        status: conditional
+        text: SAClientUtilのfile_extensions.xmlに拡張子を追加できます。対象言語の解析器に割り当てられるかは設定とスキャン結果の確認が必要です。
+        sources: [appscan-360-languages]
+      customRules:
+        status: supported
+        text: 正規表現のカスタムルールを作成できます。独自関数の意味や呼び出し関係ではなく、指定したパターンへの一致を検出します。
+        sources: [appscan-360-rules]
+      findingManagement:
+        status: supported
+        text: アプリケーション単位の結果・スキャン履歴・レポートを管理できます。
+        sources: [appscan-360-results]
+    diagnosis:
+      - id: appscan-360
+        name: AppScan 360°
+        pricingModel: quote
+        pricingPlans: [Per Contributing User, Per Application, Per Concurrent]
+        pricingCards: true
+        languages:
+          source: https://help.hcl-software.com/appscan/360/2.3.0/src_language_support.html
+        japaneseSupport:
+          note: 管理画面とドキュメントは日本語にできます。日本語での技術サポート提供は公開資料で確認できません。
+          sources: [appscan-360-japanese, japanese-contact, support]
+        serviceFindings:
+          note: セルフホスト構成の結果は自社管理のAppScan 360°に保存します。GitHub ActionsをPR時に実行すると、スキャン概要とレポートリンクをPRコメントに表示できます。
+          sources: [appscan-360-results, appscan-360-action]
+        executionMethods:
+          - label: ① Gitリポジトリ連携
+            note: GitHub、GitLab、BitbucketのリポジトリをAppScan 360°に接続し、選択したリポジトリを解析します。
+            sources: [appscan-360-repository]
+          - label: ② CI/CDパイプラインからの解析依頼
+            note: GitHub ActionsなどからSASTを起動し、自社管理または契約したAppScan 360°サービスへ解析用ファイルを送信します。
+            sources: [appscan-360-action, appscan-360-sast]
+          - label: ③ AppScan Go!・CLIからの実行
+            note: ソースコードまたはIRXをAppScan 360°へ送信して解析します。
+            sources: [appscan-360-sast]
+        routes:
+          - delivery: self-hosted
+            transfer: none
+            findingsDestination: 自社管理のAppScan 360°に保存
+            method: 自社管理インスタンス
+            evidence:
+              status: supported
+              note: AppScan 360°を自社のオンプレミスまたはクラウド環境に導入してSASTを実行します。
+              source: https://help.hcl-software.com/appscan/360/2.3.0/installation_file_locations.html
+            scans:
+              push:
+                event:
+                  status: supported
+                  note: GitHub ActionsやCI/CDのワークフローをPush起動に設定できます。
+                  source: https://github.com/HCL-TECH-SOFTWARE/appscan-sast-action
+                scopes:
+                  full:
+                    status: supported
+                    note: 全体スキャンを実行できます。
+                    source: https://help.hcl-software.com/appscan/360/2.3.0/src_scanning_360.html
+                  diff:
+                    status: unsupported
+                    note: 公式のincremental_scan設定はPRで追加・変更されたファイルを対象にします。
+                    source: https://github.com/HCL-TECH-SOFTWARE/appscan-sast-action
+              pull:
+                event:
+                  status: supported
+                  note: GitHub ActionsのworkflowでPR作成・更新を起動条件に設定できます。
+                  source: https://github.com/HCL-TECH-SOFTWARE/appscan-sast-action
+                scopes:
+                  full:
+                    status: supported
+                    note: incremental_scanを有効にしなければ全体をスキャンします。
+                    source: https://github.com/HCL-TECH-SOFTWARE/appscan-sast-action
+                  diff:
+                    status: supported
+                    note: incremental_scanを有効にするとPRで追加・変更されたファイルだけを解析します。
+                    source: https://github.com/HCL-TECH-SOFTWARE/appscan-sast-action
+              schedule:
+                event:
+                  status: supported
+                  note: Web画面で毎日、毎週、毎月の定期実行を設定できます。
+                  source: https://help.hcl-software.com/appscan/360/2.3.0/src_run_scan_wizard_github.html
+                scopes:
+                  full:
+                    status: supported
+                    note: 定期実行では選択したリポジトリの全体を解析します。
+                    source: https://help.hcl-software.com/appscan/360/2.3.0/src_run_scan_wizard_github.html
+              manual:
+                event:
+                  status: supported
+                  note: Web画面、AppScan Go!またはCLIから手動で開始できます。
+                  source: https://help.hcl-software.com/appscan/360/2.3.0/src_scanning_360.html
+                scopes:
+                  full:
+                    status: supported
+                    note: リポジトリまたはアップロードファイルの全体を解析します。
+                    source: https://help.hcl-software.com/appscan/360/2.3.0/src_scanning_360.html
+            features:
+              pr-report:
+                status: supported
+                note: PRコメントにスキャン概要とレポートリンクを表示できます。変更行の注釈はCodeSweep Actionの機能です。
+                source: https://github.com/HCL-TECH-SOFTWARE/appscan-sast-action
+              repo-dashboard:
+                status: supported
+                note: アプリケーション画面でリポジトリの検出結果と履歴を確認できます。
+                source: https://help.hcl-software.com/appscan/360/2.3.0/appseccloud_results_dashboard_cm.html
+              org-dashboard:
+                status: supported
+                note: 組織のダッシュボードでアプリケーションのスキャン結果をまとめて確認できます。
+                source: https://help.hcl-software.com/appscan/360/2.3.0/appseccloud_results_dashboard_cm.html
+              org-scan:
+                status: supported
+                note: 複数のリポジトリを接続し、アプリケーション単位でスキャンできます。
+                source: https://help.hcl-software.com/appscan/360/2.3.0/src_run_scan_wizard_github.html
+            customization:
+              customRules:
+                status: supported
+                note: 正規表現のカスタムルールを作成できます。意味解析を伴うルールではありません。
+                source: https://help.hcl-software.com/appscan/360/2.3.0/src_custom_pattern_rules.html
+              customExtensions:
+                status: conditional
+                note: file_extensions.xmlに拡張子を登録できます。対象言語として解析できるかは設定とスキャン結果の確認が必要です。
+                source: https://help.hcl-software.com/appscan/360/2.3.0/src_language_support.html
+          - delivery: saas
+            transfer: code
+            findingsDestination: 提供元が運用するAppScan 360°で管理
+            method: AppScan 360° as-a-service
+            evidence:
+              status: supported
+              note: HCLはAppScan 360°のas-a-service提供を案内しています。契約内容に応じてコードと解析結果を提供サービス内で処理します。
+              source: https://www.hcl-software.com/appscan/products/appscan360
+            scans:
+              push:
+                event:
+                  status: supported
+                  note: CI/CDまたはリポジトリ連携をPush起動に設定できます。
+                  source: https://github.com/HCL-TECH-SOFTWARE/appscan-sast-action
+                scopes:
+                  full:
+                    status: supported
+                    note: 全体スキャンを実行できます。
+                    source: https://help.hcl-software.com/appscan/360/2.3.0/src_scanning_360.html
+                  diff:
+                    status: unsupported
+                    note: 公式のincremental_scan設定はPRの追加・変更ファイルを対象にします。
+                    source: https://github.com/HCL-TECH-SOFTWARE/appscan-sast-action
+              pull:
+                event:
+                  status: supported
+                  note: GitHub ActionsのworkflowでPR作成・更新を起動条件に設定できます。
+                  source: https://github.com/HCL-TECH-SOFTWARE/appscan-sast-action
+                scopes:
+                  full:
+                    status: supported
+                    note: incremental_scanを有効にしなければ全体をスキャンします。
+                    source: https://github.com/HCL-TECH-SOFTWARE/appscan-sast-action
+                  diff:
+                    status: supported
+                    note: incremental_scanを有効にするとPRで追加・変更されたファイルだけを解析します。
+                    source: https://github.com/HCL-TECH-SOFTWARE/appscan-sast-action
+              schedule:
+                event:
+                  status: supported
+                  note: AppScan 360°の画面で定期スキャンを設定できます。
+                  source: https://help.hcl-software.com/appscan/360/2.3.0/src_run_scan_wizard_github.html
+                scopes:
+                  full:
+                    status: supported
+                    note: 定期実行では選択したリポジトリの全体を解析します。
+                    source: https://help.hcl-software.com/appscan/360/2.3.0/src_run_scan_wizard_github.html
+              manual:
+                event:
+                  status: supported
+                  note: Web画面、AppScan Go!またはCLIから手動で開始できます。
+                  source: https://help.hcl-software.com/appscan/360/2.3.0/src_scanning_360.html
+                scopes:
+                  full:
+                    status: supported
+                    note: リポジトリまたはアップロードファイルの全体を解析します。
+                    source: https://help.hcl-software.com/appscan/360/2.3.0/src_scanning_360.html
+            features:
+              pr-report:
+                status: supported
+                note: PRコメントにスキャン概要とレポートリンクを表示できます。変更行の注釈はCodeSweep Actionの機能です。
+                source: https://github.com/HCL-TECH-SOFTWARE/appscan-sast-action
+              repo-dashboard:
+                status: supported
+                note: アプリケーション画面でリポジトリの検出結果と履歴を確認できます。
+                source: https://help.hcl-software.com/appscan/360/2.3.0/appseccloud_results_dashboard_cm.html
+              org-dashboard:
+                status: supported
+                note: 組織のダッシュボードでアプリケーションのスキャン結果をまとめて確認できます。
+                source: https://help.hcl-software.com/appscan/360/2.3.0/appseccloud_results_dashboard_cm.html
+              org-scan:
+                status: supported
+                note: 複数のリポジトリを接続し、アプリケーション単位でスキャンできます。
+                source: https://help.hcl-software.com/appscan/360/2.3.0/src_run_scan_wizard_github.html
+            customization:
+              customRules:
+                status: supported
+                note: 正規表現のカスタムルールを作成できます。意味解析を伴うルールではありません。
+                source: https://help.hcl-software.com/appscan/360/2.3.0/src_custom_pattern_rules.html
+              customExtensions:
+                status: conditional
+                note: file_extensions.xmlに拡張子を登録できます。対象言語として解析できるかは設定とスキャン結果の確認が必要です。
+                source: https://help.hcl-software.com/appscan/360/2.3.0/src_language_support.html
+  - id: appscan-source
+    name: AppScan Source
+    languages:
+      - .NET Core
+      - ABAP
+      - Android Java
+      - Apex
+      - ASP Classic
+      - ASP.NET
+      - C++
+      - COBOL
+      - ColdFusion
+      - CSS
+      - Dart
+      - Delphi
+      - eSQL
+      - Go
+      - Groovy
+      - HTML
+      - Infrastructure as Code
+      - Java
+      - JavaScript
+      - JavaServer Pages
+      - Kotlin
+      - MuleSoft
+      - Node.js
+      - Objective-C
+      - Perl
+      - PHP
+      - PL/SQL
+      - Python
+      - Ruby
+      - Rust
+      - SAP ABAP
+      - Scala
+      - Swift
+      - T-SQL
+      - Terraform
+      - TypeScript
+      - VB.NET
+      - Visual Basic
+      - Vue.js
+      - Xamarin
+    languageNotes:
+      text: LinuxではPHP 5.5以降、Windowsの要件表では全バージョンに対応します。IDE・CLIなどの機能には別ライセンスが必要です。
+      sources: [source-languages, source-languages-win, source-license]
+    integrations:
+      jenkins:
+        coverage: supported
+        text: AppScan Source for AutomationのCLI・デーモンからJenkinsなどのビルド環境で実行できます。
+        sources: [source-license]
+      cli:
+        coverage: supported
+        text: AppScan Source CLIからアプリケーション、プロジェクト、フォルダー、ファイルをスキャンできます。
+        sources: [source-scan, source-license]
+    pricing:
+      - plan: AppScan Source for Analysis
+        models: [quote]
+        label: 要見積もり
+        text: ローカルでスキャン・評価・レポートを行う製品です。Node-lockedまたはFloatingライセンスがあります。
+        sources: [source-license]
+      - plan: AppScan Source for Development
+        models: [quote]
+        label: 要見積もり
+        text: EclipseまたはVisual Studioの開発プラグインです。スキャンにはRemediationライセンスも必要です。
+        sources: [source-license]
+      - plan: AppScan Source for Automation
+        models: [quote]
+        label: 要見積もり
+        text: CLIやデーモンをCI/CDビルド環境で実行するライセンスです。Node-lockedまたはFloatingライセンスがあります。
+        sources: [source-license]
+      - plan: AppScan Source for Remediation
+        models: [quote]
+        label: 要見積もり
+        text: IDEで評価ファイルを開き、検出内容を確認・修正するプラグインです。
+        sources: [source-license]
+      - plan: AppScan Enterprise Server
+        addOn: true
+        models: [quote]
+        label: 要見積もり
+        text: 多くのAppScan Source機能で必要です。ローカルのStandalone modeでは不要ですが、共有評価、ユーザー管理、独自ルールにはサーバーが必要です。
+        sources: [source-license, source-deployment]
+    facts:
+      eligibility:
+        summary: Sourceの機能別ライセンス
+        text: Analysis、Development、Automation、Remediationは別ライセンスです。多くの機能にはAppScan Enterprise Serverが必要ですが、AnalysisのStandalone modeもあります。
+        sources: [source-license, source-deployment]
+      analysis:
+        text: ローカルPCまたは自社のAppScan Source環境でソースコードをスキャンし、評価結果を作成します。
+        sources: [source-deployment, source-scan]
+      delivery:
+        text: スタンドアロン型またはセルフホスト型です。ソースコードはローカルまたは自社管理サーバー内で処理できます。
+        sources: [source-deployment]
+      workflow:
+        text: AppScan Sourceの画面、CLI、IDEプラグイン、AutomationライセンスによるCI/CD実行に対応します。
+        sources: [source-scan, source-license]
+      customization:
+        text: Security Knowledgebaseに独自ルールやAPIのソース・シンク情報を追加できます。拡張子は言語・プロジェクト種別ごとに登録できます。
+        sources: [source-rules, source-extensions]
+      operations:
+        text: ローカルの評価結果を確認できます。AppScan Enterprise ServerとEnterprise Consoleを導入すると、評価の共有・課題管理・レポート・ダッシュボードを利用できます。
+        sources: [source-results, source-deployment]
+    capabilities:
+      fullScan:
+        status: supported
+        text: アプリケーション、プロジェクト、フォルダー、個別ファイルをスキャンできます。
+        sources: [source-scan]
+      prScan:
+        status: unverified
+        text: GitHub Pull Requestにスキャン結果を表示する連携は、AppScan Sourceの公開資料で確認できません。
+        sources: [source-license, source-results]
+      crossFile:
+        status: unverified
+        text: 言語・プロジェクト構成ごとのファイル間追跡範囲は、公開資料から一律に確認できません。
+        sources: [source-languages]
+      customExtensions:
+        status: conditional
+        text: プロジェクト種別ごとに拡張子を追加して解析対象にできます。拡張子の内容が選択した言語として解析できることが条件です。
+        sources: [source-extensions]
+      customRules:
+        status: supported
+        text: Security Knowledgebaseにカスタムルール、ソース、シンク、taint propagatorなどを追加できます。共有利用にはAppScan Enterprise Serverが必要です。
+        sources: [source-rules, source-license]
+      findingManagement:
+        status: supported
+        text: ローカルで評価結果を確認できます。Enterprise ServerとConsoleを使うと評価の共有、課題管理、レポート、ダッシュボードを利用できます。
+        sources: [source-results]
+    diagnosis:
+      - id: appscan-source
+        name: AppScan Source
+        pricingModel: quote
+        pricingPlans:
+          - AppScan Source for Analysis
+          - AppScan Source for Development
+          - AppScan Source for Automation
+          - AppScan Source for Remediation
+          - AppScan Enterprise Server
+        pricingCards: true
+        languages:
+          source: https://help.hcl-software.com/appscan/Source/10.13.0/topics/system_requirements_linux.html
+        japaneseSupport:
+          note: AppScan SourceのUIとドキュメントは日本語に対応しています。技術サポートを日本語で受けられるかは公開資料で確認できません。
+          sources: [source-japanese, japanese-contact, support]
+        serviceFindings:
+          note: 評価結果はローカルで管理できます。AppScan Enterprise Serverを利用すると組織内で共有・管理できます。
+          sources: [source-results, source-deployment]
+        executionMethods:
+          - label: ① AppScan Sourceの画面から実行
+            note: AppScan Source for Analysisでローカルのソースコードを解析し、評価結果を作成します。
+            sources: [source-deployment]
+          - label: ② CLI・CI/CDから実行
+            note: Automationライセンスを使用し、AppScan Source CLIやデーモンをJenkinsなどのビルド環境で実行します。
+            sources: [source-license, source-scan]
+          - label: ③ IDEプラグインから実行
+            note: Developmentライセンスを導入し、EclipseまたはVisual Studioからコードをスキャンします。
+            sources: [source-license]
+        routes:
+          - delivery: standalone
+            transfer: none
+            findingsDestination: ローカルのAppScan Sourceに保存
+            method: Standalone mode
+            evidence:
+              status: supported
+              note: AppScan Source for AnalysisをStandalone modeで実行できます。コードと評価結果はローカルに保存できます。
+              source: https://help.hcl-software.com/appscan/Source/10.13.0/topics/intro_products.html
+            scans:
+              manual:
+                event:
+                  status: supported
+                  note: AppScan Source画面またはCLIから手動でスキャンできます。
+                  source: https://help.hcl-software.com/appscan/Source/10.13.0/topics/command_line_interface_commands_scan.html
+                scopes:
+                  full:
+                    status: supported
+                    note: アプリケーション、プロジェクト、フォルダー全体をスキャンできます。
+                    source: https://help.hcl-software.com/appscan/Source/10.13.0/topics/command_line_interface_commands_scan.html
+                  diff:
+                    status: unverified
+                    note: 変更ファイルだけを対象にする差分スキャンは公開資料で確認できません。公式資料はアプリケーション・プロジェクト・フォルダー・ファイルを指定する方法を説明しています。
+                    source: https://help.hcl-software.com/appscan/Source/10.13.0/topics/command_line_interface_commands_scan.html
+            editor:
+              evidence:
+                status: conditional
+                note: IDEプラグインからスキャンできますが、保存時の自動スキャンではありません。Developmentライセンスが必要です。
+                source: https://help.hcl-software.com/appscan/Source/10.11.0/topics/licensing_overview.html
+            features:
+              pr-report:
+                status: unverified
+                note: GitHub Pull Requestへの結果表示はAppScan Sourceの公開資料で確認できません。
+                source: https://help.hcl-software.com/appscan/Source/10.13.0/topics/intro_products.html
+              repo-dashboard:
+                status: unsupported
+                note: Standalone modeではローカルの評価結果を管理します。共有ダッシュボードにはEnterprise ServerとConsoleが必要です。
+                source: https://help.hcl-software.com/appscan/Source/10.13.0/topics/intro_products.html
+              org-dashboard:
+                status: unsupported
+                note: Standalone modeには組織横断ダッシュボードがありません。
+                source: https://help.hcl-software.com/appscan/Source/10.13.0/topics/intro_products.html
+              org-scan:
+                status: unsupported
+                note: Standalone modeではリポジトリを個別に登録してスキャンします。
+                source: https://help.hcl-software.com/appscan/Source/10.13.0/topics/intro_products.html
+            customization:
+              customRules:
+                status: conditional
+                note: ローカルのカスタムルールを作成できます。組織で共有する場合はAppScan Enterprise Serverが必要です。
+                source: https://help.hcl-software.com/appscan/Source/10.11.0/topics/licensing_overview.html
+              customExtensions:
+                status: conditional
+                note: プロジェクト種別ごとに拡張子を登録できます。拡張子の内容が選択した言語として解析できることが条件です。
+                source: https://help.hcl-software.com/appscan/Source/10.9.0/topics/preferences_file.html
+          - delivery: self-hosted
+            transfer: none
+            findingsDestination: 自社管理のAppScan Enterprise Serverに保存
+            method: AppScan Enterprise Server連携
+            evidence:
+              status: supported
+              note: AppScan Enterprise Serverを社内に導入し、AppScan Sourceの評価結果を共有できます。
+              source: https://help.hcl-software.com/appscan/Source/10.13.0/topics/intro_products.html
+            scans:
+              push:
+                event:
+                  status: conditional
+                  note: JenkinsなどのCIジョブをPush起動に設定し、Automationライセンスでスキャンを実行します。
+                  source: https://help.hcl-software.com/appscan/Source/10.11.0/topics/licensing_overview.html
+                scopes:
+                  full:
+                    status: supported
+                    note: CLIから対象プロジェクト全体をスキャンできます。
+                    source: https://help.hcl-software.com/appscan/Source/10.13.0/topics/command_line_interface_commands_scan.html
+                  diff:
+                    status: unverified
+                    note: 変更ファイルだけを対象にする差分スキャンは公開資料で確認できません。
+                    source: https://help.hcl-software.com/appscan/Source/10.13.0/topics/command_line_interface_commands_scan.html
+              pull:
+                event:
+                  status: conditional
+                  note: JenkinsなどのCIジョブをPR起動に設定してスキャンできます。PR上への結果連携は別途確認が必要です。
+                  source: https://help.hcl-software.com/appscan/Source/10.11.0/topics/licensing_overview.html
+                scopes:
+                  full:
+                    status: supported
+                    note: CLIから対象プロジェクト全体をスキャンできます。
+                    source: https://help.hcl-software.com/appscan/Source/10.13.0/topics/command_line_interface_commands_scan.html
+                  diff:
+                    status: unverified
+                    note: 変更ファイルだけを対象にする差分スキャンは公開資料で確認できません。
+                    source: https://help.hcl-software.com/appscan/Source/10.13.0/topics/command_line_interface_commands_scan.html
+              schedule:
+                event:
+                  status: conditional
+                  note: JenkinsなどのCIスケジューラーに定期ジョブを設定して実行できます。
+                  source: https://help.hcl-software.com/appscan/Source/10.11.0/topics/licensing_overview.html
+                scopes:
+                  full:
+                    status: supported
+                    note: CLIから対象プロジェクト全体をスキャンできます。
+                    source: https://help.hcl-software.com/appscan/Source/10.13.0/topics/command_line_interface_commands_scan.html
+              manual:
+                event:
+                  status: supported
+                  note: JenkinsジョブまたはAppScan Source CLIから手動で開始できます。
+                  source: https://help.hcl-software.com/appscan/Source/10.11.0/topics/licensing_overview.html
+                scopes:
+                  full:
+                    status: supported
+                    note: CLIから対象プロジェクト全体をスキャンできます。
+                    source: https://help.hcl-software.com/appscan/Source/10.13.0/topics/command_line_interface_commands_scan.html
+                  diff:
+                    status: unverified
+                    note: 変更ファイルだけを対象にする差分スキャンは公開資料で確認できません。
+                    source: https://help.hcl-software.com/appscan/Source/10.13.0/topics/command_line_interface_commands_scan.html
+            features:
+              pr-report:
+                status: unverified
+                note: AppScan SourceからGitHub Pull Requestへの結果表示は公開資料で確認できません。
+                source: https://help.hcl-software.com/appscan/Source/10.13.0/topics/intro_products.html
+              repo-dashboard:
+                status: supported
+                note: Enterprise Consoleで共有評価、課題、レポートを確認できます。
+                source: https://help.hcl-software.com/appscan/Source/10.13.0/topics/intro_products.html
+              org-dashboard:
+                status: supported
+                note: Enterprise Consoleのダッシュボードで複数の評価をまとめて管理できます。
+                source: https://help.hcl-software.com/appscan/Source/10.13.0/topics/intro_products.html
+              org-scan:
+                status: conditional
+                note: リポジトリを個別のアプリケーションとして登録し、AutomationまたはCIジョブでスキャンする設定が必要です。
+                source: https://help.hcl-software.com/appscan/Source/10.13.0/topics/intro_products.html
+            customization:
+              customRules:
+                status: supported
+                note: Enterprise Serverを通じてカスタムルールを共有できます。
+                source: https://help.hcl-software.com/appscan/Source/10.11.0/topics/licensing_overview.html
+              customExtensions:
+                status: conditional
+                note: プロジェクト種別ごとに拡張子を登録できます。拡張子の内容が選択した言語として解析できることが条件です。
+                source: https://help.hcl-software.com/appscan/Source/10.9.0/topics/preferences_file.html

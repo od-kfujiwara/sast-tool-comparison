@@ -1,0 +1,351 @@
+name: 'OpenGrep'
+vendor: 'OpenGrep Project'
+logo: 'opengrep'
+summary: 'ローカルPCやCIランナーで実行する、LGPL 2.1のオープンソースSASTエンジンです。'
+verifiedOn: '2026-12-14'
+sources:
+  project:
+    title: 'OpenGrepの目的・ライセンス・コミュニティ'
+    url: 'https://github.com/opengrep/opengrep.github.io'
+  home:
+    title: 'OpenGrepの機能・インストール方法'
+    url: 'https://www.opengrep.dev/'
+  languages:
+    title: '対応言語一覧'
+    url: 'https://www.opengrep.dev/docs/flags/show-supported-languages.html'
+  analysis:
+    title: '解析方式とファイル間データフロー'
+    url: 'https://www.opengrep.dev/about.html'
+  scan:
+    title: 'CLIでのスキャン対象・出力形式'
+    url: 'https://www.opengrep.dev/docs/commands/scan.html'
+  ci:
+    title: 'CIでの実行・PR差分の報告'
+    url: 'https://www.opengrep.dev/docs/commands/ci.html'
+  lsp:
+    title: 'LSPによるエディタ診断'
+    url: 'https://www.opengrep.dev/docs/commands/lsp.html'
+  config:
+    title: 'ルールの取得先とauto設定の通信'
+    url: 'https://www.opengrep.dev/docs/flags/config.html'
+  rules:
+    title: 'YAML形式のルール作成'
+    url: 'https://www.opengrep.dev/docs/rule-syntax.html'
+  unknown-extensions:
+    title: '未対応拡張子のファイルをスキャンする条件'
+    url: 'https://www.opengrep.dev/docs/flags/scan-unknown-extensions.html'
+  github-sarif:
+    title: 'SARIF結果をGitHub Code Scanningに表示する条件'
+    url: 'https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/integrate-with-existing-tools/upload-sarif-file'
+  github-sarif-support:
+    title: 'SARIF結果がPull Requestに表示される条件'
+    url: 'https://docs.github.com/en/code-security/reference/code-scanning/sarif-files/sarif-support'
+  community:
+    title: 'OpenGrepのコミュニティ窓口'
+    url: 'https://www.opengrep.dev/'
+offerings:
+  - id: 'opengrep-cli'
+    name: 'OpenGrep CLI'
+    edition: 'OSS版'
+    languages:
+      [
+        'Apex',
+        'Bash',
+        'C',
+        'C++',
+        'C#',
+        'Cairo',
+        'Circom',
+        'Clojure',
+        'Crystal',
+        'Dart',
+        'Dockerfile',
+        'Elixir',
+        'Go',
+        'Hack',
+        'HCL',
+        'HTML',
+        'Java',
+        'JavaScript',
+        'JSON',
+        'Jsonnet',
+        'JSX',
+        'Julia',
+        'Kotlin',
+        'Lisp',
+        'Lua',
+        'Move on Aptos',
+        'Move on Sui',
+        'OCaml',
+        'PHP',
+        'PromQL',
+        'Protocol Buffers',
+        'Python',
+        'R',
+        'Ruby',
+        'Rust',
+        'Scala',
+        'Scheme',
+        'Solidity',
+        'Swift',
+        'Terraform',
+        'TSX',
+        'TypeScript',
+        'Visual Basic',
+        'Vue',
+        'XML',
+        'YAML',
+        'Generic (ERB, Jinja)',
+      ]
+    languageSource: languages
+    languageNotes:
+      text: >-
+        関数間taint解析は公式紹介で*印が付いた言語に対応します。対応フレームワークの一覧は公開されておらず、フレームワーク固有の検出はルールに依存します。
+      sources: [languages, analysis]
+    integrations:
+      cli:
+        coverage: supported
+        sources: [home, scan]
+      actions:
+        coverage: supported
+        sources: [ci]
+      jenkins:
+        coverage: supported
+        sources: [ci]
+      gitlab:
+        coverage: supported
+        sources: [ci]
+    pricing:
+      - plan: OpenGrep OSS
+        models: [free-private]
+        label: '無料（LGPL 2.1）'
+        text: >-
+          OpenGrep自体は無料のオープンソースです。公式の有償プランやSaaS版は公開されていません。CIや実行環境の費用は別途です。
+        sources: [project, home]
+    facts:
+      analysis:
+        text: >-
+          30以上の言語を構文・taintルールで解析し、関数間・ファイル間のデータフロー解析にも対応します。対応範囲は言語やルールで異なります。公式のフレームワーク対応一覧はありません。
+        sources: [analysis, languages, rules]
+      delivery:
+        text: >-
+          CLIとLSPをローカルPCや自社管理のCIランナーで実行します。OpenGrepがホストする解析サービスは公開されていません。
+        sources: [home, project, lsp]
+      workflow:
+        text: >-
+          CIでPush・PR/MR・定期・手動実行を設定できます。結果は端末やCI出力に表示し、SARIFを別途アップロードすればGitHub Code Scanningでも確認できます。
+        sources: [ci, scan, github-sarif]
+      customization:
+        text: >-
+          YAMLルールを追加できます。独自拡張子は、対象ファイルをコマンドに明示し、言語を指定してスキャンする場合に対応します。
+        sources: [rules, unknown-extensions]
+      operations:
+        text: >-
+          CLIのインストール・更新、ルールの選定、結果の保管とトリアージは利用者側で運用します。プロジェクトの案内窓口はコミュニティです。
+        sources: [home, project]
+      eligibility:
+        summary: OSS版のみ
+        text: >-
+          LGPL 2.1のOpenGrep CLIが対象です。公式の有償契約プランやマネージド版は公開資料で確認できません。
+        sources: [project, home]
+    capabilities:
+      fullScan:
+        status: supported
+        text: CLIで指定したファイルまたはディレクトリをスキャンできます。
+        sources: [scan]
+      prScan:
+        status: supported
+        text: CIのPR/MRではベースラインにない新しい指摘を報告できます。変更行だけを解析するとは公開資料に記載されていません。
+        sources: [ci]
+      crossFile:
+        status: supported
+        text: 対応ルールでファイル間taint解析を実行できます。ルールの設定と対応言語に条件があります。
+        sources: [analysis]
+      customExtensions:
+        status: conditional
+        text: 未知の拡張子は、ファイルをコマンドに直接指定し、--scan-unknown-extensionsを付ければ解析できます。ディレクトリ走査で見つかった未知拡張子のファイルには適用されません。
+        cardNote: ファイルを直接指定してスキャン
+        sources: [unknown-extensions]
+      customRules:
+        status: supported
+        text: YAMLで独自ルールを作成できます。ルールは対応言語と構文・taintルール表現の範囲で動作します。
+        sources: [rules]
+      findingManagement:
+        status: conditional
+        text: テキスト・JSON・SARIFを出力できます。GitHub Code Scanningで管理する場合は、結果のアップロードと対象リポジトリの設定が別途必要です。
+        sources: [scan, github-sarif]
+    diagnosis:
+      - edition: 'OSS版'
+        pricingPlans: [OpenGrep OSS]
+        pricingCards: true
+        japaneseSupport:
+          note: >-
+            要確認です。日本語でのサポート可否やSLAは公開資料で確認できません。案内されているのはGitHub・X・Redditなどのコミュニティ窓口で、日本語回答や保守契約の有無は不明です。
+          sources: [community, project]
+        serviceFindings:
+          note: >-
+            CLI・CIでは端末、ジョブログ、指定したレポートファイルで確認します。GitHub Code Scanningへの表示はSARIFのアップロード設定を追加した場合に限ります。OpenGrepの管理ダッシュボードはありません。
+          sources: [scan, ci, github-sarif]
+        executionMethods:
+          - label: '① OpenGrep CLIをローカルPCで実行'
+            note: ローカルで解析し、端末または指定ファイルへ結果を出力します。
+            sources: [home, scan]
+          - label: '② CIランナーで実行'
+            note: GitHub Actions、Jenkins、GitLab CIなどで実行できます。実行契機や定期実行はCI側で設定します。
+            sources: [ci]
+          - label: '③ エディタのLSPクライアントから実行'
+            note: LSP設定が必要です。OpenGrepは開いた文書を診断しますが、公式IDE拡張や保存時の再診断動作は公開資料で確認できません。
+            sources: [lsp]
+        routes:
+          - delivery: standalone
+            method: OpenGrep CLI・LSP
+            transfer: none
+            findingsDestination: 端末・CIジョブ・エディタに出力
+            evidence:
+              status: supported
+              note: 解析はCLIまたはLSPを起動した環境で行います。OpenGrepの解析サービスへコードや結果を送信する機能は公開資料で確認できません。
+              source: https://www.opengrep.dev/docs/commands/scan.html
+            transferCondition: &opengrep-registry-transfer
+              status: conditional
+              note: >-
+                既定の--config autoはルール選択のためプロジェクトURLをSemgrep Registryへ送信します。コードや解析結果を送信するとは記載されていません。ローカルルールを明示すればRegistryへの問い合わせを避けられます。URLの保持期間やその他の通信は公開資料で確認できません。
+              source: https://www.opengrep.dev/docs/flags/config.html
+              cardNote: --config auto使用時はプロジェクトURLを送信
+            editor:
+              transfer: none
+              evidence:
+                status: unverified
+                note: >-
+                  LSPサーバーはエディタで開いた文書を診断します。利用にはエディタ側のLSP設定が必要です。公式拡張の有無や保存時に再診断する動作は公開資料で確認できないため、対象エディタで確認してください。
+                source: https://www.opengrep.dev/docs/commands/lsp.html
+              transferCondition: *opengrep-registry-transfer
+            scans:
+              manual:
+                event:
+                  status: supported
+                  note: CLIから手動でスキャンできます。
+                  source: https://www.opengrep.dev/docs/commands/scan.html
+                scopes:
+                  full:
+                    status: supported
+                    note: 指定ディレクトリまたはファイルを解析します。
+                    source: https://www.opengrep.dev/docs/commands/scan.html
+            features:
+              pr-report:
+                status: conditional
+                note: >-
+                  OpenGrepはPRコメントを投稿しません。CIからSARIFをGitHub Code Scanningへアップロードする設定を追加すると、対象行がPR差分に含まれる指摘をPRチェックで確認できます。Private/InternalリポジトリではGitHub Code Securityが必要です。
+                source: https://docs.github.com/en/code-security/reference/code-scanning/sarif-files/sarif-support
+              repo-dashboard:
+                status: conditional
+                note: >-
+                  OpenGrepの管理画面はありません。SARIFをGitHub Code Scanningへアップロードすると、リポジトリのSecurity画面で確認できます。Private/InternalリポジトリではGitHub Code Securityが必要です。
+                source: https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/integrate-with-existing-tools/upload-sarif-file
+              org-dashboard:
+                status: unsupported
+                note: OpenGrepには組織横断の検出結果ダッシュボードがありません。
+                source: https://www.opengrep.dev/
+              org-scan:
+                status: unsupported
+                note: OpenGrepには複数リポジトリの登録・一括スキャン機能がありません。各リポジトリのCI設定など、別途オーケストレーションが必要です。
+                source: https://www.opengrep.dev/docs/commands/ci.html
+            customization:
+              customExtensions:
+                status: conditional
+                note: >-
+                  --scan-unknown-extensionsはコマンドへ直接指定したファイルに限り有効です。ディレクトリ配下で検出された未知拡張子は対象外です。言語は--langまたはルール側で指定してください。
+                source: https://www.opengrep.dev/docs/flags/scan-unknown-extensions.html
+          - delivery: standalone
+            method: CIランナー（GitHub Actions・Jenkins・GitLab CIなど）
+            transfer: none
+            findingsDestination: CIジョブログ・レポートファイル。設定によりGitHub Code Scanning
+            evidence:
+              status: supported
+              note: CI環境でopengrep ciを実行し、結果をジョブログやレポートへ出力します。
+              source: https://www.opengrep.dev/docs/commands/ci.html
+            transferCondition: *opengrep-registry-transfer
+            editor:
+              transfer: none
+              evidence:
+                status: unverified
+                note: >-
+                  LSPサーバーはエディタで開いた文書を診断します。利用にはエディタ側のLSP設定が必要です。公式拡張の有無や保存時に再診断する動作は公開資料で確認できないため、対象エディタで確認してください。
+                source: https://www.opengrep.dev/docs/commands/lsp.html
+              transferCondition: *opengrep-registry-transfer
+            scans:
+              push:
+                event:
+                  status: supported
+                  note: CIワークフローの起動条件にPushを設定します。
+                  source: https://www.opengrep.dev/docs/commands/ci.html
+                scopes:
+                  full:
+                    status: supported
+                    note: リポジトリの作業ディレクトリを解析します。
+                    source: https://www.opengrep.dev/docs/commands/ci.html
+                  diff:
+                    status: conditional
+                    note: 差分の新規指摘だけを報告するには比較元コミットを--baseline-commitで指定してください。
+                    source: https://www.opengrep.dev/docs/commands/ci.html
+                    cardNote: 比較元コミットの指定が必要
+              pull:
+                event:
+                  status: supported
+                  note: CIがPull RequestまたはMerge Requestを検出します。
+                  source: https://www.opengrep.dev/docs/commands/ci.html
+                scopes:
+                  full:
+                    status: supported
+                    note: リポジトリの作業ディレクトリを解析します。
+                    source: https://www.opengrep.dev/docs/commands/ci.html
+                  diff:
+                    status: conditional
+                    note: >-
+                      ベースラインと比較し、新たな指摘だけを報告します。変更ファイルだけを解析するとは公開資料に記載されていません。
+                    source: https://www.opengrep.dev/docs/commands/ci.html
+                    cardNote: 新しい指摘のみ報告。解析対象は差分ファイルに限定されない
+              schedule:
+                event:
+                  status: supported
+                  note: 定期実行のスケジュールはCI側で設定します。
+                  source: https://www.opengrep.dev/docs/commands/ci.html
+                scopes:
+                  full:
+                    status: supported
+                    note: リポジトリの作業ディレクトリを解析します。
+                    source: https://www.opengrep.dev/docs/commands/ci.html
+              manual:
+                event:
+                  status: supported
+                  note: CLIまたはCIワークフローから手動で起動できます。
+                  source: https://www.opengrep.dev/docs/commands/ci.html
+                scopes:
+                  full:
+                    status: supported
+                    note: リポジトリの作業ディレクトリを解析します。
+                    source: https://www.opengrep.dev/docs/commands/ci.html
+            features:
+              pr-report:
+                status: conditional
+                note: >-
+                  OpenGrepはPRコメントを投稿しません。CIからSARIFをGitHub Code Scanningへアップロードする設定を追加すると、対象行がPR差分に含まれる指摘をPRチェックで確認できます。Private/InternalリポジトリではGitHub Code Securityが必要です。
+                source: https://docs.github.com/en/code-security/reference/code-scanning/sarif-files/sarif-support
+              repo-dashboard:
+                status: conditional
+                note: >-
+                  OpenGrepの管理画面はありません。SARIFをGitHub Code Scanningへアップロードすると、リポジトリのSecurity画面で確認できます。Private/InternalリポジトリではGitHub Code Securityが必要です。
+                source: https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/integrate-with-existing-tools/upload-sarif-file
+              org-dashboard:
+                status: unsupported
+                note: OpenGrepには組織横断の検出結果ダッシュボードがありません。
+                source: https://www.opengrep.dev/
+              org-scan:
+                status: unsupported
+                note: OpenGrepには複数リポジトリの登録・一括スキャン機能がありません。各リポジトリのCI設定など、別途オーケストレーションが必要です。
+                source: https://www.opengrep.dev/docs/commands/ci.html
+            customization:
+              customExtensions:
+                status: conditional
+                note: >-
+                  --scan-unknown-extensionsはコマンドへ直接指定したファイルに限り有効です。ディレクトリ配下で検出された未知拡張子は対象外です。言語は--langまたはルール側で指定してください。
+                source: https://www.opengrep.dev/docs/flags/scan-unknown-extensions.html

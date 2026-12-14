@@ -1,0 +1,202 @@
+---
+import type { MatchingOffering } from '../lib/matching-catalog';
+import { deliveryLabels } from '../lib/matching-options';
+
+interface Props {
+  offering: MatchingOffering;
+}
+
+const { offering } = Astro.props;
+const { name, priceRows, pricingCards, contractLinks, japaneseSupport } = offering;
+const languageListLabel = offering.referenceLanguageList
+  ? '言語の参考一覧を見る'
+  : '対応言語の一覧';
+const detailSectionClasses = 'mt-[0.85rem] border-t border-ui-line pt-3 [border-top-style:solid]';
+const detailHeadingClasses = 'text-[0.93rem] font-[690] text-ui-text';
+const detailSummaryClasses =
+  'w-fit cursor-pointer py-[0.15rem] text-[0.82rem] font-[550] text-ui-secondary underline-offset-[0.18em] hovering:underline';
+const detailCardsClasses = 'matching-detail-checks matching-detail-cards grid gap-x-[0.45rem]';
+const defaultDetailGridClasses = 'grid-cols-[repeat(auto-fill,minmax(min(100%,12rem),1fr))]';
+const transferFaceClasses = 'matching-transfer-face m-0 text-center';
+const transferDestinationClasses = 'mx-0 mt-[0.1rem] mb-0 text-[0.95rem] font-[650]';
+---
+
+<template data-match-detail>
+  <p
+    class="flex flex-wrap items-center gap-x-[0.45rem] gap-y-[0.3rem] text-[0.95rem] font-[650] text-ui-text"
+    id="matching-detail-configuration"
+  >
+    <span>{name}</span>
+    {offering.deliveries.map((delivery) => (
+      <span class="matching-delivery">{deliveryLabels[delivery]}</span>
+    ))}
+  </p>
+  <section class={detailSectionClasses} data-execution hidden>
+    <h3 class={detailHeadingClasses}>実行方法</h3>
+    <div class="matching-execution-description" data-execution-description></div>
+    <ul class="matching-detail-checks mt-[0.45rem]" data-other-routes hidden></ul>
+  </section>
+  <section class={detailSectionClasses} data-transfer>
+    <h3 class={detailHeadingClasses}>データの保存・送信先</h3>
+    <div class="mt-[0.45rem] grid grid-cols-2 gap-x-[0.45rem]">
+      <div class="row-span-2 grid min-w-0 grid-rows-subgrid">
+        <dl class={transferFaceClasses}>
+          <dt class="text-[0.78rem] text-ui-secondary">ソースコード</dt>
+          <dd class={transferDestinationClasses} data-transfer-destination="code"></dd>
+        </dl>
+      </div>
+      <div class="row-span-2 grid min-w-0 grid-rows-subgrid">
+        <dl class={transferFaceClasses}>
+          <dt class="text-[0.78rem] text-ui-secondary">解析結果</dt>
+          <dd class={transferDestinationClasses} data-transfer-destination="findings"></dd>
+          <dd class="matching-transfer-details" data-transfer-details hidden></dd>
+        </dl>
+      </div>
+    </div>
+    <div class="matching-execution-description" data-transfer-description></div>
+  </section>
+  <section class={detailSectionClasses}>
+    <h3 class={detailHeadingClasses}>対応言語</h3>
+    <ul
+      class:list={[
+        detailCardsClasses,
+        'grid-cols-[repeat(auto-fill,minmax(min(100%,8.5rem),1fr))]',
+      ]}
+      data-selected-languages
+      data-hide-card-details={offering.hideLanguageCardDetails || undefined}
+      hidden
+    ></ul>
+    <details
+      class="mt-[0.45rem]"
+      data-detail-languages
+      data-reference-list={offering.referenceLanguageList || undefined}
+    >
+      <summary class={detailSummaryClasses}>
+        {offering.languages.length ? languageListLabel : '対応範囲を見る'}
+      </summary>
+      {offering.analyzerDetails.length ? (
+        <ul class="matching-detail-checks">
+          {offering.analyzerDetails.map((analyzer) => (
+            <li>
+              <strong>{analyzer.name}</strong>
+              <p>{analyzer.analysis}</p>
+              <p>{analyzer.note}</p>
+              <ul class="my-[0.55rem] flex list-none flex-wrap gap-[0.3rem] p-0">
+                {analyzer.languages.map((language) => (
+                  <li class="tag" data-detail-language>
+                    {language}
+                  </li>
+                ))}
+              </ul>
+              <a class="section-link" href={analyzer.source.url}>
+                {analyzer.source.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <>
+          {offering.languageNote && <p>{offering.languageNote}</p>}
+          {offering.languages.length > 0 && (
+            <ul class="my-[0.55rem] flex list-none flex-wrap gap-[0.3rem] p-0">
+              {offering.languages.map((language) => (
+                <li class="tag" data-detail-language>
+                  {language}
+                </li>
+              ))}
+            </ul>
+          )}
+          <a class="section-link" href={offering.languageLink.url}>
+            {offering.languageLink.title}
+          </a>
+        </>
+      )}
+    </details>
+  </section>
+  <section class={detailSectionClasses}>
+    <h3 class={detailHeadingClasses}>スキャンのタイミング</h3>
+    <ul
+      class:list={[
+        detailCardsClasses,
+        'matching-detail-timings grid-cols-[repeat(auto-fill,minmax(min(100%,7.5rem),1fr))]',
+      ]}
+      data-scan-facts
+    ></ul>
+  </section>
+  <section class={detailSectionClasses}>
+    <h3 class={detailHeadingClasses}>スキャンの範囲</h3>
+    <ul class:list={[detailCardsClasses, defaultDetailGridClasses]} data-scan-scopes></ul>
+  </section>
+  <section class={detailSectionClasses}>
+    <h3 class={detailHeadingClasses}>解析結果の確認先</h3>
+    <ul class:list={[detailCardsClasses, defaultDetailGridClasses]} data-result-locations></ul>
+  </section>
+  <section class={detailSectionClasses}>
+    <h3 class={detailHeadingClasses}>カスタマイズ</h3>
+    <ul class:list={[detailCardsClasses, 'grid-cols-2']} data-customization-facts></ul>
+  </section>
+  <section class={detailSectionClasses}>
+    <h3 class={detailHeadingClasses}>契約・料金</h3>
+    {priceRows.length > 0 && (
+      <ul class="mx-0 mt-[0.55rem] mb-0 grid list-none gap-2 p-0">
+        {priceRows.map(({ heading, label, text, addOn }) => (
+          <li
+            class:list={[
+              pricingCards && 'min-w-0 rounded-md border-ui-line px-[0.65rem] py-[0.6rem]',
+              pricingCards &&
+                (addOn ? 'mt-1 border-2 border-dotted' : 'border border-solid bg-ui-surface'),
+            ]}
+          >
+            {addOn && <p class="mb-[0.15rem] text-[0.75rem] text-ui-secondary">追加オプション</p>}
+            <p class="flex flex-wrap items-baseline gap-x-[0.6rem] gap-y-[0.1rem]">
+              {heading && <span class:list={[pricingCards && 'font-[650]']}>{heading}</span>}
+              <strong class="font-[650] text-ui-text tabular-nums">{label}</strong>
+            </p>
+            {text && <p class="mt-[0.16rem] text-[0.82rem]">{text}</p>}
+          </li>
+        ))}
+      </ul>
+    )}
+    {contractLinks.size > 0 && (
+      <div class="mt-[0.45rem]">
+        <div id="matching-contract-links" data-detail-disclosure="契約・料金" hidden>
+          <ul
+            class="mx-0 mt-1 mb-0 flex list-none flex-wrap gap-x-[0.8rem] gap-y-[0.12rem] p-0 text-[0.76rem] text-ui-accent [&_a]:underline-offset-[0.2em]"
+            aria-label="契約・料金のリンク"
+          >
+            {[...contractLinks].map(([url, label]) => (
+              <li>
+                <a href={url}>{label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    )}
+  </section>
+  {japaneseSupport && (
+    <section class={detailSectionClasses}>
+      <h3 class={detailHeadingClasses}>日本語サポート</h3>
+      <p class="mt-[0.45rem] mb-[0.3rem]">{japaneseSupport.note}</p>
+      <ul
+        class="mt-1 list-none p-0"
+        id="matching-japanese-support-sources"
+        data-detail-disclosure="日本語サポート"
+        hidden
+      >
+        {japaneseSupport.sources.map(({ url, title }) => (
+          <li>
+            <a class="section-link" href={url}>
+              {title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+  <div class={detailSectionClasses}>
+    <a class="section-link" href={offering.documentation.url} data-offering-link>
+      {offering.documentation.title}
+    </a>
+  </div>
+</template>

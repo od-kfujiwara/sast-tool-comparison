@@ -1,123 +1,198 @@
-name: 'Fortify'
-vendor: 'OpenText'
-logo: 'opentext'
-summary: 'OpenTextのSAST製品群です。スキャナーを導入する構成とホスト型サービスがあり、結果の一元管理やパイプラインでの検査に利用できます。'
-verifiedOn: '2026-12-08'
+name: Fortify
+vendor: OpenText
+logo: opentext
+summary: OpenTextのSAST製品群。ローカルのFortify SAST、結果管理サーバーを自社で運用する構成、専用ホスティング、Fortify on Demandがあります。
+verifiedOn: '2026-12-11'
 sources:
   product:
-    title: 'OpenText Fortify SAST製品情報'
-    url: 'https://www.opentext.com/products/static-application-security-testing'
+    title: Fortify SAST製品概要
+    url: https://www.opentext.com/products/static-application-security-testing
   sheet:
-    title: '機能・対応言語データシート'
-    url: 'https://www.opentext.com/en/media/data-sheet/opentext-fortify-sast-ds-en.pdf'
+    title: Fortify SASTの機能・IDE連携
+    url: https://www.opentext.com/en/media/data-sheet/opentext-fortify-sast-ds-en.pdf#page=2
   versions:
-    title: 'Fortify SAST 26.4の言語互換性'
-    url: 'https://www.microfocus.com/documentation/fortify-static-code-analyzer-and-tools/2640/sast-ugd-html-26.4.0/a4ad5abf950e_sca_supportedlangs.html'
+    title: Fortify SAST 26.4の対応言語
+    url: https://www.microfocus.com/documentation/fortify-static-code-analyzer-and-tools/2640/sast-ugd-html-26.4.0/a4ad5abf950e_sca_supportedlangs.html
+  agentic-analyzer:
+    title: Fortify Agentic Analyzerの利用条件と差分解析
+    url: https://www.microfocus.com/documentation/fortify-static-code-analyzer-and-tools/2640/fortify-agentic-analyzer-ugd-26.4.0.pdf#page=49
+  license:
+    title: オンプレミス版のライセンス条件
+    url: https://www.opentext.com/media/documentation/additional-license-authorizations-for-application-security-software-products-documentation-en.pdf
+  license-starter:
+    title: Starter EditionのSSC有無と構成
+    url: https://www.opentext.com/media/documentation/additional-license-authorizations-for-application-security-software-products-documentation-en.pdf#page=6
+  local:
+    title: ローカル解析・ScanCentral・結果ファイル
+    url: https://www.microfocus.com/documentation/fortify-static-code-analyzer-and-tools/2540/iap-ugd-html-25.4.0/doc/2459_25.4/ac4a5caf6948_about_scan_code.html
+  local-vscode:
+    title: VS Codeから開始するローカル解析
+    url: https://www.microfocus.com/documentation/fortify-visual-studio-code/2640/fortify-code-security-vscode-ext-ugd-html-26.4.0/completeextlocalscan.html
   config:
-    title: '拡張子設定の例（SCA 21.1）'
-    url: 'https://www.microfocus.com/documentation/fortify-static-code-analyzer-and-tools/2110/SCA_Guide_21.1.0.pdf#page=186'
+    title: ファイル拡張子を解析言語に割り当てる設定
+    url: https://community.opentext.com/cybersec/fortify/w/tips/46844/how-to-add-new-file-extensions-in-fortify-sca
+  local-rules:
+    title: SASTのカスタムRulepack設定
+    url: https://www.microfocus.com/documentation/fortify-static-code-analyzer-and-tools/2520/sast-ugd-html-25.2.0/Content/cli/scan-opts.htm
+  scancentral-rules:
+    title: ScanCentralのカスタムルール指定
+    url: https://dlm.microfocus.com/documentation/fortify-software-security-center/2440/SC_SAST_Guide_24.4.0.pdf#page=101
   jenkins:
-    title: 'Fortify公式Jenkinsプラグイン'
-    url: 'https://plugins.jenkins.io/fortify/'
+    title: Fortify公式Jenkinsプラグイン
+    url: https://plugins.jenkins.io/fortify/
+  actions:
+    title: Fortify公式GitHub Actions連携
+    url: https://github.com/fortify/github-action
+  github-guide:
+    title: GitHub ActionsのPush・PR・定期実行設定
+    url: https://www.microfocus.com/documentation/fortify-integrations/fortify-github-integration/GitHub_Integration_Guide.pdf#page=5
+  org-workflows:
+    title: 複数リポジトリへのスキャン用ワークフロー適用
+    url: https://www.microfocus.com/documentation/fortify-integrations/fortify-github-integration/GitHub_Integration_Guide.pdf#page=6
+  ssc-pr:
+    title: SSCのGitHub PRコメント（プレビュー）
+    url: https://fortify.github.io/fcli/latest/ssc-actions.html#_github_pr_comment
+  fod-pr:
+    title: Fortify on DemandのGitHub PRコメント（プレビュー）
+    url: https://fortify.github.io/fcli/v3.28.1/fod-actions.html#_github_pr_comment
+  ssc-dashboard:
+    title: Software Security Centerのダッシュボード
+    url: https://www.microfocus.com/documentation/fortify-software-security-center/2540/ssc-ugd-html-25.4.0/doc/2405_25.4.0/aab2ccafc860_a_dashboards.html
+  incremental-removal:
+    title: 増分解析の提供終了
+    url: https://www.microfocus.com/documentation/fortify-ScanCentral-DAST/2020/FortifySW_RN_20.2.0.pdf#page=6
+  exclude-code:
+    title: FPRからソースファイルとコード断片を除外
+    url: https://www.microfocus.com/documentation/fortify-static-code-analyzer-and-tools/2640/sast-ugd-html-26.4.0/a517cff7b6c7_excludesrccode.html
+  security-assistant:
+    title: Security Assistantの対応IDEと言語
+    url: https://www.microfocus.com/documentation/fortify-on-demand/263/core-appsec-ugd-26.3-en.pdf#page=327
+  editor-license:
+    title: Security Assistantのライセンス発行条件
+    url: https://www.microfocus.com/documentation/fortify-on-demand/263/core-appsec-ugd-26.3-en.pdf#page=329
+  japanese-support:
+    title: OpenText Japanの日本語技術サポート
+    url: https://www.secure-devops.jp/company/customer-support.html
+  japanese-fortify:
+    title: OpenText JapanのFortify製品情報
+    url: https://www.secure-devops.jp/products/application-security/
+  hosted:
+    title: Fortify Hostedの提供環境と構成
+    url: https://www.opentext.com/solutions/application-security-hosted
+  hosted-base:
+    title: Fortify Hostedの基本パッケージ
+    url: https://www.opentext.com/media/documentation/fortify-hosted-service-description-documentation-en.pdf#page=5
+  hosted-terms:
+    title: Fortify Hostedの契約・運用・サポート範囲
+    url: https://www.opentext.com/media/documentation/fortify-hosted-service-description-documentation-en.pdf#page=6
+  hosted-local:
+    title: Hostedへのローカル解析結果送信とライセンス
+    url: https://support.cyberreshelp.com/hc/en-us/articles/4483255831575-What-IDE-Plugins-are-supported
+  hosted-editor:
+    title: Fortify HostedのIDEプラグイン
+    url: https://support.cyberreshelp.com/hc/en-us/articles/15786997905303-Fortify-IDE-plugins-for-Developers-Security-Assistant-and-Remediation-plugins
+  fod:
+    title: Fortify on Demandの製品概要
+    url: https://www.opentext.com/products/fortify-on-demand
+  fod-terms:
+    title: Fortify on Demandの評価プランと消費ユニット
+    url: https://www.opentext.com/media/documentation/opentext-core-application-security-standard-service-fortify-on-demand-service-description-documentation-en.pdf#page=4
+  fod-aviator:
+    title: Fortify Remediation Aviatorの追加契約
+    url: https://www.opentext.com/media/documentation/opentext-core-application-security-standard-service-fortify-on-demand-service-description-documentation-en.pdf#page=6
+  fod-languages:
+    title: Fortify on Demand 26.4の対応言語
+    url: https://www.microfocus.com/documentation/fortify-on-demand/264/core-appsec-ugd-26.4-en.pdf#page=42
+  fod-ai:
+    title: Fortify on DemandのAI対応SAST設定と言語
+    url: https://www.microfocus.com/documentation/fortify-on-demand/264/core-appsec-ugd-26.4-en.pdf#page=184
+  fod-upload:
+    title: Fortify on Demandの手動スキャンとアップロード
+    url: https://www.microfocus.com/documentation/fortify-on-demand/264/core-appsec-ugd-26.4-en.pdf#page=72
+  fod-packaging:
+    title: 静的評価のパッケージ準備と拡張子
+    url: https://www.microfocus.com/documentation/fortify-on-demand/264/core-appsec-ugd-26.4-en.pdf#page=73
+  fod-results:
+    title: Fortify on Demandのリリース別解析結果
+    url: https://www.microfocus.com/documentation/fortify-on-demand/264/core-appsec-ugd-26.4-en.pdf#page=140
+  fod-dashboard:
+    title: Fortify on Demandの組織全体のダッシュボード
+    url: https://www.microfocus.com/documentation/fortify-on-demand/264/core-appsec-ugd-26.4-en.pdf#page=162
+  fod-rules:
+    title: Fortify on Demandのデータフロー浄化ルール
+    url: https://www.microfocus.com/documentation/fortify-on-demand/264/core-appsec-ugd-26.4-en.pdf#page=156
+  fod-import:
+    title: Fortify on Demandへの外部解析結果取り込み
+    url: https://www.microfocus.com/documentation/fortify-on-demand/264/core-appsec-ugd-26.4-en.pdf#page=229
+  fod-import-cli:
+    title: fcliによるSAST結果の取り込み
+    url: https://fortify.github.io/fcli/v3/manpage/fcli-fod-sast-scan-import.html
+  fod-import-permission:
+    title: 結果取り込みに必要な権限
+    url: https://www.microfocus.com/documentation/fortify-on-demand/264/core-appsec-ugd-26.4-en.pdf#page=191
+  fod-japanese-ui:
+    title: Fortify on Demandの日本語表示とレポート設定
+    url: https://www.microfocus.com/documentation/fortify-on-demand/264/core-appsec-ugd-26.4-en.pdf#page=14
+  fod-support:
+    title: Fortify on Demandの地域別サポート窓口
+    url: https://support.microfocus.com/contact/fortify-on-demand.html
+  fod-japanese:
+    title: Fortify on Demandの日本語ガイド
+    url: https://www.microfocus.com/documentation/fortify-on-demand/261/core-appsec-ugd-26.1_ja-jp.pdf
 offerings:
-  - id: 'fortify-sast'
-    name: 'Fortify SAST'
+  - id: fortify-sast
+    name: Fortify SAST
     languages:
-      [
-        'ABAP',
-        'ActionScript',
-        'Apex',
-        'ASP',
-        'Bicep',
-        'C',
-        'C++',
-        'C#',
-        'COBOL',
-        'ColdFusion',
-        'Dart',
-        'Dockerfile',
-        'Flex',
-        'Go',
-        'HCL',
-        'HTML',
-        'Java',
-        'JavaScript',
-        'JSON',
-        'JSP',
-        'Kotlin',
-        'Objective-C',
-        'Objective-C++',
-        'PHP',
-        'PL/SQL',
-        'Python',
-        'Ruby',
-        'Scala',
-        'Solidity',
-        'Swift',
-        'T-SQL',
-        'TypeScript',
-        'VB.NET',
-        'VB6',
-        'VBScript',
-        'XML',
-        'YAML',
-      ]
+      - ABAP
+      - ActionScript
+      - Apex
+      - ASP
+      - Bicep
+      - C
+      - C#
+      - C++
+      - COBOL
+      - ColdFusion
+      - Dart
+      - Dockerfile
+      - Flex
+      - Go
+      - HCL
+      - HTML
+      - Java
+      - JavaScript
+      - JSON
+      - JSP
+      - Kotlin
+      - Objective-C
+      - Objective-C++
+      - PHP
+      - PL/SQL
+      - Python
+      - Scala
+      - Solidity
+      - Swift
+      - T-SQL
+      - TypeScript
+      - VB.NET
+      - VB6
+      - VBScript
+      - XML
+      - YAML
     languageNotes:
-      text: '26.4の互換性表を掲載しています。検証済み範囲はPHP 7.3–8.5、Python 2.6–3.14です。COBOLとRubyなど、AI解析の対応条件は方式別に確認できます。'
-      sources: ['versions']
-    integrations:
-      github:
-        coverage: unverified
-        text: 提供形態によってリポジトリと結果の連携方法が異なります。
-        sources:
-          - product
-          - sheet
-      actions:
-        coverage: unverified
-        text: GitHub Actions連携が案内されています。版・言語ごとの構成を確認します。
-        sources:
-          - product
-          - versions
-      jenkins:
-        coverage: supported
-        text: 公式プラグインでスキャナーを起動し、解析結果をSoftware Security Centerに送信できます。
-        sources:
-          - jenkins
-          - versions
-      gitlab:
-        coverage: unverified
-        text: GitLab CI/CD連携が案内されています。版・言語ごとの構成を確認します。
-        sources:
-          - product
-          - versions
-    pricing:
-      - models:
-          - quote
-        label: 要問い合わせ
-        text: 提供形態と利用機能に応じて販売窓口へ問い合わせます。
-        sources:
-          - product
-    facts:
-      analysis:
-        text: 'ソースコードやビルド成果物を静的に解析し、検出結果をCWEなどと関連付けて管理できます。'
-        sources: ['product', 'sheet']
-      delivery:
-        text: セルフホスト、専用ホスティング、SaaS（Fortify on Demand）。
-        sources: ['product']
-      workflow:
-        text: 'GitHub、GitHub Actions、GitLab CI、Jenkinsとの連携が案内されています。採用する提供形態に対応した連携方式を確認します。'
-        sources: ['product', 'sheet']
-      customization:
-        text: 'Static Code Analyzerの資料には、ファイル拡張子をPHPなどの解析言語に割り当てる設定例があります。対象の製品版で設定の適用範囲を確認します。'
-        sources: ['config', 'versions']
-      operations:
-        text: '監査向けレポートとポリシーによる管理機能があります。日本語の問い合わせ対応は契約時に確認します。'
-        sources: ['product']
-      eligibility:
-        summary: セルフホスト／専用ホスティング／Fortify on Demand
-        text: Fortify SASTが対象です。セルフホスト、専用ホスティング、Fortify on Demandの契約によって利用範囲が異なります。
-        sources:
-          - product
+      text: Fortify SAST 26.4の標準解析の対応言語です。
+      sources:
+        - versions
+    languageRules:
+      - &terraform-hcl
+        languages:
+          - HCL
+        status: supported
+        note: Terraformと対応するクラウドのIaC設定が対象です。
+      - languages:
+          - COBOL
+        status: supported
+        note: 通常のエンジンで解析する場合は、26.4で既定が無効になった従来のCOBOL解析器を有効にします。
     versions:
       PHP:
         text: Fortify SAST 26.4で検証済みのPHPは7.3–8.5。
@@ -129,39 +204,847 @@ offerings:
         ranges:
           - from: '2.6'
             through: '3.14'
+    integrations:
+      actions:
+        text: GitHub Actionsからスキャナーを実行、またはScanCentralへ解析を依頼できます。
+        sources:
+          - actions
+        coverage: supported
+      jenkins:
+        text: スキャンやSSCへの結果送信を自動化できます。
+        sources:
+          - jenkins
+        coverage: supported
+      gitlab:
+        text: fcliなどでCIから解析できます。
+        sources:
+          - actions
+        coverage: supported
+    pricing:
+      - plan: SSCを含まないStarter Edition
+        models:
+          - quote
+        label: 要見積もり
+        text: スキャンマシン1台、Power User 1名、最大30プロジェクト。契約の受付と金額は問い合わせます。
+        sources:
+          - license-starter
+      - plan: SSCを含む契約
+        models:
+          - quote
+        label: 要見積もり
+        text: Starter EditionやPremium／Ultimateなど。対象プロジェクト、開発者数、コード行数、同時スキャン数など、選択する契約で利用枠が決まります。
+        sources:
+          - license
+      - plan: Fortify Remediation Aviator
+        addOn: true
+        models:
+          - quote
+        label: 要見積もり
+        text: AIによる検出結果の監査・修正支援を追加できます。提供元のクラウド処理を利用する場合は対象の解析結果を送ります。
+        sources:
+          - fod-aviator
+      - plan: Hosted基本パッケージ
+        models:
+          - quote
+        label: 要見積もり
+        text: AWSまたはOpenText Private Cloudの専用環境でSSCとScanCentralを利用します。スキャンマシンの構成・台数に応じて見積もります。
+        sources:
+          - hosted-base
+      - plan: Fortify on Demandの利用契約
+        models:
+          - quote
+        label: 要見積もり
+        text: 結果の取り込みにFortify on Demandの利用契約が必要です。単発評価やサブスクリプションの利用条件を確認します。
+        sources:
+          - fod-terms
+      - plan: ローカル解析ライセンス（Fortify on Demand）
+        addOn: true
+        models:
+          - quote
+        label: 要見積もり
+        text: 結果取り込みには、ローカルでFortify SASTを実行できるライセンスも必要です。
+        sources:
+          - license
+      - plan: Fortify Agentic Analyzer
+        addOn: true
+        models:
+          - quote
+        label: モデル利用料は別途
+        text: 既存の対象Fortify契約と別途用意するLLMで、変更ファイルを対象としたAI解析ができます。利用するモデルの料金とコードの送信先を確認します。
+        sources:
+          - agentic-analyzer
+      - plan: ローカル解析ライセンス
+        addOn: true
+        models:
+          - quote
+        label: 要見積もり
+        text: ローカルでFortify SASTを実行し、結果ファイルをサービスへ登録するためのライセンスです。既存ライセンスの利用可否を確認します。
+        sources:
+          - hosted-local
+    facts:
+      analysis:
+        text: Fortify SASTの解析エンジンを使って静的解析します。
+        sources:
+          - product
+          - versions
+      delivery:
+        text: スタンドアロン、セルフホスト、専用ホスティングで利用できます。
+        sources:
+          - product
+          - hosted
+      workflow:
+        text: GitHub ActionsやJenkinsなどのCI/CDと連携できます。
+        sources:
+          - actions
+          - jenkins
+      customization:
+        text: 通常のSASTで独自Rulepackと拡張子の割り当てを設定できます。
+        sources:
+          - local-rules
+          - config
+      operations:
+        text: ローカルの結果ファイル、またはSSCで検出結果を確認します。
+        sources:
+          - local
+          - ssc-dashboard
+      eligibility:
+        text: SSCの有無や運用形態に応じてライセンスを選びます。
+        sources:
+          - license
+          - hosted-terms
     capabilities:
       fullScan:
         status: supported
-        text: 既存アプリのソースやビルド成果物を解析できます。
+        text: 解析対象のソース全体をスキャンできます。
         sources:
-          - product
-          - sheet
+          - local
       prScan:
-        status: conditional
-        text: CI連携があり、PRで起動する条件や結果の表示は提供形態に応じて設定します。
+        status: supported
+        text: CIでPRを起点に解析できます。
         sources:
-          - product
-          - sheet
+          - github-guide
       crossFile:
-        status: conditional
-        text: データフロー解析を利用できます。対応範囲は言語と版によります。
+        status: supported
+        text: 通常のSASTでファイルをまたぐデータフローを解析します。
         sources:
           - sheet
-          - versions
       customExtensions:
-        status: conditional
-        text: セルフホスト版の設定例では、拡張子を解析言語に割り当てられます。この設定は採用するスキャナーの版で確認してください。
-        cardNote: 独自拡張子の設定可否はスキャナーの版による
+        status: supported
+        text: 既存の解析器が読める構文であれば、独自の拡張子をその言語に割り当てて解析できます。
         sources:
           - config
       customRules:
-        status: unverified
-        text: 標準ルールパックが提供されます。独自ルールの契約や対象言語は確認が必要です。
+        status: supported
+        text: 通常のSAST解析に独自のRulepackを追加し、組織固有の検出ルールを適用できます。
         sources:
-          - sheet
-          - versions
+          - local-rules
       findingManagement:
         status: supported
-        text: ダッシュボード、ポリシーに基づく結果管理とレポートを案内しています。
+        text: 検出結果を確認して監査・管理できます。
         sources:
-          - product
+          - ssc-dashboard
+    diagnosis:
+      - edition: セルフホスト（SSCあり）
+        contract: https://www.opentext.com/media/documentation/additional-license-authorizations-for-application-security-software-products-documentation-en.pdf
+        pricingPlans:
+          - SSCを含む契約
+          - Fortify Remediation Aviator
+          - Fortify Agentic Analyzer
+        pricingCards: true
+        japaneseSupport: &japanese-self-hosted
+          note: OpenText Japanは、対象の保守契約で日本語のケース登録と、平日9:00〜17:30（日本時間）の電話・技術対応を案内しています。時間外の最重大障害は英語対応です。契約に含まれる窓口を確認してください。
+          sources:
+            - japanese-support
+            - japanese-fortify
+        languages: &sast-language-source
+          source: https://www.microfocus.com/documentation/fortify-static-code-analyzer-and-tools/2640/sast-ugd-html-26.4.0/a4ad5abf950e_sca_supportedlangs.html
+        editor: &security-assistant
+          transfer: none
+          languages:
+            - Java
+            - C#
+            - XML
+          evidence:
+            status: supported
+            note: Security Assistantは、Eclipse・IntelliJのJava、およびVisual StudioのC#・Razorなどを編集中にチェックできます。VS CodeのSASTスキャンは手動で開始します。
+            source: https://www.opentext.com/en/media/data-sheet/opentext-fortify-sast-ds-en.pdf#page=2
+        executionMethods:
+          - label: ① CI/CDパイプラインで解析
+            note: GitHub ActionsやJenkinsから、自社のScanCentral SASTに解析を依頼するか、ランナーで直接解析して自社のSSCに結果を登録します。
+            sources:
+              - actions
+              - jenkins
+              - local
+          - label: ② CLIから直接解析
+            note: 自社環境でFortify SASTを実行し、FPRを自社のSSCへ登録できます。
+            sources:
+              - local
+          - label: ③ IDEから解析
+            note: Security Assistantは、Eclipse・IntelliJのJava、およびVisual StudioのC#・Razorなどを編集中にチェックできます。VS CodeのSASTスキャンは手動で開始します。
+            sources:
+              - sheet
+              - local-vscode
+        routes:
+          - delivery: self-hosted
+            transfer: none
+            evidence:
+              status: supported
+              note: 自社環境のFortify SASTまたはScanCentralで解析し、SSCで結果を管理します。
+              source: https://www.microfocus.com/documentation/fortify-static-code-analyzer-and-tools/2540/iap-ugd-html-25.4.0/doc/2459_25.4/ac4a5caf6948_about_scan_code.html
+            transferNote: Fortify SAST、ScanCentral、SSCを自社で運用します。GitHubへのPRコメントは任意です。外部処理を使う追加機能は別途、データ送信経路を確認してください。
+            scans: &local-scan-timing
+              push:
+                event:
+                  status: supported
+                  note: CIで対象ブランチへのPushを起点に設定できます。
+                  source: https://www.microfocus.com/documentation/fortify-integrations/fortify-github-integration/GitHub_Integration_Guide.pdf#page=5
+                scopes: &local-push-pr-scope
+                  full: &local-full-scan
+                    status: supported
+                    note: ''
+                    source: https://www.microfocus.com/documentation/fortify-static-code-analyzer-and-tools/2540/iap-ugd-html-25.4.0/doc/2459_25.4/ac4a5caf6948_about_scan_code.html
+                  diff: &local-diff
+                    status: unsupported
+                    note: Fortify SASTの増分解析は提供終了しています。PRで新規の検出結果だけを表示する場合も、解析自体はブランチ全体です。
+                    source: https://www.microfocus.com/documentation/fortify-ScanCentral-DAST/2020/FortifySW_RN_20.2.0.pdf#page=6
+              pull:
+                event:
+                  status: supported
+                  note: CIでPRの作成・更新を起点に設定できます。
+                  source: https://www.microfocus.com/documentation/fortify-integrations/fortify-github-integration/GitHub_Integration_Guide.pdf#page=5
+                scopes: *local-push-pr-scope
+              schedule:
+                event:
+                  status: supported
+                  note: CIのスケジュールに従ってスキャンを実行できます。
+                  source: https://www.microfocus.com/documentation/fortify-integrations/fortify-github-integration/GitHub_Integration_Guide.pdf#page=5
+                scopes: &local-full-scope
+                  full: *local-full-scan
+              manual:
+                event:
+                  status: supported
+                  note: コマンドから手動でスキャンを開始できます。
+                  source: https://www.microfocus.com/documentation/fortify-static-code-analyzer-and-tools/2540/iap-ugd-html-25.4.0/doc/2459_25.4/ac4a5caf6948_about_scan_code.html
+                scopes: *local-full-scope
+            features: &ssc-results
+              pr-report:
+                status: conditional
+                note: GitHub Actionsなどから、PRへの書き込み権限を付けてfcliのPRコメント（プレビュー）を有効にします。前回のスキャンに対する新規・再発・解消の検出を投稿します。
+                source: https://fortify.github.io/fcli/latest/ssc-actions.html#_github_pr_comment
+              repo-dashboard:
+                status: supported
+                note: Software Security Center（SSC）でアプリケーション・バージョンごとに結果を管理できます。
+                source: https://www.microfocus.com/documentation/fortify-software-security-center/2540/ssc-ugd-html-25.4.0/doc/2405_25.4.0/aab2ccafc860_a_dashboards.html
+              org-dashboard:
+                status: supported
+                note: SSCのダッシュボードで複数アプリケーションの検出状況を横断して確認できます。
+                source: https://www.microfocus.com/documentation/fortify-software-security-center/2540/ssc-ugd-html-25.4.0/doc/2405_25.4.0/aab2ccafc860_a_dashboards.html
+              org-scan: &organization-scan
+                status: conditional
+                note: 必須ワークフローに対応するGitHubの契約で、組織ルールセットを全リポジトリに適用し、対象ブランチとスキャン設定をそろえます。各リポジトリのPRを起点に個別に解析します。
+                source: https://www.microfocus.com/documentation/fortify-integrations/fortify-github-integration/GitHub_Integration_Guide.pdf#page=6
+      - id: standalone
+        edition: SSCなし
+        contract: https://www.opentext.com/media/documentation/additional-license-authorizations-for-application-security-software-products-documentation-en.pdf#page=6
+        pricingPlans:
+          - SSCを含まないStarter Edition
+        pricingCards: true
+        japaneseSupport: *japanese-self-hosted
+        languages: *sast-language-source
+        editor: *security-assistant
+        executionMethods:
+          - label: ① CI/CDパイプラインで解析
+            note: GitHub ActionsのランナーやJenkinsでFortify SASTを実行します。
+            sources:
+              - actions
+              - jenkins
+              - local
+          - label: ② CLIから直接解析
+            note: ローカルPCやサーバーでスキャンし、結果をFPRファイルに出力します。
+            sources:
+              - local
+          - label: ③ IDEから解析
+            note: Security Assistantは、Eclipse・IntelliJのJava、およびVisual StudioのC#・Razorなどを編集中にチェックできます。VS CodeのSASTスキャンは手動で開始します。
+            sources:
+              - sheet
+              - local-vscode
+        routes:
+          - delivery: standalone
+            transfer: none
+            evidence:
+              status: supported
+              note: Fortify SASTを実行環境に導入し、FPRを保存します。
+              source: https://www.microfocus.com/documentation/fortify-static-code-analyzer-and-tools/2540/iap-ugd-html-25.4.0/doc/2459_25.4/ac4a5caf6948_about_scan_code.html
+            transferNote: 実行環境にFortify SASTを導入し、解析結果はFPRに保存します。外部のLLMや結果送信機能を利用する場合は、その送信経路を確認してください。
+            scans: *local-scan-timing
+            features:
+              pr-report:
+                status: unsupported
+                note: SSCを使わない構成では、Fortifyの標準PRコメント連携は利用できません。FPRはAudit Workbenchなどで確認します。
+                source: https://fortify.github.io/fcli/latest/ssc-actions.html#_github_pr_comment
+              repo-dashboard:
+                status: unsupported
+                note: FPRをAudit WorkbenchやIDEで開いて確認します。リポジトリ単位のWebダッシュボードはこの構成に含まれません。
+                source: https://www.microfocus.com/documentation/fortify-static-code-analyzer-and-tools/2540/iap-ugd-html-25.4.0/doc/2459_25.4/ac4a5caf6948_about_scan_code.html
+              org-dashboard:
+                status: unsupported
+                note: SSCを含まない契約では、アプリケーション横断のWebダッシュボードはありません。
+                source: https://www.opentext.com/media/documentation/additional-license-authorizations-for-application-security-software-products-documentation-en.pdf#page=6
+              org-scan:
+                status: conditional
+                note: SSCなしのStarter Editionは30プロジェクトまでです。全リポジトリが契約枠に収まり、各リポジトリのCIに解析ジョブを適用した場合に個別にスキャンできます。
+                source: https://www.opentext.com/media/documentation/additional-license-authorizations-for-application-security-software-products-documentation-en.pdf#page=6
+      - id: hosted
+        name: Fortify Hosted
+        edition: 専用クラウド
+        contract: https://www.opentext.com/media/documentation/fortify-hosted-service-description-documentation-en.pdf#page=6
+        pricingPlans:
+          - Hosted基本パッケージ
+          - Fortify Remediation Aviator
+          - Fortify Agentic Analyzer
+        pricingCards: true
+        japaneseSupport: &japanese-hosted
+          note: Fortify Hostedにはサポート窓口が含まれます。サービス仕様書に問い合わせの対応言語の記載がないため、日本語で対応する窓口と時間帯は契約時に確認してください。
+          sources:
+            - hosted-terms
+            - japanese-support
+        documentation: https://www.opentext.com/solutions/application-security-hosted
+        languages:
+          source: https://www.microfocus.com/documentation/fortify-static-code-analyzer-and-tools/2640/sast-ugd-html-26.4.0/a4ad5abf950e_sca_supportedlangs.html
+        editor:
+          transfer: none
+          languages:
+            - Java
+            - C#
+            - XML
+          evidence:
+            status: supported
+            note: Security Assistantは、Eclipse・IntelliJのJava、およびVisual StudioのC#・Razorなどを編集中にチェックできます。VS CodeのSASTスキャンは手動で開始します。
+            source: https://support.cyberreshelp.com/hc/en-us/articles/15786997905303-Fortify-IDE-plugins-for-Developers-Security-Assistant-and-Remediation-plugins
+        executionMethods:
+          - label: ① CI/CDパイプラインから解析を依頼
+            note: GitHub ActionsやJenkinsでコードをパッケージ化し、OpenTextの専用環境にあるScanCentral SASTで解析します。
+            sources:
+              - actions
+              - jenkins
+              - hosted
+          - label: ② CLIから解析を依頼
+            note: ScanCentral CLIからコードを送信して、専用環境のスキャンを開始します。
+            sources:
+              - hosted
+              - local
+          - label: ③ IDEでのリアルタイム診断
+            note: Security Assistantは、Eclipse・IntelliJのJava、およびVisual StudioのC#・Razorなどを編集中にチェックできます。VS CodeのSASTスキャンは手動で開始します。
+            sources:
+              - hosted-editor
+        serviceFindings:
+          note: 専用環境のSSCで管理できます。GitHub連携を設定すると、PRコメントにも概要を投稿できます。
+          sources:
+            - hosted
+            - ssc-pr
+        routes:
+          - delivery: saas
+            transfer: code
+            findingsDestination: 提供元のサービスで管理
+            evidence:
+              status: supported
+              note: OpenTextの専用環境のScanCentral SASTへ解析を依頼します。
+              source: https://www.opentext.com/solutions/application-security-hosted
+            transferNote: ソースコードや解析用パッケージを専用環境に送り、結果は同じ環境のSSCで管理します。
+            scans:
+              push:
+                event:
+                  status: supported
+                  note: CIで対象ブランチへのPushを起点に設定できます。
+                  source: https://www.microfocus.com/documentation/fortify-integrations/fortify-github-integration/GitHub_Integration_Guide.pdf#page=5
+                scopes: &hosted-push-pr-scope
+                  full: &hosted-full-scan
+                    status: supported
+                    note: ''
+                    source: https://www.opentext.com/solutions/application-security-hosted
+                  diff: *local-diff
+              pull:
+                event:
+                  status: supported
+                  note: CIでPRの作成・更新を起点に設定できます。
+                  source: https://www.microfocus.com/documentation/fortify-integrations/fortify-github-integration/GitHub_Integration_Guide.pdf#page=5
+                scopes: *hosted-push-pr-scope
+              schedule:
+                event:
+                  status: supported
+                  note: CIのスケジュールに従ってスキャンを実行できます。
+                  source: https://www.microfocus.com/documentation/fortify-integrations/fortify-github-integration/GitHub_Integration_Guide.pdf#page=5
+                scopes: &hosted-full-scope
+                  full: *hosted-full-scan
+              manual:
+                event:
+                  status: supported
+                  note: コマンドから手動でスキャンを開始できます。
+                  source: https://www.opentext.com/solutions/application-security-hosted
+                scopes: *hosted-full-scope
+            features: *ssc-results
+            customization:
+              customRules:
+                status: supported
+                note: ScanCentral SASTの解析依頼に独自のRulepackを指定できます。
+                source: https://dlm.microfocus.com/documentation/fortify-software-security-center/2440/SC_SAST_Guide_24.4.0.pdf#page=101
+              customExtensions:
+                status: unverified
+                note: 解析言語への割り当てはSASTエンジン側の設定です。Hostedの運用範囲には利用者による変更手順や、OpenTextへの設定変更依頼が承認される条件が明記されていません。
+                source: https://www.opentext.com/media/documentation/fortify-hosted-service-description-documentation-en.pdf#page=6
+      - id: hosted-local
+        name: Fortify Hosted
+        edition: 専用クラウド＋ローカル解析
+        contract: https://support.cyberreshelp.com/hc/en-us/articles/4483255831575-What-IDE-Plugins-are-supported
+        pricingPlans:
+          - Hosted基本パッケージ
+          - ローカル解析ライセンス
+        pricingCards: true
+        japaneseSupport: *japanese-hosted
+        documentation: https://www.opentext.com/solutions/application-security-hosted
+        languages: *sast-language-source
+        editor:
+          transfer: none
+          languages:
+            - Java
+            - C#
+            - XML
+          evidence:
+            status: supported
+            note: Security Assistantは、Eclipse・IntelliJのJava、およびVisual StudioのC#・Razorなどを編集中にチェックできます。VS CodeのSASTスキャンは手動で開始します。
+            source: https://support.cyberreshelp.com/hc/en-us/articles/15786997905303-Fortify-IDE-plugins-for-Developers-Security-Assistant-and-Remediation-plugins
+        executionMethods:
+          - label: ① 自社環境で解析
+            note: PCやCIランナーでFortify SASTを実行し、ソースやコード断片を含まない結果ファイルを作ります。
+            sources:
+              - local
+              - exclude-code
+          - label: ② 解析結果を送信
+            note: FPRを専用環境のSSCにアップロードし、結果を一元管理します。
+            sources:
+              - hosted-local
+        routes:
+          - delivery: hybrid
+            transfer: findings
+            transferCondition: &results-only-condition
+              status: conditional
+              note: ローカル解析に対応するFortify SASTライセンスが必要です。FPRのソース同梱とコード断片の両方を無効にし、送信前に結果ファイルの内容を確認します。
+              source: https://www.microfocus.com/documentation/fortify-static-code-analyzer-and-tools/2640/sast-ugd-html-26.4.0/a517cff7b6c7_excludesrccode.html
+              cardNote: ローカル解析ライセンスとソース除外設定が必要
+            evidence:
+              status: supported
+              note: 自社でスキャンし、FPRをOpenTextの専用環境のSSCへ送信します。
+              source: https://support.cyberreshelp.com/hc/en-us/articles/4483255831575-What-IDE-Plugins-are-supported
+            scans: *local-scan-timing
+            features: *ssc-results
+      - id: on-demand-local
+        name: Fortify on Demand
+        edition: 結果取り込み＋ローカル解析
+        contract: https://www.microfocus.com/documentation/fortify-on-demand/264/core-appsec-ugd-26.4-en.pdf#page=229
+        pricingPlans:
+          - Fortify on Demandの利用契約
+          - ローカル解析ライセンス（Fortify on Demand）
+        pricingCards: true
+        japaneseSupport: &japanese-on-demand
+          note: 画面、レポート、ユーザーガイドは日本語で利用できます。Fortify on Demand専用の地域別サポート窓口は問い合わせの対応言語を明記していないため、日本語での技術対応は契約時に確認してください。
+          sources:
+            - fod-japanese-ui
+            - fod-japanese
+            - fod-support
+        documentation: https://www.opentext.com/products/fortify-on-demand
+        languages: *sast-language-source
+        editor: *security-assistant
+        executionMethods:
+          - label: ① 自社環境で解析
+            note: PCやCIランナーでFortify SASTを実行し、ソースやコード断片を含まない結果ファイルを作ります。
+            sources:
+              - local
+              - exclude-code
+          - label: ② 解析結果を送信
+            note: アプリケーションの管理権限を持つアカウントで、解析結果を対象リリースにポータルまたはfcliから取り込みます。
+            sources:
+              - fod-import
+              - fod-import-cli
+              - fod-import-permission
+        routes:
+          - delivery: hybrid
+            transfer: findings
+            transferCondition: *results-only-condition
+            evidence:
+              status: supported
+              note: 自社でスキャンし、解析結果をFortify on Demandに取り込みます。
+              source: https://www.microfocus.com/documentation/fortify-on-demand/264/core-appsec-ugd-26.4-en.pdf#page=229
+            scans: *local-scan-timing
+            features:
+              pr-report:
+                status: unverified
+                note: fcliで結果を取り込めますが、取り込み時にスキャンIDが返らず、通常の完了待ちコマンドは使えません。取り込んだ結果をPRに自動投稿する公式ワークフローは公開資料で確認できません。
+                source: https://fortify.github.io/fcli/v3/manpage/fcli-fod-sast-scan-import.html
+              repo-dashboard: &fod-repo-dashboard
+                status: supported
+                note: Fortify on Demandのアプリケーション・リリースごとに検出結果を確認できます。
+                source: https://www.microfocus.com/documentation/fortify-on-demand/264/core-appsec-ugd-26.4-en.pdf#page=140
+              org-dashboard: &fod-org-dashboard
+                status: supported
+                note: ProgramやRisk Exposureダッシュボードでテナント全体のスキャン状況やリスクを確認できます。
+                source: https://www.microfocus.com/documentation/fortify-on-demand/264/core-appsec-ugd-26.4-en.pdf#page=162
+              org-scan: *organization-scan
+  - id: fortify-on-demand
+    name: Static Assessment
+    languages:
+      - ABAP
+      - ActionScript
+      - Ada
+      - Apex
+      - ASP
+      - Bash
+      - Bicep
+      - C
+      - C#
+      - C++
+      - COBOL
+      - ColdFusion
+      - Dart
+      - Delphi
+      - Dockerfile
+      - Elixir
+      - Erlang
+      - Flex
+      - Flutter
+      - Go
+      - Groovy
+      - HCL
+      - HTML
+      - Java
+      - JavaScript
+      - JSON
+      - JSP
+      - Kotlin
+      - Lua
+      - Objective-C
+      - Objective-C++
+      - Perl
+      - PHP
+      - PL/SQL
+      - PowerShell
+      - Python
+      - R
+      - Ruby
+      - Rust
+      - Scala
+      - Solidity
+      - Swift
+      - T-SQL
+      - TypeScript
+      - VB.NET
+      - VB6
+      - VBScript
+      - XML
+      - YAML
+    languageNotes:
+      text: Fortify on Demand 26.4の対応言語です。一部の言語ではテナント側でAI対応SASTを有効にします。
+      sources:
+        - fod-languages
+        - fod-ai
+    languageRules:
+      - languages:
+          - Ada
+          - Bash
+          - Delphi
+          - Elixir
+          - Erlang
+          - Groovy
+          - Lua
+          - Perl
+          - PowerShell
+          - R
+          - Rust
+        status: conditional
+        note: AI対応SASTの対象です。OpenTextが提供するテナントで、Security Leadが利用条件に同意し機能を有効にします。
+      - languages:
+          - Ruby
+        status: supported
+        note: 従来方式の対応表はRuby 1.xです。AI対応SASTを有効にするとRubyもその解析対象になります。
+      - languages:
+          - C
+          - C++
+        status: supported
+        note: ローカルの翻訳ツールで解析用の中間ファイルを作り、サービスへ送信します。
+      - languages:
+          - Scala
+        status: conditional
+        note: ローカル翻訳にLightbend Enterprise SuiteとFortify Scalaプラグインが必要です。Scalaとその他の言語は別々に評価します。
+      - *terraform-hcl
+    integrations:
+      actions:
+        text: GitHub Actionsのワークフローから静的評価を依頼できます。
+        sources:
+          - actions
+        coverage: supported
+      jenkins:
+        text: Jenkinsからソースコードを送信し静的評価を依頼できます。
+        sources:
+          - jenkins
+        coverage: supported
+      gitlab:
+        text: fcliなどでCIから静的評価を依頼できます。
+        sources:
+          - actions
+        coverage: supported
+    pricing:
+      - plan: Static（単発）
+        models:
+          - quote
+        label: 1 AU / 評価
+        text: 1回の静的評価と30日以内の修正確認1回。専門家レビューは含まれません。AUの単価は見積もりです。
+        sources:
+          - fod-terms
+      - plan: Static+（単発）
+        models:
+          - quote
+        label: 2 AU / 評価
+        text: セキュリティ専門家によるレビューと、30日以内の修正確認1回。AUの単価は見積もりです。
+        sources:
+          - fod-terms
+      - plan: Static（アプリ単位）
+        models:
+          - quote
+        label: 4 AU / アプリ・年
+        text: 専門家によるレビューは契約中に1回。条件を満たすマイクロサービスを評価できます。
+        sources:
+          - fod-terms
+      - plan: Static+（アプリ単位）
+        models:
+          - quote
+        label: 6 AU / アプリ・年
+        text: 評価ごとに専門家によるレビューを受けられます。
+        sources:
+          - fod-terms
+      - plan: Static（開発者単位）
+        models:
+          - quote
+        label: 16 AU / 10人
+        text: 開発者10人単位でのサブスクリプションです。
+        sources:
+          - fod-terms
+      - plan: Fortify Remediation Aviator
+        addOn: true
+        models:
+          - quote
+        label: +1 AU / アプリ または +4 AU / 10人
+        text: AIによる検出結果の監査・修正支援。アプリ単位または開発者単位で追加できます。金額は見積もりです。
+        sources:
+          - fod-aviator
+    facts:
+      analysis:
+        text: Fortify on Demandが送信されたアプリケーションを静的評価します。
+        sources:
+          - fod
+          - fod-terms
+      delivery:
+        text: SaaSで解析できます。外部で実行した解析の結果も取り込めます。
+        sources:
+          - fod
+          - fod-import
+      workflow:
+        text: GitHub Actions・JenkinsやCLIによる依頼と、ポータルからの手動依頼に対応します。
+        sources:
+          - actions
+          - jenkins
+          - fod-upload
+      customization:
+        text: ポータルで浄化ルールを指定できます。ローカル解析を組み合わせる場合はローカルで設定します。
+        sources:
+          - fod-rules
+          - local-rules
+      operations:
+        text: リリース単位の結果と、組織全体のダッシュボードがあります。
+        sources:
+          - fod-results
+          - fod-dashboard
+      eligibility:
+        text: 単発評価とサブスクリプションを契約できます。
+        sources:
+          - fod-terms
+    capabilities:
+      fullScan:
+        status: supported
+        text: 解析対象のソース全体をスキャンできます。
+        sources:
+          - fod-upload
+      prScan:
+        status: supported
+        text: CIでPRを起点に解析できます。
+        sources:
+          - github-guide
+      crossFile:
+        status: supported
+        text: 通常のSASTでファイルをまたぐデータフローを解析します。
+        sources:
+          - sheet
+      customExtensions:
+        status: unverified
+        text: 公式ガイドは受付対象の拡張子とパッケージ条件を示しています。独自の拡張子を解析言語に割り当てる設定や、サポート経由で設定できる範囲は公開資料で確認できません。
+        sources:
+          - fod-packaging
+      customRules:
+        status: unverified
+        text: ポータルで追加できるのは、入力を検証・無害化する関数を指定して誤検知を減らすデータフロー浄化ルールです。新しい検出を作る任意のRulepackを登録する方法は公開資料で確認できません。
+        sources:
+          - fod-rules
+      findingManagement:
+        status: supported
+        text: 検出結果を確認して監査・管理できます。
+        sources:
+          - fod-dashboard
+    diagnosis:
+      - id: on-demand-single
+        name: Fortify on Demand
+        edition: 単発評価
+        contract: https://www.opentext.com/media/documentation/opentext-core-application-security-standard-service-fortify-on-demand-service-description-documentation-en.pdf#page=4
+        pricingPlans:
+          - Static（単発）
+          - Static+（単発）
+        pricingCards: true
+        japaneseSupport: *japanese-on-demand
+        documentation: https://www.opentext.com/products/fortify-on-demand
+        languages:
+          source: https://www.microfocus.com/documentation/fortify-on-demand/264/core-appsec-ugd-26.4-en.pdf#page=42
+        editor:
+          evidence:
+            status: unverified
+            note: Security Assistantのライセンスは有効なStaticサブスクリプションの利用者向けに案内されています。単発評価で同じライセンスを発行できるか、公開資料では確認できません。
+            source: https://www.microfocus.com/documentation/fortify-on-demand/263/core-appsec-ugd-26.3-en.pdf#page=329
+        executionMethods:
+          - &fod-ci-method
+            label: ① CI/CDパイプラインから解析を依頼
+            note: GitHub ActionsやJenkinsでコードをパッケージ化し、Fortify on Demandに送信します。
+            sources:
+              - actions
+              - jenkins
+          - &fod-manual-method
+            label: ② CLI・ポータルから解析を依頼
+            note: CLIで送信するか、Webポータルから解析パッケージをアップロードして評価を開始します。
+            sources:
+              - fod-upload
+              - fod-packaging
+        serviceFindings:
+          note: ポータルで解析結果を管理できます。GitHub連携を構成した場合はPRへの投稿も可能です。
+          sources:
+            - fod-results
+            - fod-pr
+        routes:
+          - delivery: saas
+            transfer: code
+            findingsDestination: 提供元のサービスで管理
+            evidence: &fod-route-evidence
+              status: supported
+              note: CIからFortify on Demandにコードを送り、サービス側で解析します。
+              source: https://github.com/fortify/github-action
+            transferNote: 解析用パッケージをFortify on Demandへ送り、結果はポータルで管理します。
+            scans:
+              push:
+                event:
+                  status: conditional
+                  note: CIでPush時に評価を開始できます。評価ごとに契約上の評価ユニットまたは利用権が必要です。
+                  source: https://www.opentext.com/media/documentation/opentext-core-application-security-standard-service-fortify-on-demand-service-description-documentation-en.pdf#page=4
+                scopes: &fod-push-pr-scope
+                  full: &fod-full-scan
+                    status: supported
+                    note: ''
+                    source: https://www.microfocus.com/documentation/fortify-on-demand/264/core-appsec-ugd-26.4-en.pdf#page=72
+                  diff:
+                    status: unverified
+                    note: 現行の静的評価とCI連携の資料では、解析パッケージを送る方法が案内されています。Push・PRで変更されたファイルだけを解析する設定は公開資料で確認できません。PRコメントに出る差分は検出結果の比較です。
+                    source: https://www.microfocus.com/documentation/fortify-on-demand/264/core-appsec-ugd-26.4-en.pdf#page=73
+              pull:
+                event:
+                  status: conditional
+                  note: CIでPR時に評価を開始できます。評価ごとに契約上の評価ユニットまたは利用権が必要です。
+                  source: https://www.opentext.com/media/documentation/opentext-core-application-security-standard-service-fortify-on-demand-service-description-documentation-en.pdf#page=4
+                scopes: *fod-push-pr-scope
+              schedule:
+                event:
+                  status: conditional
+                  note: CIで定期評価を開始できます。評価ごとに契約上の評価ユニットまたは利用権が必要です。
+                  source: https://www.opentext.com/media/documentation/opentext-core-application-security-standard-service-fortify-on-demand-service-description-documentation-en.pdf#page=4
+                scopes: &fod-full-scope
+                  full: *fod-full-scan
+              manual: &fod-manual-scan
+                event:
+                  status: supported
+                  note: WebポータルやCLIから静的評価を開始できます。
+                  source: https://www.microfocus.com/documentation/fortify-on-demand/264/core-appsec-ugd-26.4-en.pdf#page=72
+                scopes: *fod-full-scope
+            features: &fod-results
+              pr-report:
+                status: conditional
+                note: GitHub Actionsなどから、PRへの書き込み権限を付けてfcliのPRコメント（プレビュー）を有効にします。前回のスキャンに対する新規・再発・解消の検出を投稿します。
+                source: https://fortify.github.io/fcli/v3.28.1/fod-actions.html#_github_pr_comment
+              repo-dashboard: *fod-repo-dashboard
+              org-dashboard: *fod-org-dashboard
+              org-scan: *organization-scan
+      - id: on-demand
+        name: Fortify on Demand
+        edition: サブスクリプション
+        contract: https://www.opentext.com/media/documentation/opentext-core-application-security-standard-service-fortify-on-demand-service-description-documentation-en.pdf#page=4
+        pricingPlans:
+          - Static（アプリ単位）
+          - Static+（アプリ単位）
+          - Static（開発者単位）
+          - Fortify Remediation Aviator
+        pricingCards: true
+        japaneseSupport: *japanese-on-demand
+        documentation: https://www.opentext.com/products/fortify-on-demand
+        languages:
+          source: https://www.microfocus.com/documentation/fortify-on-demand/264/core-appsec-ugd-26.4-en.pdf#page=42
+        editor:
+          transfer: none
+          languages:
+            - Java
+            - C#
+            - XML
+          evidence:
+            status: supported
+            note: Security Assistantは、Eclipse・IntelliJのJava、およびVisual StudioのC#・Razorなどを編集中にチェックできます。VS CodeのSASTスキャンは手動で開始します。有効なStaticサブスクリプションを用意し、サポートからライセンスを取得します。
+            source: https://www.microfocus.com/documentation/fortify-on-demand/263/core-appsec-ugd-26.3-en.pdf#page=329
+        executionMethods:
+          - *fod-ci-method
+          - *fod-manual-method
+          - label: ③ IDEでのリアルタイム診断
+            note: Security Assistantは、Eclipse・IntelliJのJava、およびVisual StudioのC#・Razorなどを編集中にチェックできます。VS CodeのSASTスキャンは手動で開始します。有効なStaticサブスクリプションとサポート発行のライセンスが必要です。
+            sources:
+              - security-assistant
+              - editor-license
+        serviceFindings:
+          note: ポータルで解析結果を管理できます。GitHub連携を構成した場合はPRへの投稿も可能です。
+          sources:
+            - fod-results
+            - fod-pr
+        routes:
+          - delivery: saas
+            transfer: code
+            findingsDestination: 提供元のサービスで管理
+            evidence: *fod-route-evidence
+            transferNote: 解析用パッケージをFortify on Demandへ送り、結果はポータルで管理します。
+            scans:
+              push:
+                event:
+                  status: supported
+                  note: CIで対象ブランチへのPushを起点に設定できます。
+                  source: https://www.microfocus.com/documentation/fortify-integrations/fortify-github-integration/GitHub_Integration_Guide.pdf#page=5
+                scopes: *fod-push-pr-scope
+              pull:
+                event:
+                  status: supported
+                  note: CIでPRの作成・更新を起点に設定できます。
+                  source: https://www.microfocus.com/documentation/fortify-integrations/fortify-github-integration/GitHub_Integration_Guide.pdf#page=5
+                scopes: *fod-push-pr-scope
+              schedule:
+                event:
+                  status: supported
+                  note: CIのスケジュールに従ってスキャンを実行できます。
+                  source: https://www.microfocus.com/documentation/fortify-integrations/fortify-github-integration/GitHub_Integration_Guide.pdf#page=5
+                scopes: *fod-full-scope
+              manual: *fod-manual-scan
+            features: *fod-results

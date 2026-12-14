@@ -1,18 +1,48 @@
-import { supportLabels } from './tool-labels';
-import {
-  compareChecks,
-  getConfigurationDetails,
-  getCriteria,
-  matchCandidate,
-  recommendDeliveries,
-} from './matching';
-import type { Answers, Candidate, Check, Match } from './matching';
-import type { Route } from './matching-evidence';
-import { deliveryLabels, executionMethodLabels, scanScopeAvailability } from './matching-options';
-import type { Question } from './matching-options';
+import { initializeMatchingDetail } from './matching-detail-browser';
+import { compareChecks, getCriteria, matchCandidate, recommendDeliveries } from './matching';
+import type { Answers, Candidate, Match } from './matching';
+import { deliveryLabels, scanScopeAvailability } from './matching-options';
+import type { Delivery, Question } from './matching-options';
 
 const root = document.querySelector<HTMLElement>('[data-matching]');
 if (root) initializeMatching(root);
+
+function readAnswers(form: HTMLFormElement): Answers {
+  const answers: Answers = Object.create(null);
+  for (const [name, value] of new FormData(form)) {
+    if (typeof value === 'string' && value) (answers[name] ??= []).push(value);
+  }
+  return answers;
+}
+
+function setAnswers(form: HTMLFormElement, answers?: Answers) {
+  for (const input of form.querySelectorAll<HTMLInputElement>(
+    'input[type="checkbox"], input[type="radio"]',
+  )) {
+    const values = answers?.[input.name];
+    input.checked =
+      Array.isArray(values) && values.length ? values.includes(input.value) : input.value === '';
+  }
+}
+
+function bindScopeChoices(form: HTMLFormElement) {
+  const triggerInputs = [...form.querySelectorAll<HTMLInputElement>('input[name="trigger"]')];
+  const fullScope = form.querySelector<HTMLInputElement>('input[name="scope"][value="full"]')!;
+  const diffScope = form.querySelector<HTMLInputElement>('input[name="scope"][value="diff"]')!;
+  const diffCard = diffScope.closest('label')!;
+  return () => {
+    const selectedTriggers = triggerInputs
+      .filter(({ checked }) => checked)
+      .map(({ value }) => value);
+    const { full, diff } = scanScopeAvailability(selectedTriggers);
+    fullScope.disabled = !full;
+    diffScope.disabled = !diff;
+    diffCard.hidden = !diff;
+    if (!full) fullScope.checked = false;
+    if (!diff) diffScope.checked = false;
+    return full;
+  };
+}
 
 function initializeMatching(root: HTMLElement) {
   const form = root.querySelector<HTMLFormElement>('[data-matching-form]')!;
@@ -23,15 +53,9 @@ function initializeMatching(root: HTMLElement) {
   const back = form.querySelector<HTMLButtonElement>('[data-back]')!;
   const next = form.querySelector<HTMLButtonElement>('[data-next]')!;
   const clearChoice = form.querySelector<HTMLButtonElement>('[data-clear-choice]')!;
-  const triggerInputs = [...form.querySelectorAll<HTMLInputElement>('input[name="trigger"]')];
+  const syncQuizScopes = bindScopeChoices(form);
   const scopeStep = form.querySelector<HTMLElement>('[data-step="scope"]')!;
-  const fullScope = scopeStep.querySelector<HTMLInputElement>('input[value="full"]')!;
-  const diffScope = scopeStep.querySelector<HTMLInputElement>('input[value="diff"]')!;
-  const diffCard = diffScope.closest('label')!;
   const results = root.querySelector<HTMLElement>('[data-matching-results]')!;
-  const dialog = root.querySelector<HTMLDialogElement>('[data-match-dialog]')!;
-  const detailTitle = dialog.querySelector<HTMLElement>('[data-match-detail-title]')!;
-  const detailBody = dialog.querySelector<HTMLElement>('[data-match-detail-body]')!;
   const resultAnswers = results.querySelector<HTMLUListElement>('[data-answers]')!;
   const recommendationSection = results.querySelector<HTMLElement>('[data-recommendations]')!;
   const recommendationTitle = recommendationSection.querySelector<HTMLElement>(
@@ -54,13 +78,44 @@ function initializeMatching(root: HTMLElement) {
   );
   const recommendationTemplates = new Map(
     [...root.querySelectorAll<HTMLTemplateElement>('[data-recommendation-card]')].map(
-      (template) => [template.dataset.recommendationCard!, template],
+      (template) => [template.dataset.recommendationCard as Delivery, template],
     ),
   );
+  const showDetail = initializeMatchingDetail(root, candidates);
   let currentStep = steps[0];
   let activeSteps = steps;
-  let detailOpener: HTMLButtonElement | undefined;
-  let startedOnBackdrop = false;
+  const storageKey = `sast-matching-dev:${location.pathname}`;
+
+  function saveProgress() {
+    if (!import.meta.env.DEV) return;
+    try {
+      sessionStorage.setItem(
+        storageKey,
+        JSON.stringify({
+          step: currentStep.dataset.step,
+          results: !results.hidden,
+          answers: readAnswers(form),
+        }),
+      );
+    } catch {
+      // The quiz can continue when browser storage is unavailable.
+    }
+  }
+
+  function restoreProgress() {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(storageKey) ?? 'null');
+      if (!saved) return false;
+      setAnswers(form, saved.answers);
+      syncDependentChoices();
+      const step = activeSteps.find((step) => step.dataset.step === saved.step) ?? steps[0];
+      showStep(step, false);
+      if (saved.results === true) showResults(false);
+      return true;
+    } catch {
+      return false;
+    }
+  }
 
   function focusHeading(heading: HTMLElement) {
     heading.focus({ preventScroll: true });
@@ -77,6 +132,7 @@ function initializeMatching(root: HTMLElement) {
     form.hidden = false;
     syncDependentChoices();
     updateClearChoice();
+    saveProgress();
     if (moveFocus) focusHeading(currentStep.querySelector('h2')!);
   }
 
@@ -85,17 +141,7 @@ function initializeMatching(root: HTMLElement) {
   }
 
   function syncDependentChoices() {
-    const selectedTriggers = triggerInputs
-      .filter(({ checked }) => checked)
-      .map(({ value }) => value);
-    const { full, diff } = scanScopeAvailability(selectedTriggers);
-    fullScope.disabled = !full;
-    diffScope.disabled = !diff;
-    diffCard.hidden = !diff;
-    if (!full) fullScope.checked = false;
-    if (!diff) diffScope.checked = false;
-
-    activeSteps = full ? steps : steps.filter((step) => step !== scopeStep);
+    activeSteps = syncQuizScopes() ? steps : steps.filter((step) => step !== scopeStep);
     const position = activeSteps.indexOf(currentStep);
     stepNumber.textContent = String(position + 1);
     stepTotal.textContent = String(activeSteps.length);
@@ -105,51 +151,59 @@ function initializeMatching(root: HTMLElement) {
     next.textContent = position === activeSteps.length - 1 ? '結果を見る' : '次へ';
   }
 
-  function showResults() {
-    const data = new FormData(form);
-    const answers: Answers = Object.fromEntries(
-      [...new Set(data.keys())].map((name) => [name, data.getAll(name).map(String)]),
-    );
-    const criteria = getCriteria(questions, answers);
-    const matches = criteria.length
-      ? candidates
-          .map((candidate) => matchCandidate(candidate, criteria))
-          .sort((left, right) => compareChecks(left.checks, right.checks))
-      : [];
+  function showResults(moveFocus = true) {
+    const answers = getCriteria(questions, readAnswers(form));
+    const budget = answers.find(({ question }) => question.id === 'budget')?.value;
+    const criteria = answers.filter(({ question }) => question.id !== 'budget');
+    const hasCriteria = criteria.length > 0;
+    const freeOnly = budget === 'free-only';
+    const preferFree = budget === 'prefer-free';
+    const matches = candidates
+      .map((candidate) => {
+        const match = matchCandidate(candidate, criteria);
+        const isFree = Boolean(candidate.isFree);
+        return {
+          ...match,
+          isFree,
+          group: freeOnly && !isFree ? ('mismatch' as const) : match.group,
+        };
+      })
+      .sort(
+        (left, right) =>
+          (preferFree ? Number(right.isFree) - Number(left.isFree) : 0) ||
+          compareChecks(left.checks, right.checks),
+      );
 
-    const recommendations = recommendDeliveries(matches);
-    recommendationSection.hidden = criteria.length === 0;
-    recommendationEmpty.hidden = recommendations.length > 0;
-    recommendationTitle.textContent =
-      recommendations.length === 1
-        ? `おすすめは${deliveryLabels[recommendations[0]]}です`
-        : recommendations.length
-          ? 'おすすめの提供形態'
-          : '追加確認が必要';
+    const displayedDeliveries =
+      hasCriteria || freeOnly ? recommendDeliveries(matches) : [...recommendationTemplates.keys()];
+    const singleRecommendation = hasCriteria && displayedDeliveries.length === 1;
+    recommendationSection.hidden = false;
+    recommendationEmpty.hidden = displayedDeliveries.length > 0;
+    recommendationTitle.textContent = singleRecommendation
+      ? `おすすめは${deliveryLabels[displayedDeliveries[0]]}です`
+      : displayedDeliveries.length
+        ? 'おすすめの提供形態'
+        : '追加確認が必要';
     recommendationList.replaceChildren(
-      ...recommendations.map((delivery) => {
+      ...displayedDeliveries.map((delivery) => {
         const card = recommendationTemplates
           .get(delivery)!
           .content.cloneNode(true) as DocumentFragment;
         card.querySelector<HTMLElement>('[data-recommendation-label]')!.hidden =
-          recommendations.length === 1;
+          singleRecommendation;
         return card;
       }),
     );
-    resultAnswers.replaceChildren(
-      ...criteria.map(({ question, label }) => {
+    for (const tag of resultAnswers.querySelectorAll('[data-answer-tag]')) tag.remove();
+    resultAnswers.append(
+      ...answers.map(({ label }) => {
         const item = document.createElement('li');
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'button filter-chip';
-        button.textContent = label;
-        button.setAttribute('aria-label', `${label}の回答を見直す`);
-        button.addEventListener('click', () => showStep(steps[questions.indexOf(question)]));
-        item.append(button);
+        item.setAttribute('data-answer-tag', '');
+        item.className = 'button bg-[ButtonFace] text-[ButtonText]';
+        item.textContent = label;
         return item;
       }),
     );
-    resultAnswers.hidden = criteria.length === 0;
     for (const group of groups) {
       const items = matches.filter((item) => item.group === group.dataset.matchGroup);
       group.hidden = items.length === 0;
@@ -162,23 +216,23 @@ function initializeMatching(root: HTMLElement) {
 
     form.hidden = true;
     results.hidden = false;
-    focusHeading(results.querySelector('h2')!);
-  }
-
-  function routeMethod(route: Route) {
-    return route.method ?? (route.integration && executionMethodLabels[route.integration]);
+    saveProgress();
+    if (moveFocus) focusHeading(results.querySelector('h2')!);
   }
 
   function makeCard(match: Match) {
     const card = templates.get(match.key)!.content.cloneNode(true) as DocumentFragment;
     const template = card.querySelector<HTMLTemplateElement>('[data-match-detail]')!;
     const opener = card.querySelector<HTMLButtonElement>('[data-open-match-detail]')!;
-    const logo = card.querySelector('.tool-logo')!;
+    const logo = card.querySelector('[data-tool-logo]')!;
     const product = card.querySelector('h4')!.textContent ?? '';
     template.remove();
+    const notes = match.checks.filter(
+      ({ status, cardNote }) => status === 'conditional' && cardNote,
+    );
     const condition =
       match.group !== 'mismatch' &&
-      match.checks.find(({ status, cardNote }) => status === 'conditional' && cardNote)?.cardNote;
+      (notes.find(({ partialLanguageSupport }) => partialLanguageSupport) ?? notes[0])?.cardNote;
     if (condition) {
       const note = card.querySelector<HTMLElement>('[data-card-condition]')!;
       note.textContent = condition;
@@ -186,123 +240,8 @@ function initializeMatching(root: HTMLElement) {
       opener.setAttribute('aria-describedby', note.id);
     }
 
-    opener.addEventListener('click', () => {
-      const content = template.content.cloneNode(true) as DocumentFragment;
-      populateDetails(
-        content,
-        match,
-        candidates.find(({ key }) => key === match.key)!,
-      );
-      detailTitle.replaceChildren(logo.cloneNode(true), product);
-      detailBody.replaceChildren(content);
-      detailOpener = opener;
-      dialog.showModal();
-      dialog.scrollTop = 0;
-      detailTitle.focus({ preventScroll: true });
-    });
+    opener.addEventListener('click', () => showDetail({ template, opener, logo, product, match }));
     return card;
-  }
-
-  function populateDetails(content: DocumentFragment, match: Match, candidate: Candidate) {
-    const { route } = match;
-    const facts = getConfigurationDetails(candidate, route);
-    const execution: Check[] = [facts.transfer];
-    if (route) {
-      const deliveryBadge = content.querySelector<HTMLElement>('[data-detail-delivery]')!;
-      deliveryBadge.textContent = deliveryLabels[route.delivery];
-      deliveryBadge.hidden = false;
-      execution.unshift({
-        ...route.evidence,
-        label: '実行方法',
-        note:
-          route.evidence.note && route.evidence.note !== facts.transfer.note
-            ? route.evidence.note
-            : (routeMethod(route) ?? ''),
-        badgeLabel: null,
-      });
-    }
-
-    const otherMethods = new Map<string, Check>();
-    for (const other of candidate.routes ?? []) {
-      if (other.evidence.status !== 'supported' && other.evidence.status !== 'conditional')
-        continue;
-      const method = routeMethod(other);
-      if (route && other.delivery === route.delivery && method === routeMethod(route)) continue;
-      const label = [deliveryLabels[other.delivery], method].filter(Boolean).join(' · ');
-      if (!otherMethods.has(label))
-        otherMethods.set(label, { ...other.evidence, label, badgeLabel: null });
-    }
-    if (otherMethods.size) {
-      const otherRoutes = content.querySelector<HTMLDetailsElement>('[data-other-routes]')!;
-      otherRoutes.hidden = false;
-      otherRoutes
-        .querySelector('ul')!
-        .append(...[...otherMethods.values()].map((check) => makeCheck(check, candidate)));
-    }
-
-    const selectedLanguages = match.checks.filter(({ question }) => question === 'language');
-    if (selectedLanguages.length) {
-      const list = content.querySelector<HTMLUListElement>('[data-selected-languages]')!;
-      list.hidden = false;
-      list.append(...selectedLanguages.map((check) => makeCheck(check, candidate)));
-      const languages = content.querySelector<HTMLDetailsElement>('[data-detail-languages]')!;
-      const selected = new Set(selectedLanguages.map(({ label }) => label));
-      for (const language of languages.querySelectorAll('[data-detail-language]')) {
-        if (selected.has(language.textContent?.trim() ?? '')) language.remove();
-      }
-      languages.querySelector('summary')!.textContent = languages.querySelector(
-        '[data-detail-language]',
-      )
-        ? '他の対応言語を見る'
-        : '対応範囲・出典を見る';
-    }
-
-    for (const [selector, checks] of [
-      ['[data-execution]', execution],
-      ['[data-scan-facts]', facts.scans],
-      ['[data-scan-scopes]', facts.scanScopes],
-      ['[data-result-locations]', facts.results],
-      ['[data-customization-facts]', facts.customization],
-    ] as const) {
-      const list = content.querySelector<HTMLUListElement>(selector)!;
-      if (checks.length) {
-        list.hidden = false;
-        list.append(...checks.map((check) => makeCheck(check, candidate)));
-      } else if (!list.hidden) {
-        const item = document.createElement('li');
-        item.textContent = 'この構成について公開資料で確認できる情報はありません。';
-        list.append(item);
-      }
-    }
-  }
-
-  function makeCheck(check: Check, candidate: Candidate) {
-    const item = document.createElement('li');
-    if (check.badgeLabel !== null) {
-      const badge = document.createElement('span');
-      badge.className = 'support-tag';
-      badge.dataset.status = check.status;
-      badge.textContent = check.badgeLabel ?? supportLabels[check.status];
-      item.append(badge);
-    }
-    const label = document.createElement('strong');
-    label.textContent = check.label;
-    item.append(label);
-    for (const text of [check.summary, check.note]) {
-      if (!text) continue;
-      const paragraph = document.createElement('p');
-      paragraph.textContent = text;
-      item.append(paragraph);
-    }
-    const source = check.source && (candidate.referenceUrls?.[check.source] ?? check.source);
-    if (source?.startsWith('https://')) {
-      const link = document.createElement('a');
-      link.className = 'section-link';
-      link.textContent = '出典・条件を見る';
-      link.href = source;
-      item.append(link);
-    }
-    return item;
   }
 
   function advance() {
@@ -311,26 +250,11 @@ function initializeMatching(root: HTMLElement) {
     else showResults();
   }
 
-  function isBackdropClickTarget(event: MouseEvent) {
-    if (event.target !== dialog) return false;
-    const { left, right, top, bottom } = dialog.getBoundingClientRect();
-    const { clientX, clientY } = event;
-    return clientX < left || clientX >= right || clientY < top || clientY >= bottom;
-  }
-
   form.addEventListener('input', () => {
     syncDependentChoices();
     updateClearChoice();
+    saveProgress();
   });
-  dialog.addEventListener('pointerdown', (event) => {
-    startedOnBackdrop = isBackdropClickTarget(event);
-  });
-  dialog.addEventListener('click', (event) => {
-    const dismiss = startedOnBackdrop && isBackdropClickTarget(event);
-    startedOnBackdrop = false;
-    if (dismiss) dialog.close();
-  });
-  dialog.addEventListener('close', () => detailOpener?.focus({ preventScroll: true }));
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     advance();
@@ -344,6 +268,7 @@ function initializeMatching(root: HTMLElement) {
     }
     syncDependentChoices();
     updateClearChoice();
+    saveProgress();
   });
   results
     .querySelector('[data-edit-answers]')!
@@ -353,5 +278,45 @@ function initializeMatching(root: HTMLElement) {
     form.querySelector('details')?.removeAttribute('open');
     showStep(steps[0]);
   });
-  showStep(steps[0], false);
+  initializeResultFilters(root, form, () => {
+    syncDependentChoices();
+    showResults(false);
+  });
+  if (!import.meta.env.DEV || !restoreProgress()) showStep(steps[0], false);
+}
+
+function initializeResultFilters(root: HTMLElement, quiz: HTMLFormElement, apply: () => void) {
+  const opener = root.querySelector<HTMLButtonElement>('[data-open-filters]')!;
+  const dialog = root.querySelector<HTMLDialogElement>('#matching-filters')!;
+  const form = dialog.querySelector<HTMLFormElement>('[data-filter-form]')!;
+  const body = form.querySelector<HTMLElement>('[data-filter-body]')!;
+  const scope = form.querySelector<HTMLElement>('[data-filter-question="scope"]')!;
+  const moreLanguages = form.querySelector<HTMLDetailsElement>('[data-filter-more-languages]');
+  const syncScopes = bindScopeChoices(form);
+
+  function syncFilterChoices() {
+    scope.hidden = !syncScopes();
+  }
+
+  opener.addEventListener('click', () => {
+    setAnswers(form, readAnswers(quiz));
+    syncFilterChoices();
+    if (moreLanguages) {
+      moreLanguages.open = Boolean(moreLanguages.querySelector('input:checked'));
+    }
+    dialog.showModal();
+    body.scrollTop = 0;
+    dialog.querySelector('h2')!.focus({ preventScroll: true });
+  });
+  form.addEventListener('input', syncFilterChoices);
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    setAnswers(quiz, readAnswers(form));
+    dialog.close();
+    apply();
+  });
+  for (const cancel of form.querySelectorAll<HTMLButtonElement>('[data-filter-cancel]')) {
+    cancel.addEventListener('click', () => dialog.close());
+  }
+  dialog.addEventListener('close', () => opener.focus({ preventScroll: true }));
 }

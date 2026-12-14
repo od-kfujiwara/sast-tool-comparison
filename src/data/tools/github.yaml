@@ -1,62 +1,154 @@
 name: 'GitHub Code Security'
 vendor: 'GitHub'
 logo: 'github'
-summary: '組織が所有する非公開リポジトリ向けに、GitHubのCodeQLと2種類のAI Scanを比較します。'
-verifiedOn: '2026-12-10'
+summary: 'CodeQLを中心としたGitHub Code Securityを、GitHub Team・Enterprise Cloud・Enterprise Serverの契約形態ごとに比較します。AI Scanは追加機能として補足します。'
+verifiedOn: '2026-12-14'
 sources:
   codeql:
-    title: 'CodeQLの対応言語と設定'
+    title: 'CodeQLコードスキャンの仕組みと利用条件'
     url: 'https://docs.github.com/en/code-security/concepts/code-scanning/codeql/codeql-code-scanning'
-  codeql-models:
-    title: 'CodeQLのライブラリ・フレームワーク対応'
+  codeql-languages:
+    title: 'CodeQLの対応言語'
     url: 'https://codeql.github.com/docs/codeql-overview/supported-languages-and-frameworks/'
-  server-billing:
-    title: 'Enterprise Serverのライセンスと課金'
-    url: 'https://docs.github.com/en/enterprise-server@3.23/billing/concepts/product-billing/github-advanced-security'
-  queries:
-    title: 'CodeQLの独自クエリとクエリパック'
+  codeql-cli:
+    title: 'CodeQL CLIの利用方法'
+    url: 'https://docs.github.com/en/code-security/concepts/code-scanning/codeql/codeql-cli'
+  codeql-index-files:
+    title: 'CodeQL CLIでの追加ファイルのインデックス'
+    url: 'https://docs.github.com/en/code-security/reference/code-scanning/codeql/codeql-cli-manual/database-index-files'
+  codeql-dataflow:
+    title: 'CodeQLのデータフロー解析'
+    url: 'https://codeql.github.com/docs/writing-codeql-queries/about-data-flow-analysis/'
+  codeql-custom:
+    title: '独自のCodeQLクエリ'
+    url: 'https://docs.github.com/en/code-security/concepts/code-scanning/codeql/custom-queries'
+  query-packs:
+    title: 'CodeQLクエリパック'
     url: 'https://docs.github.com/en/code-security/concepts/code-scanning/codeql/query-packs'
-  ai-pr:
-    title: 'PRでのAI Scan'
-    url: 'https://docs.github.com/en/code-security/concepts/code-scanning/ai-powered-security-detections'
-  ai-repository:
-    title: 'リポジトリでのAI Scan'
-    url: 'https://docs.github.com/en/code-security/concepts/code-scanning/ai-scan-for-repositories'
-  ai-applications:
-    title: 'Enterprise CloudのScan for AI Applications'
-    url: 'https://docs.github.com/en/enterprise-cloud@latest/code-security/concepts/code-scanning/ai-applications-scanning-for-pull-requests'
-  pr:
-    title: '外部CIとコードスキャン'
+  workflow-options:
+    title: 'CodeQLワークフローのスキャン設定'
+    url: 'https://docs.github.com/en/code-security/reference/code-scanning/workflow-configuration-options'
+  default-setup:
+    title: 'CodeQLの既定設定'
+    url: 'https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/configure-code-scanning/configure-code-scanning'
+  scale-setup:
+    title: '組織内リポジトリへのCodeQL一括設定'
+    url: 'https://docs.github.com/en/code-security/how-tos/secure-at-scale/configure-organization-security/configure-specific-tools/code-scanning-at-scale'
+  server-scale-setup:
+    title: 'Enterprise ServerでのCodeQL一括設定'
+    url: 'https://docs.github.com/en/enterprise-server@3.23/code-security/how-tos/secure-at-scale/configure-organization-security/configure-specific-tools/code-scanning-at-scale'
+  incremental-codeql:
+    title: 'CodeQLのPR差分解析'
+    url: 'https://github.blog/changelog/2025-09-23-incremental-security-analysis-with-codeql-is-now-available-for-all-languages/'
+  incremental-cli:
+    title: 'CodeQL CLIの差分解析と対応バージョン'
+    url: 'https://github.blog/changelog/2026-06-10-incremental-analysis-for-go-c-c-and-codeql-cli/'
+  incremental-cli-guide:
+    title: 'CodeQL CLIの増分解析の設定方法と前提条件'
+    url: 'https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/scan-from-the-command-line/incremental-analysis'
+  repository-properties:
+    title: 'コードスキャン用リポジトリプロパティと追加クエリ'
+    url: 'https://docs.github.com/en/code-security/concepts/code-scanning/repository-properties'
+  custom-frameworks:
+    title: 'カスタムフレームワークのモデル設定'
+    url: 'https://codeql.github.com/docs/codeql-language-guides/customizing-library-models-for-cpp/'
+  pr-results:
+    title: 'PR上でのコードスキャン結果'
+    url: 'https://docs.github.com/en/code-security/how-tos/manage-security-alerts/manage-code-scanning-alerts/triage-alerts-in-pull-requests'
+  organization-results:
+    title: '組織のセキュリティ概要'
+    url: 'https://docs.github.com/en/code-security/concepts/security-at-scale/security-overview'
+  enterprise-results:
+    title: 'Enterprise Cloudの組織横断セキュリティ概要'
+    url: 'https://docs.github.com/en/enterprise-cloud@latest/code-security/concepts/security-at-scale/security-overview'
+  upload-sarif:
+    title: 'SARIF結果のGitHubへのアップロード'
+    url: 'https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/integrate-with-existing-tools/upload-sarif-file'
+  server-external-ci:
+    title: Enterprise Serverと外部CIの連携
+    url: https://docs.github.com/en/enterprise-server@3.23/code-security/how-tos/find-and-fix-code-vulnerabilities/integrate-with-existing-tools/use-with-existing-ci-system
+  external-ci:
+    title: '既存のCIでCodeQL CLIを実行'
     url: 'https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/integrate-with-existing-tools/use-with-existing-ci-system'
-  pricing:
+  billing:
+    title: 'Code Securityのライセンス・AIクレジット課金'
+    url: 'https://docs.github.com/en/billing/concepts/product-billing/github-advanced-security'
+  security-pricing:
     title: 'GitHub Code Securityの価格'
     url: 'https://github.com/security/plans'
   plan-pricing:
-    title: 'GitHubの基本プランと価格'
+    title: 'GitHub Team・Enterprise Cloudの基本料金'
     url: 'https://github.com/pricing'
   enterprise-billing:
-    title: 'GitHub Enterpriseのライセンスと課金'
+    title: 'Enterprise Cloud・Serverの契約と請求'
     url: 'https://docs.github.com/en/billing/concepts/enterprise-billing/billing-for-enterprises'
-  billing:
-    title: 'ライセンス・AIクレジットの課金'
-    url: 'https://docs.github.com/en/billing/concepts/product-billing/github-advanced-security'
+  advanced-security-transition:
+    title: 'Code Securityと従来のGitHub Advanced Security'
+    url: 'https://github.com/resources/insights/evolving-github-advanced-security'
+  support-standard:
+    title: 'GitHub標準サポートの対応言語'
+    url: 'https://docs.github.com/en/support/learning-about-github-support/about-github-support'
+  support-standard-ja:
+    title: 'GitHub標準サポートの日本語対応条件'
+    url: 'https://docs.github.com/ja/support/learning-about-github-support/about-github-support'
+  support-enterprise:
+    title: 'GitHub Enterprise Supportの対応言語と時間'
+    url: 'https://docs.github.com/en/enterprise-cloud@latest/support/learning-about-github-support/about-github-support'
+  support-enterprise-ja:
+    title: 'GitHub Enterprise Supportの日本語対応時間'
+    url: 'https://docs.github.com/ja/enterprise-cloud@latest/support/learning-about-github-support/about-github-support'
+  support-server:
+    title: 'Enterprise Server Supportの対応言語と時間'
+    url: 'https://docs.github.com/en/enterprise-server@3.23/support/learning-about-github-support/about-github-support'
+  support-server-ja:
+    title: 'Enterprise Server Supportの日本語対応時間'
+    url: 'https://docs.github.com/ja/enterprise-server@3.23/support/learning-about-github-support/about-github-support'
+  server-features:
+    title: 'Enterprise Serverで利用できるCode Security機能'
+    url: 'https://docs.github.com/en/enterprise-server@3.23/code-security/getting-started/github-security-features'
+  server-config:
+    title: 'Enterprise Serverのコードスキャン設定'
+    url: 'https://docs.github.com/en/enterprise-server@3.23/code-security/how-tos/secure-at-scale/configure-enterprise-security/configure-specific-tools/configuring-code-scanning-for-your-appliance'
+  server-billing:
+    title: 'Enterprise ServerのCode Security課金'
+    url: 'https://docs.github.com/en/enterprise-server@3.23/billing/concepts/product-billing/github-advanced-security'
+  ai-scan:
+    title: 'Code SecurityのAI Scan機能'
+    url: 'https://docs.github.com/en/code-security/concepts/code-scanning/ai-scan'
+  ai-pr:
+    title: 'AI Scan for Pull Requestsの条件と制限'
+    url: 'https://docs.github.com/en/code-security/concepts/code-scanning/ai-powered-security-detections'
+  ai-repositories:
+    title: 'AI Scan for Repositoriesの条件と制限'
+    url: 'https://docs.github.com/en/code-security/concepts/code-scanning/ai-scan-for-repositories'
+  ai-repository-availability:
+    title: 'AI Scan for Repositoriesの提供環境'
+    url: 'https://github.blog/changelog/2026-10-28-ai-scan-for-repositories-in-public-preview/'
+  ai-pr-server-api:
+    title: 'AI Scan APIのEnterprise Server対応状況'
+    url: 'https://github.blog/changelog/2026-09-10-ai-scan-for-pull-request-apis-in-public-preview/'
+  ai-applications:
+    title: 'Scan for AI Applicationsの条件と制限'
+    url: 'https://docs.github.com/en/enterprise-cloud@latest/code-security/concepts/code-scanning/ai-applications-scanning-for-pull-requests'
   ja:
-    title: 'コードスキャンの日本語資料'
+    title: 'GitHubコードスキャンの日本語資料'
     url: 'https://docs.github.com/ja/code-security/concepts/code-scanning/codeql/codeql-code-scanning'
 basePrices:
   team:
     plan: GitHub Team
-    label: $4 / ユーザー / 月
-    sources: ['plan-pricing']
+    label: '$4 / ユーザー / 月'
+    text: GitHub Teamの基本料金です。GitHub Code Securityの利用料金は別にかかります。
+    sources: [plan-pricing]
   enterprise-cloud:
     plan: GitHub Enterprise Cloud
-    label: $21〜 / ユーザー / 月
-    sources: ['plan-pricing', 'enterprise-billing']
+    label: '$21 / ユーザー / 月'
+    text: Enterprise Cloudの基本料金です。GitHub Code Securityの利用料金は別にかかります。
+    sources: [plan-pricing, enterprise-billing]
   enterprise-server:
     plan: GitHub Enterprise Server
     label: 要問い合わせ
-    text: Serverの料金はGitHub Enterpriseライセンス契約によります。GitHub Enterpriseの公開価格は $21〜 / ユーザー / 月です。
-    sources: ['enterprise-billing', 'plan-pricing']
+    text: Enterprise Server本体の契約料金とCode Securityライセンス料金を確認してください。
+    sources: [enterprise-billing, server-billing]
 offerings:
   - id: 'codeql'
     name: 'CodeQL'
@@ -77,262 +169,727 @@ offerings:
         'TypeScript',
       ]
     languageNotes:
-      text: 'CodeQLで解析できる言語・形式です。'
-      sources: ['codeql']
+      text: CodeQLの標準対応言語です。PHPやScalaなど一覧にない言語はCodeQLでは解析されず、AI Scan for Pull Requestsが選択言語・形式の一部を別機能として補います。
+      sources: [codeql-languages, ai-pr, ai-repositories]
     integrations:
       github:
         coverage: supported
-        text: 対応言語のアラートをGitHubのコードスキャンに表示します。組織の非公開リポジトリでは契約条件があります。
-        sources:
-          - codeql
-          - billing
+        text: CodeQLの解析結果をGitHubのコードスキャンアラートとして管理できます。
+        sources: [codeql, server-features]
       actions:
         coverage: supported
-        text: 既定設定または詳細設定のCodeQLワークフローです。言語によってビルドモードが異なります。
-        sources:
-          - codeql
+        text: GitHub Actionsの既定設定またはカスタマイズ可能なCodeQLワークフローを使えます。
+        sources: [default-setup, workflow-options]
+      jenkins:
+        coverage: supported
+        text: Jenkinsなどの外部CIでCodeQL CLIを実行し、SARIF形式の結果をGitHubへアップロードできます。
+        sources: [external-ci, upload-sarif]
       cli:
-        coverage: conditional
-        text: 対応言語のCodeQL CLIを外部CIでも利用できます。CLIの環境とライセンス条件があります。
-        sources:
-          - codeql
-          - pr
+        coverage: supported
+        text: CodeQL CLIをローカルまたはCI環境で実行できます。GitHubでアラートを管理する場合は結果のアップロードが必要です。
+        sources: [codeql-cli, upload-sarif]
     pricing:
-      - models:
-          - published
-        label: $30 / アクティブコミッター / 月
-        sources:
-          - pricing
-          - billing
-      - models:
-          - quote
-        plan: Enterprise Server
+      - plan: GitHub Code Security
+        models: [published, usage]
+        label: '$30 / アクティブコミッター / 月'
+        text: Teamは従量課金です。Enterprise Cloudは従量課金とライセンス数を定める契約を選べます。対象リポジトリで直近90日間にPushされたコミットのコミッターを、組織・Enterprise単位で重複なく数えます。GitHub Appのbotは対象外です。 旧GitHub Advanced Security契約にはSecret Protectionも含まれる場合があります。
+        sources: [security-pricing, billing, advanced-security-transition]
+      - plan: Volume / subscription license
+        models: [quote]
         label: 要問い合わせ
-        text: アクティブコミッター数に応じたライセンス枠を契約します。
-        sources:
-          - server-billing
+        text: GitHub Enterpriseプランで選べる契約方式です。契約期間（通常1年以上）とライセンス数を定め、アクティブコミッターが購入数を超えた場合は追加ライセンスが必要です。GitHub Teamでは選べず、公開価格はありません。
+        sources: [billing, enterprise-billing]
+      - plan: Code Security AI credits
+        addOn: true
+        models: [usage]
+        label: AIクレジット従量課金
+        text: AI Scanやagentic autofixがアクティブコミッター料金とは別に消費します。Copilot契約由来の含有AIクレジットがあれば先に使い、残りは従量課金です。含有クレジットがなくてもAI Scanは使えますが、利用量の上限は予算設定で管理します。
+        sources: [billing, ai-pr, ai-repositories]
+      - plan: GitHub Code Security for Enterprise Server · GitHub Connect
+        models: [published, usage]
+        label: '$30 / アクティブコミッター / 月'
+        text: Enterprise Server 3.13以降でGitHub Connectを使いEnterprise Cloudの請求アカウントに接続すると、利用人数に応じた月次従量課金を選べます。
+        sources: [security-pricing, server-billing]
+      - plan: GitHub Code Security for Enterprise Server · volume/subscription
+        models: [quote]
+        label: 要問い合わせ
+        text: GitHub Enterpriseプランで購入する契約方式で、通常1年以上の期間とライセンス数を定めます。GitHub Connectを使わないEnterprise Serverではこの方式を選びます。公開価格はなく、個別見積もりです。
+        sources: [server-billing]
     facts:
       analysis:
-        text: 'コードをデータベース化し、クエリで脆弱性につながるパターンを検出します。'
-        sources: ['codeql']
+        text: CodeQLはコードをデータベース化し、独自のクエリで脆弱性につながるパターンを検出します。
+        sources: [codeql, codeql-languages]
       delivery:
-        text: 'インストール型の解析エンジン。検出結果はGitHub.comやGitHub Enterprise Serverのコードスキャンで管理できます。'
-        sources: ['codeql']
+        text: GitHub.com上のSaaSと、自社管理するGitHub Enterprise Serverの両方で利用できます。解析はGitHub ActionsまたはCodeQL CLIで実行できます。
+        sources: [codeql, server-features, codeql-cli]
       workflow:
-        text: 'GitHub Actionsの既定設定・詳細設定、または外部CIでのCodeQL CLI実行と結果取り込みを利用できます。'
-        sources: ['codeql', 'pr']
+        text: GitHub Actionsの既定・詳細設定に加え、Jenkinsなどの外部CIからCodeQL CLIを実行してSARIF結果を連携できます。
+        sources: [default-setup, workflow-options, external-ci]
       customization:
-        text: '独自クエリや、言語によってカスタムフレームワークのモデルを追加できます。対象言語を確認してください。'
-        sources: ['codeql', 'codeql-models']
+        text: 独自クエリは既定設定の追加クエリ用リポジトリプロパティで指定でき、細かなクエリスイート制御は高度な設定や外部CIで行います。独自拡張子はCLIから抽出器へ渡す設定が必要です。
+        sources: [codeql-custom, query-packs, repository-properties, codeql-index-files]
       operations:
-        text: 'GitHubのアラート画面から結果を確認できます。日本語の公式資料があります。'
-        sources: ['codeql', 'ja']
+        text: リポジトリのコードスキャン画面、PR、組織のセキュリティ概要で結果を確認できます。Enterprise CloudではEnterprise横断の概要も利用できます。
+        sources: [pr-results, organization-results, enterprise-results]
       eligibility:
-        summary: Team・Enterprise Cloud・Enterprise Server
-        text: 組織の非公開リポジトリでは、GitHub Team、Enterprise Cloud、Enterprise ServerのいずれかでGitHub Code Securityを有効化します。
-        sources:
-          - codeql
-          - pricing
+        summary: GitHub Team・Enterprise Cloud・Enterprise Server
+        text: GitHub.comの公開リポジトリではコードスキャンを無料で利用できます。GitHub.com上の非公開リポジトリではTeamまたはEnterprise CloudでCode Securityが必要です。GHE.comとEnterprise Serverでは公開・非公開を問わずCode Securityライセンスが必要です。
+        sources: [codeql, security-pricing, server-features]
     capabilities:
       fullScan:
         status: supported
-        text: 対応言語のリポジトリをコードスキャンします。
-        sources:
-          - codeql
+        text: CodeQLはリポジトリを解析し、既存ブランチのアラートを追跡できます。
+        sources: [codeql, default-setup]
       prScan:
         status: supported
-        text: コードスキャンの設定でPRへの検出結果表示が可能です。
-        sources:
-          - codeql
-          - pr
+        text: PRを解析し、検出結果をPR上のチェックや変更行の注釈で確認できます。
+        sources: [pr-results, workflow-options]
       crossFile:
         status: conditional
-        text: 言語とクエリに応じてファイルをまたぐデータフローを評価できます。
-        sources:
-          - codeql
-          - codeql-models
+        text: Global data flowを使うクエリは関数間やオブジェクトプロパティを通る経路も追跡できます。Local data flowのみのクエリは関数内に限られ、モデル化されていない依存ライブラリやフレームワークの経路は不完全になることがあります。
+        sources: [codeql-dataflow, custom-frameworks]
       customExtensions:
-        status: unverified
-        text: 利用する抽出器が独自拡張子を認識するか、言語ごとの対応範囲を確認します。
-        sources:
-          - codeql-models
+        status: conditional
+        text: CodeQL CLIのdatabase index-filesで拡張子と抽出器を指定できます。ファイルの内容を指定した抽出器で処理できることが条件です。
+        sources: [codeql-index-files, codeql-languages]
       customRules:
         status: supported
-        text: 独自のCodeQLクエリを作成し、クエリパックとして解析に追加できます。
-        sources:
-          - queries
+        text: 独自クエリを作成して追加できます。既定設定ではリポジトリプロパティから追加クエリを指定でき、クエリスイートなど細かな制御は高度な設定または外部CIで行います。
+        sources: [codeql-custom, query-packs, repository-properties]
       findingManagement:
         status: supported
-        text: GitHubのコードスキャンアラートで追跡できます。
-        sources:
-          - codeql
+        text: GitHubのコードスキャンアラートとして、リポジトリ・組織単位で追跡できます。
+        sources: [pr-results, organization-results]
+    diagnosis:
+      - id: team
+        edition: GitHub Team
+        executionMethods: &cloud-execution-methods
+          - label: ① GitHub Actionsで自動実行
+            note: GitHub管理または自社管理のランナーで、PR・Push時にCodeQLを自動実行できます。
+            sources: [default-setup, workflow-options]
+          - label: ② 外部CIで自動実行
+            note: JenkinsなどでPR・PushをトリガーにCodeQL CLIを実行し、SARIF形式の結果をGitHubへ送信できます。
+            sources: [external-ci, upload-sarif]
+          - label: ③ CLIから直接実行
+            note: PCや自社サーバーでCodeQL CLIを実行し、結果をローカルのSARIFファイルで確認できます。
+            sources: [codeql-cli]
+        pricingPlans: [GitHub Code Security, Code Security AI credits]
+        pricingCards: true
+        additionalOfferings: [ai-scan, ai-scan-repository]
+        serviceFindings:
+          note: SARIFをGitHubへ登録すると、リポジトリのアラート、PR、組織のSecurity overviewで確認できます。ローカル実行のみの場合はSARIFファイルで確認します。
+          sources: [upload-sarif, pr-results, organization-results]
+        relatedFeature:
+          name: 'AI Scan（追加機能）'
+          status: conditional
+          note: >-
+            PRはコードスキャンとAI Scanを有効にすると、既定・保護ブランチ宛ての対応言語の変更を解析できます。fork・DependabotのPRと自社管理ランナーは対象外です。指摘はPRに表示され、マージはブロックしません。リポジトリ向けは公開プレビューで、書き込み権限があれば既定ブランチを手動で調べられます。AIが選んだ箇所を調べるため、全ファイルは網羅しません。どちらもAIクレジットを使います。
+          href: https://docs.github.com/en/code-security/concepts/code-scanning/ai-scan
+        japaneseSupport:
+          note: '要確認。Teamではサポート窓口を利用できます。公式資料には日本語で返信できるプランがあると記載されていますが、Teamが対象か、日本語の回答を受けられるかは明記されていません。'
+          sources: [support-standard-ja, support-enterprise-ja]
+        routes:
+          - delivery: standalone
+            method: CodeQL CLI · ローカル実行
+            transfer: none
+            findingsDestination: 実行環境にSARIFを保存
+            evidence:
+              status: supported
+              note: CodeQL CLIを開発者PCまたは自社サーバーで実行できます。結果をGitHubに送らず、ローカルのSARIFファイルで確認する構成です。
+              source: https://docs.github.com/en/code-security/concepts/code-scanning/codeql/codeql-cli
+            scans:
+              manual:
+                event:
+                  status: supported
+                  note: CodeQL CLIを手動で実行します。
+                  source: https://docs.github.com/en/code-security/concepts/code-scanning/codeql/codeql-cli
+                scopes:
+                  full:
+                    status: supported
+                    note: CodeQL CLIでコードベースを解析します。
+                    source: fullScan
+            features:
+              pr-report:
+                status: unsupported
+                note: SARIFをGitHubにアップロードしない構成では、結果はPRに表示されません。
+                source: https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/integrate-with-existing-tools/upload-sarif-file
+              repo-dashboard:
+                status: unsupported
+                note: ローカルに出力したSARIFはGitHubのリポジトリ画面に登録されません。
+                source: https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/integrate-with-existing-tools/upload-sarif-file
+              org-dashboard:
+                status: unsupported
+                note: GitHubへ結果をアップロードしないため、組織のセキュリティ概要には集約されません。
+                source: https://docs.github.com/en/code-security/concepts/security-at-scale/security-overview
+          - delivery: hybrid
+            method: GitHub Actions · 自社管理ランナー
+            transfer: findings
+            transferDestination: github
+            transferNote: CodeQL解析を自社管理ランナーで実行し、SARIF形式の結果をGitHubへ送信します。
+            evidence:
+              status: supported
+              note: GitHub Actionsの自社管理ランナーでCodeQLを実行できます。
+              source: https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/configure-code-scanning/configure-code-scanning
+            scans: &team-cloud-scans
+              push:
+                event:
+                  status: supported
+                  note: 既定設定を有効にすると、既定・保護ブランチへのPushごとに自動スキャンします。
+                  source: https://docs.github.com/en/code-security/concepts/code-scanning/setup-types
+                scopes:
+                  full:
+                    status: supported
+                    note: CodeQLは対象ブランチのコードを解析します。
+                    source: fullScan
+              pull:
+                event:
+                  status: supported
+                  note: 既定設定では、既定・保護ブランチ宛てのPRの作成時とコミット追加時に自動スキャンします。forkからのPRは対象外です。
+                  source: https://docs.github.com/en/code-security/concepts/code-scanning/setup-types
+                scopes:
+                  full:
+                    status: supported
+                    note: CodeQLでブランチを解析し、PRでは新規アラートや変更行の注釈を確認できます。
+                    source: https://docs.github.com/en/code-security/how-tos/manage-security-alerts/manage-code-scanning-alerts/triage-alerts-in-pull-requests
+                  diff:
+                    status: supported
+                    note: PRの追加・変更行に関する指摘をPR上で確認できます。その他の指摘はリポジトリの結果画面で確認できます。
+                    source: https://github.blog/changelog/2025-09-23-incremental-security-analysis-with-codeql-is-now-available-for-all-languages/
+              schedule:
+                event:
+                  status: supported
+                  note: 既定設定では活動中のリポジトリを週次で解析します。詳細設定ではスケジュールを変更できます。
+                  source: https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/configure-code-scanning/configure-code-scanning
+                scopes:
+                  full:
+                    status: supported
+                    note: 定期ワークフローでリポジトリを解析します。
+                    source: https://docs.github.com/en/code-security/reference/code-scanning/workflow-configuration-options
+              manual:
+                event:
+                  status: supported
+                  note: GitHub Actionsのworkflow_dispatchなどで手動起動できます。
+                  source: https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow
+                scopes:
+                  full:
+                    status: supported
+                    note: 手動起動したワークフローでコード全体を解析できます。
+                    source: fullScan
+            features: &team-cloud-features
+              pr-report:
+                status: supported
+                note: PRスキャンの指摘はPRのチェックや変更行の注釈に表示されます。Push時の指摘も、開いているPRに紐づけられる場合は表示されます。外部CIではSARIFの登録が必要です。
+                source: https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/integrate-with-existing-tools/upload-sarif-file
+              repo-dashboard:
+                status: supported
+                note: Pushなどの解析結果は、リポジトリの「Security and quality」にあるコードスキャンアラートで追跡できます。
+                source: findingManagement
+              org-dashboard:
+                status: supported
+                note: OrganizationのSecurity overviewで複数リポジトリの結果を確認できます。
+                source: https://docs.github.com/en/code-security/concepts/security-at-scale/security-overview
+              org-scan:
+                status: conditional
+                note: 組織内で既定設定を一括適用できます。対象はGitHub ActionsとCode Securityが有効で、既定設定の要件を満たし、高度な設定を使用していないリポジトリです。
+                source: https://docs.github.com/en/code-security/how-tos/secure-at-scale/configure-organization-security/configure-specific-tools/code-scanning-at-scale
+          - delivery: saas
+            method: GitHub Actions · GitHubホステッドランナー
+            transfer: code
+            transferDestination: github
+            transferNote: GitHubが管理するランナーでコードを解析し、結果をGitHubのコードスキャンへ登録します。
+            evidence:
+              status: supported
+              note: GitHub ActionsのGitHubホステッドランナーでCodeQLを実行できます。
+              source: https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/configure-code-scanning/configure-code-scanning
+            scans: *team-cloud-scans
+            features: *team-cloud-features
+          - delivery: hybrid
+            method: Jenkinsなどの外部CI · CodeQL CLI
+            transfer: findings
+            transferDestination: github
+            transferNote: Jenkinsなどの自社CIでコードを解析し、SARIF形式の解析結果だけをGitHubへ送信します。
+            evidence:
+              status: supported
+              note: CodeQL CLIをJenkinsなどの外部CIで実行し、解析結果をGitHubへアップロードできます。
+              source: https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/integrate-with-existing-tools/use-with-existing-ci-system
+            scans: &team-cloud-cli-scans
+              push:
+                event:
+                  status: supported
+                  note: 外部CIにPushトリガーを設定すると、CodeQL CLIで自動解析できます。
+                  source: https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/integrate-with-existing-tools/use-with-existing-ci-system
+                scopes:
+                  full:
+                    status: supported
+                    note: CodeQL CLIでコードベースを解析します。
+                    source: fullScan
+              pull:
+                event:
+                  status: supported
+                  note: 外部CIにPRトリガーを設定すると、CodeQL CLIで自動解析できます。
+                  source: https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/integrate-with-existing-tools/use-with-existing-ci-system
+                scopes:
+                  full:
+                    status: supported
+                    note: CodeQL CLIでPRのコードベースを解析できます。
+                    source: fullScan
+                  diff:
+                    status: conditional
+                    note: CodeQL CLIバンドル2.21.0以降で、CIにPR差分行の取得とSARIFの絞り込みを設定すると、追加・変更行の指摘を報告できます。
+                    source: https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/scan-from-the-command-line/incremental-analysis
+              schedule:
+                event:
+                  status: supported
+                  note: Jenkinsなど外部CIのスケジュール実行から解析できます。
+                  source: https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/integrate-with-existing-tools/use-with-existing-ci-system
+                scopes:
+                  full:
+                    status: supported
+                    note: 定期実行したCodeQL CLIでコードベースを解析できます。
+                    source: fullScan
+              manual:
+                event:
+                  status: supported
+                  note: Jenkinsなどの外部CIまたはCodeQL CLIから手動で実行できます。
+                  source: https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/integrate-with-existing-tools/use-with-existing-ci-system
+                scopes:
+                  full:
+                    status: supported
+                    note: 手動起動したCodeQL CLIでコードベースを解析できます。
+                    source: fullScan
+            features: *team-cloud-features
+      - id: enterprise-cloud
+        edition: GitHub Enterprise Cloud
+        executionMethods: *cloud-execution-methods
+        pricingPlans:
+          [GitHub Code Security, Volume / subscription license, Code Security AI credits]
+        pricingCards: true
+        additionalOfferings: [ai-scan, ai-scan-repository]
+        serviceFindings:
+          note: SARIFをGitHubへ登録すると、リポジトリのアラート、PR、組織・EnterpriseのSecurity overviewで確認できます。ローカル実行のみの場合はSARIFファイルで確認します。
+          sources: [upload-sarif, pr-results, organization-results, enterprise-results]
+        relatedFeature:
+          name: 'AI Scan（追加機能）'
+          status: conditional
+          note: >-
+            PRはコードスキャンとAI Scanを有効にすると、既定・保護ブランチ宛ての対応言語の変更を解析できます。fork・DependabotのPRと自社管理ランナーは対象外です。指摘はPRに表示され、マージはブロックしません。リポジトリ向けは公開プレビューで、書き込み権限があれば既定ブランチを手動で調べられます。AIが選んだ箇所を調べるため、全ファイルは網羅しません。どちらもAIクレジットを使います。 Enterprise Cloudでは、GitHub Advanced SecurityとAIクレジットがあれば、Scan for AI Applicationsも個別に有効化できます（公開プレビュー）。
+          href: https://docs.github.com/en/enterprise-cloud@latest/code-security/concepts/code-scanning/ai-applications-scanning-for-pull-requests
+        japaneseSupport:
+          note: 'GitHub Enterprise Supportでは日本語で問い合わせできます。通常の非緊急問い合わせは平日9:00〜17:00（日本時間、日本の祝日と12月28日〜1月4日を除く）です。緊急時の24時間対応は英語です。'
+          sources: [support-enterprise-ja]
+        routes:
+          - delivery: standalone
+            method: CodeQL CLI · ローカル実行
+            transfer: none
+            findingsDestination: 実行環境にSARIFを保存
+            evidence:
+              status: supported
+              note: CodeQL CLIを開発者PCまたは自社サーバーで実行できます。結果をGitHubに送らず、ローカルのSARIFファイルで確認する構成です。
+              source: https://docs.github.com/en/code-security/concepts/code-scanning/codeql/codeql-cli
+            scans:
+              manual:
+                event:
+                  status: supported
+                  note: CodeQL CLIを手動で実行します。
+                  source: https://docs.github.com/en/code-security/concepts/code-scanning/codeql/codeql-cli
+                scopes:
+                  full:
+                    status: supported
+                    note: CodeQL CLIでコードベースを解析します。
+                    source: fullScan
+            features:
+              pr-report:
+                status: unsupported
+                note: SARIFをGitHubにアップロードしない構成では、結果はPRに表示されません。
+                source: https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/integrate-with-existing-tools/upload-sarif-file
+              repo-dashboard:
+                status: unsupported
+                note: ローカルに出力したSARIFはGitHubのリポジトリ画面に登録されません。
+                source: https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/integrate-with-existing-tools/upload-sarif-file
+              org-dashboard:
+                status: unsupported
+                note: GitHubへ結果をアップロードしないため、組織のセキュリティ概要には集約されません。
+                source: https://docs.github.com/en/code-security/concepts/security-at-scale/security-overview
+          - delivery: hybrid
+            method: GitHub Actions · 自社管理ランナー
+            transfer: findings
+            transferDestination: github
+            transferNote: CodeQL解析を自社管理ランナーで実行し、SARIF形式の結果をGitHubへ送信します。
+            evidence:
+              status: supported
+              note: GitHub Actionsの自社管理ランナーでCodeQLを実行できます。
+              source: https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/configure-code-scanning/configure-code-scanning
+            scans: *team-cloud-scans
+            features: &enterprise-cloud-features
+              pr-report:
+                status: supported
+                note: PRスキャンの指摘はPRのチェックや変更行の注釈に表示されます。Push時の指摘も、開いているPRに紐づけられる場合は表示されます。外部CIではSARIFの登録が必要です。
+                source: https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/integrate-with-existing-tools/upload-sarif-file
+              repo-dashboard:
+                status: supported
+                note: Pushなどの解析結果は、リポジトリの「Security and quality」にあるコードスキャンアラートで追跡できます。
+                source: findingManagement
+              org-dashboard:
+                status: supported
+                note: OrganizationとEnterpriseのSecurity overviewで複数リポジトリの結果を確認できます。
+                source: https://docs.github.com/en/enterprise-cloud@latest/code-security/concepts/security-at-scale/security-overview
+              org-scan:
+                status: conditional
+                note: 組織内で既定設定を一括適用できます。対象はGitHub ActionsとCode Securityが有効で、既定設定の要件を満たし、高度な設定を使用していないリポジトリです。
+                source: https://docs.github.com/en/code-security/how-tos/secure-at-scale/configure-organization-security/configure-specific-tools/code-scanning-at-scale
+          - delivery: saas
+            method: GitHub Actions · GitHubホステッドランナー
+            transfer: code
+            transferDestination: github
+            transferNote: GitHubが管理するランナーでコードを解析し、結果をGitHubのコードスキャンへ登録します。
+            evidence:
+              status: supported
+              note: GitHub ActionsのGitHubホステッドランナーでCodeQLを実行できます。
+              source: https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/configure-code-scanning/configure-code-scanning
+            scans: *team-cloud-scans
+            features: *enterprise-cloud-features
+          - delivery: hybrid
+            method: Jenkinsなどの外部CI · CodeQL CLI
+            transfer: findings
+            transferDestination: github
+            transferNote: Jenkinsなどの自社CIでコードを解析し、SARIF形式の解析結果だけをGitHubへ送信します。
+            evidence:
+              status: supported
+              note: CodeQL CLIをJenkinsなどの外部CIで実行し、解析結果をGitHubへアップロードできます。
+              source: https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/integrate-with-existing-tools/use-with-existing-ci-system
+            scans: *team-cloud-cli-scans
+            features: *enterprise-cloud-features
+      - id: enterprise-server
+        edition: GitHub Enterprise Server
+        executionMethods:
+          - label: ① GitHub Actionsで自動実行
+            note: Enterprise ServerでコードスキャンとGitHub Actionsを有効にすると、自社管理ランナーでPR・Push時にCodeQLを自動実行できます。
+            sources: [server-config]
+          - label: ② 外部CIで自動実行
+            note: JenkinsなどでPR・PushをトリガーにCodeQL CLIを実行し、SARIF形式の結果をEnterprise Serverへ送信できます。
+            sources: [server-external-ci]
+          - label: ③ CLIから直接実行
+            note: 自社サーバーでCodeQL CLIを実行し、結果をローカルのSARIFファイルで確認できます。
+            sources: [codeql-cli]
+        hideLanguageCardDetails: true
+        pricingPlans:
+          [
+            'GitHub Code Security for Enterprise Server · GitHub Connect',
+            'GitHub Code Security for Enterprise Server · volume/subscription',
+          ]
+        pricingCards: true
+        serviceFindings:
+          note: SARIFをEnterprise Serverへ登録すると、リポジトリのアラート、PR、Security overviewで確認できます。ローカル実行のみの場合はSARIFファイルで確認します。
+          sources: [upload-sarif, pr-results, server-features]
+        japaneseSupport:
+          note: 'GitHub Enterprise Supportでは日本語で問い合わせできます。通常の非緊急問い合わせは平日9:00〜17:00（日本時間、日本の祝日と12月28日〜1月4日を除く）です。緊急時の24時間対応は英語です。'
+          sources: [support-server-ja]
+        relatedFeature:
+          name: 'AI ScanのEnterprise Server対応'
+          status: unverified
+          note: 'リポジトリ向けは非対応です。公式の提供先にEnterprise Serverは含まれません。PR向けは要確認です。設定APIの非対応は明記されていますが、Enterprise ServerでPRスキャン自体を実行できるかは公開資料で確認できません。'
+          href: https://github.blog/changelog/2026-09-10-ai-scan-for-pull-request-apis-in-public-preview/
+        routes:
+          - delivery: standalone
+            method: CodeQL CLI · ローカル実行
+            transfer: none
+            findingsDestination: 実行環境にSARIFを保存
+            evidence:
+              status: supported
+              note: CodeQL CLIを自社サーバーで実行できます。結果をEnterprise Serverへ送らず、ローカルのSARIFファイルで確認する構成です。
+              source: https://docs.github.com/en/enterprise-server@3.23/code-security/concepts/code-scanning/codeql/codeql-cli
+            scans:
+              manual:
+                event:
+                  status: supported
+                  note: CodeQL CLIを手動で実行します。
+                  source: https://docs.github.com/en/enterprise-server@3.23/code-security/concepts/code-scanning/codeql/codeql-cli
+                scopes:
+                  full:
+                    status: supported
+                    note: CodeQL CLIでコードベースを解析します。
+                    source: fullScan
+            features:
+              pr-report:
+                status: unsupported
+                note: SARIFをEnterprise Serverにアップロードしない構成では、結果はPRに表示されません。
+                source: https://docs.github.com/en/enterprise-server@3.23/code-security/concepts/code-scanning/codeql/codeql-cli
+              repo-dashboard:
+                status: unsupported
+                note: ローカルに出力したSARIFはEnterprise Serverのリポジトリ画面に登録されません。
+                source: https://docs.github.com/en/enterprise-server@3.23/code-security/concepts/code-scanning/codeql/codeql-cli
+              org-dashboard:
+                status: unsupported
+                note: Enterprise Serverへ結果をアップロードしないため、組織のセキュリティ概要には集約されません。
+                source: https://docs.github.com/en/enterprise-server@3.23/code-security/concepts/security-at-scale/security-overview
+          - delivery: self-hosted
+            method: GitHub Actions · Enterprise Serverの自社管理ランナー
+            transfer: none
+            findingsDestination: 自社管理のGitHub Enterprise Serverへ登録
+            evidence:
+              status: supported
+              note: 自社管理のEnterprise ServerとランナーでCodeQLを実行し、結果を同じEnterprise Serverで管理できます。GitHub Actionsの有効化とランナーの準備が必要です。
+              source: https://docs.github.com/en/enterprise-server@3.23/code-security/how-tos/secure-at-scale/configure-enterprise-security/configure-specific-tools/configuring-code-scanning-for-your-appliance
+            scans: &server-scans
+              push:
+                event:
+                  status: supported
+                  note: 既定設定を有効にすると、既定・保護ブランチへのPushごとに自動スキャンします。
+                  source: https://docs.github.com/en/enterprise-server@3.23/code-security/concepts/code-scanning/setup-types
+                scopes:
+                  full:
+                    status: supported
+                    note: CodeQLは対象ブランチのコードを解析します。
+                    source: fullScan
+              pull:
+                event:
+                  status: supported
+                  note: 既定設定では、既定・保護ブランチ宛てのPRの作成時とコミット追加時に自動スキャンします。forkからのPRは対象外です。
+                  source: https://docs.github.com/en/enterprise-server@3.23/code-security/concepts/code-scanning/setup-types
+                scopes:
+                  full:
+                    status: supported
+                    note: CodeQLでブランチを解析し、PRでは新規アラートや変更行の注釈を確認できます。
+                    source: https://docs.github.com/en/enterprise-server@3.23/code-security/how-tos/manage-security-alerts/manage-code-scanning-alerts/triage-alerts-in-pull-requests
+                  diff:
+                    status: conditional
+                    note: Enterprise Server 3.19以降のCodeQLワークフローでPR差分解析を利用できます。
+                    source: https://github.blog/changelog/2025-09-23-incremental-security-analysis-with-codeql-is-now-available-for-all-languages/
+              schedule:
+                event:
+                  status: supported
+                  note: 詳細設定でワークフローのスケジュールを設定できます。
+                  source: https://docs.github.com/en/enterprise-server@3.23/code-security/reference/code-scanning/workflow-configuration-options
+                scopes:
+                  full:
+                    status: supported
+                    note: 定期ワークフローでリポジトリを解析します。
+                    source: https://docs.github.com/en/enterprise-server@3.23/code-security/reference/code-scanning/workflow-configuration-options
+              manual:
+                event:
+                  status: supported
+                  note: GitHub Actionsのworkflow_dispatchなどで手動起動できます。
+                  source: https://docs.github.com/en/enterprise-server@3.23/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow
+                scopes:
+                  full:
+                    status: supported
+                    note: 手動起動したワークフローでコード全体を解析できます。
+                    source: fullScan
+            features:
+              pr-report:
+                status: supported
+                note: PRスキャンの指摘はPRのチェックや変更行の注釈に表示されます。Push時の指摘も、開いているPRに紐づけられる場合は表示されます。外部CIではSARIFの登録が必要です。
+                source: https://docs.github.com/en/enterprise-server@3.23/code-security/concepts/code-scanning/code-scanning-alerts
+              repo-dashboard:
+                status: supported
+                note: Pushなどの解析結果は、Enterprise Serverのリポジトリにあるコードスキャンアラートで追跡できます。
+                source: findingManagement
+              org-dashboard:
+                status: supported
+                note: Enterprise ServerのSecurity overviewで複数リポジトリの結果を確認できます。
+                source: https://docs.github.com/en/enterprise-server@3.23/code-security/concepts/security-at-scale/security-overview
+              org-scan:
+                status: conditional
+                note: Enterprise内の対象リポジトリへCodeQL既定設定を一括適用できます。サイト管理者がコードスキャンとGitHub Actionsを有効にし、Code Securityが有効で、既定設定に適合するリポジトリが対象です。
+                source: https://docs.github.com/en/enterprise-server@3.23/code-security/how-tos/secure-at-scale/configure-organization-security/configure-specific-tools/code-scanning-at-scale
+          - delivery: self-hosted
+            method: Jenkinsなどの自社CI · CodeQL CLI
+            transfer: none
+            findingsDestination: 自社管理のGitHub Enterprise Serverへ登録
+            evidence:
+              status: supported
+              note: Jenkinsなどの自社CIでCodeQL CLIを実行し、SARIF形式の結果をEnterprise Serverへ登録できます。
+              source: https://docs.github.com/en/enterprise-server@3.23/code-security/how-tos/find-and-fix-code-vulnerabilities/integrate-with-existing-tools/use-with-existing-ci-system
+            scans:
+              push:
+                event:
+                  status: supported
+                  note: 外部CIにPushトリガーを設定すると、CodeQL CLIで自動解析できます。
+                  source: https://docs.github.com/en/enterprise-server@3.23/code-security/how-tos/find-and-fix-code-vulnerabilities/integrate-with-existing-tools/use-with-existing-ci-system
+                scopes:
+                  full:
+                    status: supported
+                    note: CodeQL CLIでコードベースを解析します。
+                    source: fullScan
+              pull:
+                event:
+                  status: supported
+                  note: 外部CIにPRトリガーを設定すると、CodeQL CLIで自動解析できます。
+                  source: https://docs.github.com/en/enterprise-server@3.23/code-security/how-tos/find-and-fix-code-vulnerabilities/integrate-with-existing-tools/use-with-existing-ci-system
+                scopes:
+                  full:
+                    status: supported
+                    note: CodeQL CLIでPRのコードベースを解析できます。
+                    source: fullScan
+                  diff:
+                    status: conditional
+                    note: CodeQL CLIバンドル2.21.0以降で、CIにPR差分行の取得とSARIFの絞り込みを設定すると、追加・変更行の指摘を報告できます。
+                    source: https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/scan-from-the-command-line/incremental-analysis
+              schedule:
+                event:
+                  status: supported
+                  note: Jenkinsなど外部CIのスケジュール実行から解析できます。
+                  source: https://docs.github.com/en/enterprise-server@3.23/code-security/how-tos/find-and-fix-code-vulnerabilities/integrate-with-existing-tools/use-with-existing-ci-system
+                scopes:
+                  full:
+                    status: supported
+                    note: 定期実行したCodeQL CLIでコードベースを解析できます。
+                    source: fullScan
+              manual:
+                event:
+                  status: supported
+                  note: Jenkinsなどの外部CIまたはCodeQL CLIから手動で実行できます。
+                  source: https://docs.github.com/en/enterprise-server@3.23/code-security/how-tos/find-and-fix-code-vulnerabilities/integrate-with-existing-tools/use-with-existing-ci-system
+                scopes:
+                  full:
+                    status: supported
+                    note: 手動起動したCodeQL CLIでコードベースを解析できます。
+                    source: fullScan
+            features:
+              pr-report:
+                status: supported
+                note: PRスキャンの指摘はPRのチェックや変更行の注釈に表示されます。Push時の指摘も、開いているPRに紐づけられる場合は表示されます。外部CIではSARIFの登録が必要です。
+                source: https://docs.github.com/en/enterprise-server@3.23/code-security/how-tos/find-and-fix-code-vulnerabilities/integrate-with-existing-tools/upload-sarif-file
+              repo-dashboard:
+                status: supported
+                note: Pushなどの解析結果は、Enterprise Serverのリポジトリにあるコードスキャンアラートで追跡できます。
+                source: findingManagement
+              org-dashboard:
+                status: supported
+                note: Enterprise ServerのSecurity overviewで複数リポジトリの結果を確認できます。
+                source: https://docs.github.com/en/enterprise-server@3.23/code-security/concepts/security-at-scale/security-overview
+              org-scan:
+                status: conditional
+                note: Enterprise内の対象リポジトリへCodeQL既定設定を一括適用できます。サイト管理者がコードスキャンとGitHub Actionsを有効にし、Code Securityが有効で、既定設定に適合するリポジトリが対象です。
+                source: https://docs.github.com/en/enterprise-server@3.23/code-security/how-tos/secure-at-scale/configure-organization-security/configure-specific-tools/code-scanning-at-scale
   - id: 'ai-scan'
     name: 'AI Scan for Pull Requests'
     languages: ['Blazor', 'Bash', 'Dockerfile', 'JSP', 'PHP', 'Terraform']
+    languageRules:
+      - languages: ['Blazor', 'Bash', 'Dockerfile', 'JSP', 'PHP', 'Terraform']
+        status: conditional
+        note: 'コードスキャンとAI Scanを有効にすると、既定・保護ブランチ宛ての対象PRで解析できます。fork・DependabotのPRは対象外です。AIクレジットが必要です。'
     languageNotes:
-      text: 公式資料が例示するPRスキャンの対応言語・形式です。対象となるPRとリポジトリの条件があります。
-      sources:
-        - ai-pr
+      text: 'CodeQLが扱わない言語・形式を補うAI検出機能の例です。対象PR、設定、AIクレジットの条件があり、標準CodeQL解析と同じ言語対応を意味しません。'
+      sources: [ai-pr]
     integrations:
       github:
         coverage: conditional
-        text: GitHubの対象PRで実行します。PRの作成元や宛先ブランチに制限があります。
-        sources:
-          - ai-pr
+        text: GitHub上のOrganization所有リポジトリで有効にできます。Enterprise Serverの提供状況は別途確認が必要です。
+        sources: [ai-pr, ai-pr-server-api]
     pricing:
-      - models:
-          - published
-        label: $30 / アクティブコミッター / 月
-        sources:
-          - pricing
-          - billing
-      - models:
-          - usage
-        label: AIクレジットで従量課金
-        text: AI Scanは機能の利用分に応じてCode Security AIクレジットを消費します。
-        sources:
-          - billing
+      - plan: Code Security AI credits
+        models: [usage]
+        label: AIクレジット従量課金
+        text: PRスキャンの利用に応じて消費し、アクティブコミッター課金とは別に集計されます。含有クレジットがない場合や使い切った後は従量課金となり、予算上限に達すると結果を生成できません。
+        sources: [billing, ai-pr]
     facts:
       analysis:
-        text: 対象のプルリクエストで変更を調べるAIによるセキュリティ検査です。
-        sources:
-          - ai-pr
+        text: AIを使ってCodeQLがカバーしない言語などのPR変更を調べます。
+        sources: [ai-pr]
       delivery:
-        text: GitHubが運用するコードスキャン機能として提供されます。
-        sources: ['ai-pr']
+        text: GitHubが運用するCode Securityの追加検出機能です。
+        sources: [ai-pr]
       workflow:
-        text: GitHubのポリシーとリポジトリ設定で有効にします。
-        sources:
-          - ai-pr
+        text: コードスキャンとAI Scan for Pull Requestsを有効にし、Organization所有リポジトリの既定・保護ブランチ宛てに、fork・Dependabot以外の対象言語を含むPRが作成・更新されると実行されます。
+        sources: [ai-pr]
       customization:
-        text: 対象ファイル形式とフレームワークの検出範囲は利用前に確認します。
-        sources:
-          - ai-pr
+        text: 検出プロンプトや独自のAIルールを追加する機能ではありません。
+        sources: [ai-pr]
       operations:
-        text: 検出結果はPRの会話と変更ファイルの画面で確認できます。
-        sources:
-          - ai-pr
+        text: 結果はPR上に表示されます。AIによる指摘は参考情報でマージをブロックしません。
+        sources: [ai-pr]
       eligibility:
-        summary: Team・Enterprise Cloud
-        text: 組織の非公開リポジトリではGitHub TeamまたはEnterprise Cloudで、GitHub Code SecurityかGitHub Advanced Securityを有効にします。Enterprise Cloudでは、GitHub Advanced Securityライセンスを使って公開プレビューのScan for AI Applicationsを組織で個別に有効化できます。
-        sources:
-          - ai-pr
-          - ai-applications
-          - pricing
-          - billing
-    languageScope: partial
+        summary: Code Securityの追加機能
+        text: Organizationのprivate・internalリポジトリではCode Securityまたは従来のAdvanced Securityライセンスが必要です。publicリポジトリはコミッターライセンスなしで利用できます。Copilotライセンスは不要ですが、スキャンにはCode Security AI creditsを使います。
+        sources: [ai-pr, billing]
     capabilities:
       fullScan:
         status: unsupported
-        text: 検査の対象は対象PRの変更です。
-        sources:
-          - ai-pr
+        text: PRの変更を対象にし、リポジトリ全体のバックログ検査はしません。
+        sources: [ai-pr]
       prScan:
         status: conditional
-        text: 対応言語・フレームワークを含む対象PRが検査されます。
-        sources:
-          - ai-pr
+        text: コードスキャンとAI Scan for Pull Requestsを有効にしたOrganization所有リポジトリで、既定・保護ブランチ宛ての対象PRに実行します。fork・DependabotのPRと自社管理ランナーは対象外で、AIクレジットが必要です。
+        sources: [ai-pr]
       crossFile:
         status: unverified
-        text: 言語・検出種別別のファイル間解析範囲は要確認です。
-        sources:
-          - ai-pr
+        text: 要確認。PR以外のコードを参照する場合もありますが、ファイル間のデータフローを追跡できる言語や検出項目は公開資料に記載されていません。
+        sources: [ai-pr]
       customExtensions:
         status: unverified
-        text: 独自拡張子の対応は要確認です。
-        sources:
-          - ai-pr
+        text: 要確認。AI Scanが独自拡張子のファイルをPRの解析対象として認識するか、公開資料に記載がありません。
+        sources: [ai-pr]
       customRules:
-        status: unsupported
-        text: 専用の検出プロンプトを使用します。リポジトリのカスタム指示による検出ルールの変更は対象外です。
-        sources:
-          - ai-pr
+        status: unverified
+        text: 要確認。利用者が独自の検出ルールやプロンプトを登録できるか、公開資料に記載がありません。
+        sources: [ai-pr]
       findingManagement:
         status: supported
-        text: 検出結果を対象PR上で確認できます。
-        sources:
-          - ai-pr
-  - id: ai-scan-repository
-    name: AI Scan for Repositories
+        text: 検出結果を対象PRで確認できます。
+        sources: [ai-pr]
+    diagnosis: []
+  - id: 'ai-scan-repository'
+    name: 'AI Scan for Repositories'
     languages: []
     languageScope: preview
     languageNotes:
-      text: 言語を限定せず、既定ブランチを手動で検査する公開プレビューです。エージェントがリポジトリを探索し、選んだファイルや関数を検査します。
-      sources:
-        - ai-repository
+      text: '全ての言語が探索対象ですが、公開プレビューのエージェントが時間内に選んだファイルや関数を調べます。すべてのファイルを網羅する保証はありません。'
+      sources: [ai-repositories]
     integrations:
       github:
         coverage: conditional
-        text: GitHubで既定ブランチのオンデマンドスキャンを実行します。公開プレビューです。
-        sources:
-          - ai-repository
+        text: GitHub.comおよびEnterprise Cloudのデータレジデンシー環境で利用できます。
+        sources: [ai-repository-availability]
     pricing:
-      - models:
-          - published
-        label: $30 / アクティブコミッター / 月
-        sources:
-          - pricing
-          - billing
-      - models:
-          - usage
-        label: AIクレジットで従量課金
-        text: AI Scanは機能の利用分に応じてCode Security AIクレジットを消費します。
-        sources:
-          - billing
+      - plan: Code Security AI credits
+        models: [usage]
+        label: AIクレジット従量課金
+        text: スキャンごとにAIクレジットを消費します。
+        sources: [billing, ai-repositories]
+    facts:
+      analysis:
+        text: 既定ブランチを探索し、AIエージェントが選んだ箇所の脆弱性を検出します。
+        sources: [ai-repositories]
+      delivery:
+        text: GitHubが運用するCode Securityの追加機能で、公開プレビューです。
+        sources: [ai-repositories]
+      workflow:
+        text: EnterpriseポリシーとOrganization設定で許可した後、リポジトリへの書き込み権限がある利用者が既定ブランチのスキャンを手動で開始します。Push時・定期実行・自社管理ランナーによる実行には対応しません。
+        sources: [ai-repositories]
+      customization:
+        text: 独自の検出ルールやファイル形式を設定する方法は公開資料で確認できません。
+        sources: [ai-repositories]
+      operations:
+        text: 結果はリポジトリのコードスキャンアラートに追加されます。
+        sources: [ai-repositories]
+      eligibility:
+        summary: Code Securityの追加機能・公開プレビュー
+        text: Organization所有のprivate・internalリポジトリではCode Securityまたは従来のAdvanced Securityライセンスが必要です。
+        sources: [ai-repositories, billing]
     capabilities:
       fullScan:
         status: conditional
-        text: 既定ブランチ全体を探索対象とする公開プレビューです。選ばれたファイルや関数を検査します。
-        sources:
-          - ai-repository
+        text: 既定ブランチを探索しますが、時間内にエージェントが選んだファイルや関数の検査です。
+        sources: [ai-repositories]
       prScan:
         status: unsupported
-        text: 既定ブランチを手動で検査します。
-        sources:
-          - ai-repository
+        text: PRではなく既定ブランチの手動スキャンです。
+        sources: [ai-repositories]
       crossFile:
         status: unverified
-        text: 言語別・検出種別別のファイル間解析範囲は要確認です。
-        sources:
-          - ai-repository
+        text: 要確認。AIが選んだファイルや関数を解析しますが、ファイル間のデータフローを追跡できる範囲は公開資料に記載されていません。
+        sources: [ai-repositories]
       customExtensions:
         status: unverified
-        text: 独自拡張子の対応は要確認です。
-        sources:
-          - ai-repository
+        text: 要確認。AI Scanが既定ブランチの独自拡張子ファイルを解析対象に含めるか、公開資料に記載がありません。
+        sources: [ai-repositories]
       customRules:
         status: unverified
-        text: 独自ルール・フレームワークのモデル設定は要確認です。
-        sources:
-          - ai-repository
+        text: 要確認。独自ルールやプロンプト、モデルを登録できるか、公開資料に記載がありません。
+        sources: [ai-repositories]
       findingManagement:
         status: supported
-        text: 結果はコードスキャンのバックログに追加されます。
-        sources:
-          - ai-repository
-    facts:
-      analysis:
-        text: 既定ブランチを対象とするAI検査です。
-        sources:
-          - ai-repository
-      delivery:
-        text: GitHubが運用するコードスキャン機能として提供されます。
-        sources: ['ai-repository']
-      workflow:
-        text: リポジトリ上からオンデマンドで起動します。利用条件はGitHubの設定で確認します。
-        sources:
-          - ai-repository
-      customization:
-        text: 独自のファイル形式やフレームワークで必要な検出範囲を検証します。
-        sources:
-          - ai-repository
-      operations:
-        text: 既存のGitHubコードスキャンのバックログで結果を管理できます。
-        sources:
-          - ai-repository
-      eligibility:
-        summary: Team・Enterprise Cloud（公開プレビュー）
-        text: 組織の非公開リポジトリではGitHub TeamまたはEnterprise Cloudで、GitHub Code SecurityかGitHub Advanced Securityを有効にします。公開プレビューで、スキャンにはAIクレジットを消費します。
-        sources:
-          - ai-repository
-          - billing
+        text: 検出結果をリポジトリのコードスキャンアラートで追跡できます。
+        sources: [ai-repositories]
+    diagnosis: []

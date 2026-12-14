@@ -1,194 +1,486 @@
 name: 'Veracode'
 vendor: 'Veracode'
 logo: 'veracode'
-summary: 'パッケージ化したアプリのStatic Analysisを提供します。継続管理用のUpload and Scanと、パイプライン向けのPipeline Scanがあります。'
-verifiedOn: '2026-12-08'
+summary: 'Static AnalysisはSaaS型です。Upload and ScanはVeracode Platformで結果を管理し、Pipeline ScanはIDE・CI/CD・CLIで実行できます。'
+verifiedOn: '2026-12-14'
 sources:
-  overview:
-    title: 'Static Analysisの実行方式'
+  static-analysis:
+    title: 'Static Analysisの方式とデータ保持'
     url: 'https://docs.veracode.com/r/c_static_overview'
-  languages:
+  supported-languages:
     title: 'Static Analysisの対応言語'
     url: 'https://docs.veracode.com/r/r_supported_table'
-  pipeline:
+  pipeline-languages:
     title: 'Pipeline Scanの対応言語'
     url: 'https://docs.veracode.com/r/Pipeline_Scan_Supported_Languages'
   php:
-    title: 'PHPのパッケージ化と対象拡張子'
+    title: 'PHPのバージョンとパッケージ要件'
     url: 'https://docs.veracode.com/r/compilation_php'
-  jenkins:
-    title: 'Veracode Jenkins Plugin'
-    url: 'https://docs.veracode.com/r/c_jenkins_config_plugin/'
-  github:
-    title: 'GitHub Workflow Integrationの対応範囲'
+  github-workflow:
+    title: 'GitHub Workflow Integrationの設定・結果'
     url: 'https://docs.veracode.com/r/GitHub_Workflow_Integration_for_Repo_Scanning'
+  github-schedule:
+    title: 'GitHubリポジトリスキャンの定期実行'
+    url: 'https://docs.veracode.com/r/Schedule_Scans_GitHub'
+  upload-and-scan:
+    title: 'Upload and Scanの実行方法'
+    url: 'https://docs.veracode.com/r/Veracode_Upload_and_Scan'
+  platform-results:
+    title: 'Veracode Platformで結果を確認'
+    url: 'https://docs.veracode.com/r/Access_results_in_the_Veracode_Platform'
+  reports:
+    title: 'Platform・連携先でのレポート確認'
+    url: 'https://docs.veracode.com/r/c_results_reports'
+  analytics:
+    title: '組織向けAnalyticsダッシュボード'
+    url: 'https://docs.veracode.com/r/Use_analytics_dashboards'
+  jenkins:
+    title: 'JenkinsからStatic Analysisを実行'
+    url: 'https://docs.veracode.com/r/c_about_jenkins'
+  jenkins-results:
+    title: 'Jenkins連携での結果表示'
+    url: 'https://docs.veracode.com/r/r_jenkins_pipeline_script_params/'
+  pipeline-scan:
+    title: 'Pipeline Scanの実行と結果'
+    url: 'https://docs.veracode.com/r/Pipeline_Scan'
+  cli:
+    title: 'CLIからPipeline Scanを実行'
+    url: 'https://docs.veracode.com/r/veracode_static_scan'
+  ide:
+    title: 'IDE拡張でのスキャンと結果'
+    url: 'https://docs.veracode.com/r/Veracode_Scan_for_VS_Code'
+  custom-policies:
+    title: 'カスタムセキュリティポリシー'
+    url: 'https://docs.veracode.com/r/Manage_security_policies'
   sales:
-    title: '販売・サポート窓口'
+    title: 'Veracodeへの価格・契約の問い合わせ'
     url: 'https://www.veracode.com/contact-us/'
+  japanese-sales:
+    title: '日本国内のVeracode相談窓口'
+    url: 'https://www.techmatrix.co.jp/product/veracode/index.html'
+  technical-support:
+    title: 'Veracodeテクニカルサポート'
+    url: 'https://www.veracode.com/technical-support'
 offerings:
   - id: 'static-analysis'
     name: 'Static Analysis'
     languages:
       [
+        'Android',
         'Apex',
+        'Apple Platforms',
         'C',
         'C++',
         'C#',
+        'C++/CLI',
+        'Classic ASP',
         'COBOL',
         'ColdFusion',
+        'Dart',
         'Go',
         'Groovy',
         'Java',
         'JavaScript',
         'Kotlin',
         'Objective-C',
+        'Perl',
         'PHP',
+        'PL/SQL',
         'Python',
         'RPG',
         'Ruby',
         'Scala',
         'Swift',
+        'T-SQL',
         'TypeScript',
         'VB.NET',
         'VB6',
       ]
     languageNotes:
-      text: '製品の対応表ではPHP 5.2–7.4と8.0–8.5に対応。Pipeline ScanやGitHub Workflow Integrationの構成ごとに対応範囲が異なります。'
-      sources: ['languages', 'pipeline', 'github']
+      text: 'PHPは5.2–7.4、8.0–8.5に対応します。GitHub Workflow Integrationの標準SAST経路ではPHPを解析できませんが、Pipeline Scan自体はPHPに対応します。'
+      sources: [supported-languages, pipeline-languages, php, github-workflow]
+    languageRules:
+      - languages: [PHP]
+        status: supported
+        note: 'は5.2–7.4、8.0–8.5に対応します。GitHub Workflow Integrationの標準SAST経路では対象外です。'
     integrations:
-      jenkins:
-        coverage: conditional
-        text: 公式プラグインのUpload and Scan。ソースや成果物のパッケージ条件があります。
-        sources:
-          - jenkins
-          - overview
-          - languages
       actions:
-        coverage: unverified
-        text: 公式GitHub Workflow IntegrationのSAST対応表に基づく範囲です。
-        sources:
-          - github
+        coverage: supported
+        sources: [github-workflow]
         languageRules:
-          - languages:
-              - PHP
+          - languages: [PHP]
             status: unsupported
-            note: 既製ワークフローでの対応はSCAのみ。
-          - languages:
-              - C#
-              - VB.NET
-              - Go
-              - Java
-              - JavaScript
-              - Kotlin
-              - Python
-              - Ruby
-              - Scala
-              - TypeScript
-            status: conditional
-            note: ワークフロー固有のランタイム・パッケージ条件があります。
+            note: 'GitHub Workflow Integrationの対応表ではPHPはSCAのみで、SASTには対応しません。Pipeline Scanなど別経路で解析できます。'
+      jenkins:
+        coverage: supported
+        sources: [jenkins, upload-and-scan]
       cli:
-        coverage: unverified
-        text: Pipeline Scanの対応言語とパッケージ条件を確認します。
-        sources:
-          - pipeline
-          - overview
-        versions:
-          PHP:
-            text: Pipeline Scanの対応言語表はPHPのバージョンについてStatic Analysisの対応表を参照しています。
-            ranges:
-              - from: '5.2'
-                through: '7.4'
-              - from: '8.0'
-                through: '8.5'
-        languageRules:
-          - languages:
-              - Apex
-              - C
-              - C++
-              - C#
-              - COBOL
-              - ColdFusion
-              - Go
-              - Groovy
-              - Java
-              - JavaScript
-              - Kotlin
-              - Objective-C
-              - PHP
-              - Python
-              - Ruby
-              - Scala
-              - Swift
-              - TypeScript
-              - VB.NET
-            status: conditional
-            note: Pipeline Scan対象。解析用のパッケージが必要です。
+        coverage: supported
+        sources: [pipeline-scan, cli]
     pricing:
-      - models:
-          - quote
-        label: 要問い合わせ
-        text: 販売窓口で対象アプリケーション、スキャン方式、契約範囲を確認します。
-        sources:
-          - sales
+      - plan: 'Static Analysis'
+        models: [quote]
+        label: '要見積もり'
+        text: '公開価格表はありません。料金、契約期間、対象アプリ数などは個別に確認してください。'
+        sources: [sales]
     facts:
-      analysis:
-        text: 'アップロードした成果物から制御とデータの流れをモデル化し、脆弱性のパターンを検出します。入力の形式は言語によって異なります。'
-        sources: ['overview']
-      delivery:
-        text: SaaS（Veracode）。
-        sources: ['overview']
-      workflow:
-        text: 'Upload and Scanはプラットフォームで管理するスキャン、Pipeline ScanはCI内の検査に使います。Jenkinsプラグインで自動化できます。PHPのSASTは既製のGitHub Workflow Integrationでは対象外です。'
-        sources: ['overview', 'jenkins', 'github', 'pipeline']
-      customization:
-        text: 'PHP解析は公開仕様に列挙された拡張子に限って事前コンパイルします。独自拡張子がある場合は、アップロード時のパッケージ条件を確認します。'
-        sources: ['php']
-      operations:
-        text: 'スキャン結果を継続管理する場合はUpload and Scanを選択できます。日本語の問い合わせ対応は契約時に確認します。'
-        sources: ['overview', 'sales']
       eligibility:
-        summary: Static Analysisの契約
-        text: Static Analysisの契約が対象です。Upload and ScanとPipeline Scanで対応言語や結果管理の範囲が異なります。
-        sources:
-          - overview
-          - pipeline
-    versions:
-      PHP:
-        text: Static AnalysisのPHP対応範囲は5.2–7.4と8.0–8.5。
-        ranges:
-          - from: '5.2'
-            through: '7.4'
-          - from: '8.0'
-            through: '8.5'
+        summary: 'Static Analysisの利用契約'
+        text: '公開資料にSASTの段階別プランはありません。Upload and ScanとPipeline Scanは同じStatic Analysisの実行方式として掲載します。'
+        sources: [static-analysis, sales]
+      analysis:
+        text: 'パッケージ化したアプリを解析し、制御フローとデータフローを追って脆弱性を検出します。'
+        sources: [static-analysis]
+      delivery:
+        text: 'SaaS型です。GitHub Actionsや自社管理CIランナーから起動できますが、解析用パッケージはVeracodeへ送信します。'
+        sources: [static-analysis, github-workflow]
+      workflow:
+        text: 'GitHub連携はPush・PR・定期・手動実行を設定できます。CI/CDやCLIからも実行でき、IDE拡張では手動スキャンを開始できます。'
+        sources: [github-workflow, github-schedule, jenkins, pipeline-scan, ide]
+      customization:
+        text: '独自ポリシーで組み込み検出結果の評価条件を設定できます。独自の検出ルールを作成する機能は公開資料で確認できません。'
+        sources: [custom-policies, sales]
+      operations:
+        text: '日本国内の販売窓口で導入相談ができます。Veracode本体の技術サポートの対応言語は公開資料に記載がありません。'
+        sources: [japanese-sales, technical-support]
     capabilities:
       fullScan:
-        status: conditional
-        text: Upload and Scanでパッケージ化した既存アプリを検査できます。
-        sources:
-          - overview
+        status: supported
+        text: 'アプリをパッケージ化して全体を解析します。言語ごとのビルド・パッケージ要件があります。'
+        sources: [static-analysis, supported-languages]
       prScan:
         status: conditional
-        text: GitHub Workflow IntegrationのPipeline Scanは言語・パッケージ条件があります。
-        sources:
-          - github
+        text: 'GitHub連携でPR時に実行できます。既定のSAST対象言語に制約があり、PHPはGitHub Workflow IntegrationのSAST対象外です。'
+        sources: [github-workflow]
       crossFile:
-        status: unverified
-        text: 対象言語とスキャン方式ごとのファイル間データフローの範囲を確認します。
-        sources:
-          - overview
-          - languages
+        status: supported
+        text: 'アプリ全体の制御フローとデータフローをモデル化して解析します。'
+        sources: [static-analysis]
       customExtensions:
         status: unverified
-        text: PHPでは公式資料が指定する拡張子を事前コンパイルします。独自拡張子がある場合はパッケージ条件を確認します。
-        sources:
-          - php
+        text: 'PHPとして処理する拡張子は公式資料に列挙されていますが、任意の拡張子をPHP解析器に割り当てる方法は確認できません。'
+        sources: [php]
       customRules:
         status: unverified
-        text: 公開資料にある対応フレームワークを参照し、独自処理を追加定義できるか確認します。
-        sources:
-          - php
+        text: '公開資料で確認できるのは既存検出結果を評価するカスタムポリシーです。社内ルールなど独自のSAST検出ルールを追加できるかは確認できません。'
+        sources: [custom-policies, sales]
       findingManagement:
         status: supported
-        text: Upload and Scanの結果はプラットフォームで管理します。Pipeline Scanではジョブ内で結果を確認します。
-        sources:
-          - overview
+        text: 'Upload and Scanの結果をVeracode Platformで管理できます。Pipeline Scanの結果は実行環境や連携先で確認します。'
+        sources: [platform-results, reports, pipeline-scan]
+    diagnosis:
+      - id: 'static-analysis'
+        edition: 'SaaS'
+        contract: 'https://www.veracode.com/contact-us/'
+        documentation: 'https://docs.veracode.com/r/c_static_overview'
+        pricingModel: quote
+        pricingPlans: ['Static Analysis']
+        pricingCards: true
+        languages:
+          source: 'https://docs.veracode.com/r/r_supported_table'
+          note: 'PHPは5.2–7.4、8.0–8.5に対応します。GitHub Workflow Integrationの標準SAST経路ではPHPを解析できませんが、Pipeline Scan自体はPHPに対応します。'
+          rules:
+            - languages: [PHP]
+              status: supported
+              note: 'は5.2–7.4、8.0–8.5に対応します。GitHub Workflow Integrationの標準SAST経路では対象外です。'
+        customization:
+          customRules:
+            status: unverified
+            note: '独自SAST検出ルールの作成は公開資料で確認できません。カスタムポリシーは既存の検出結果を評価する機能で、検出ルールの追加とは異なります。'
+            source: 'https://docs.veracode.com/r/Manage_security_policies'
+          customExtensions:
+            status: unverified
+            note: 'PHPの公式パッケージ資料に対象拡張子の一覧はありますが、一覧外の拡張子をPHPとして解析する設定方法は記載されていません。'
+            source: 'https://docs.veracode.com/r/compilation_php'
+        japaneseSupport:
+          note: '日本語での導入相談は国内窓口にできます。Veracode本体の技術サポートが日本語に対応するかは、公開資料に記載がないため要確認です。'
+          sources: [japanese-sales, technical-support]
+        serviceFindings:
+          note: '結果の保存先は方式で異なります。Upload and ScanはVeracode Platformで管理します。Pipeline ScanはIDE・CIやJSONで確認し、アップロードしたアプリのファイルはスキャン後に削除、結果ファイルは24時間保持されます。'
+          sources: [platform-results, pipeline-scan, static-analysis]
+        executionMethods:
+          - label: '① GitHub Workflow Integration'
+            note: 'GitHub Appを組織またはリポジトリに導入し、GitHub ActionsからPipeline Scanを実行します。PR・定期実行やPlatformへの結果保存は設定が必要です。'
+            sources: [github-workflow, github-schedule]
+          - label: '② CI/CDパイプライン'
+            note: 'JenkinsプラグインやAPI連携からUpload and Scanを実行し、パッケージをVeracode Platformへ送信します。'
+            sources: [jenkins, upload-and-scan]
+          - label: '③ CLIから実行'
+            note: 'ローカルPCやCIランナーでPipeline Scanを起動します。解析用パッケージをVeracodeへ送信し、結果ファイルを受け取ります。'
+            sources: [pipeline-scan, cli]
+          - label: '④ IDE拡張から手動実行'
+            note: 'IDE拡張でPipeline Scanを開始できます。コードの入力中や保存時にSASTを自動実行する機能ではありません。'
+            sources: [ide]
+        editor:
+          transfer: code
+          evidence:
+            status: unsupported
+            note: 'IDE拡張のSASTは利用者が「Start Scanning」または「Rescan」を実行します。入力中や保存時には自動実行されません。'
+            source: 'https://docs.veracode.com/r/Veracode_Scan_for_VS_Code'
+        routes:
+          - delivery: saas
+            integration: actions-remote
+            method: 'GitHub Workflow Integration'
+            transfer: code
+            findingsDestination: 'GitHub Checks（Platform保存は設定時）'
+            transferNote: 'GitHub Actionsでパッケージ化したコードをVeracodeへ送信します。Platformにも結果を保存するには analysis_on_platform を有効にします。'
+            evidence:
+              status: supported
+              note: 'GitHub Workflow IntegrationがGitHub ActionsからPipeline Scanを実行します。解析はVeracodeのSASTエンジンで行われます。'
+              source: 'https://docs.veracode.com/r/GitHub_Workflow_Integration_for_Repo_Scanning'
+            scans:
+              push:
+                event:
+                  status: supported
+                  note: '既定ではPush時にPipeline Scanを実行します。対象ブランチや起動条件は veracode.yml で変更できます。'
+                  source: 'https://docs.veracode.com/r/GitHub_Workflow_Integration_for_Repo_Scanning'
+                scopes:
+                  full:
+                    status: supported
+                    note: 'パッケージ化したアプリ全体を解析します。'
+                    source: fullScan
+                  diff:
+                    status: unsupported
+                    note: 'Pipeline Scanはアプリのパッケージを解析します。Baselineで既知の指摘を除外できますが、変更ファイルだけの解析ではありません。'
+                    source: 'https://docs.veracode.com/r/Pipeline_Scan'
+              pull:
+                event:
+                  status: supported
+                  note: 'PR時のスキャンを設定できます。標準GitHub Workflow IntegrationのSASTはPHPを対象にしません。'
+                  source: 'https://docs.veracode.com/r/GitHub_Workflow_Integration_for_Repo_Scanning'
+                scopes:
+                  full:
+                    status: supported
+                    note: 'PRの変更行だけでなく、パッケージ化したアプリ全体を解析します。'
+                    source: fullScan
+                  diff:
+                    status: unsupported
+                    note: 'PRに指摘を表示できますが、解析自体は差分だけに限定されません。'
+                    source: 'https://docs.veracode.com/r/Pipeline_Scan'
+              schedule:
+                event:
+                  status: supported
+                  note: 'Veracode Platformで対象GitHub組織のスケジュールを有効にできます。実行するSAST方式はリポジトリの veracode.yml 設定に従います。'
+                  source: 'https://docs.veracode.com/r/Schedule_Scans_GitHub'
+                scopes:
+                  full:
+                    status: supported
+                    note: 'スケジュール実行で対象アプリ全体を解析します。'
+                    source: fullScan
+              manual:
+                event:
+                  status: supported
+                  note: 'ワークフローの手動起動やGitHub Issueのコマンドからスキャンを開始できます。Issue起動には設定が必要です。'
+                  source: 'https://docs.veracode.com/r/GitHub_Workflow_Integration_for_Repo_Scanning'
+                scopes:
+                  full:
+                    status: supported
+                    note: '選択したブランチのアプリ全体を解析します。'
+                    source: fullScan
+            features:
+              pr-report:
+                status: supported
+                note: 'PRのChecksと変更行に指摘を表示できます。Code Scanning Alertsへの登録には対応設定が必要です。'
+                source: 'https://docs.veracode.com/r/GitHub_Workflow_Integration_for_Repo_Scanning'
+              repo-dashboard:
+                status: conditional
+                note: 'analysis_on_platform を有効にし、Sandbox ScanまたはPolicy Scanを実行するとVeracode Platformにも保存されます。'
+                source: 'https://docs.veracode.com/r/GitHub_Workflow_Integration_for_Repo_Scanning'
+              org-dashboard:
+                status: conditional
+                note: 'PlatformのAnalyticsでアプリケーションポートフォリオ全体を確認できます。対象データの契約と閲覧ロールが必要です。'
+                source: 'https://docs.veracode.com/r/Use_analytics_dashboards'
+              org-scan:
+                status: supported
+                note: 'GitHub Workflow Integrationを組織に導入し、対象リポジトリごとにワークフローを設定してスキャンできます。'
+                source: 'https://docs.veracode.com/r/GitHub_Workflow_Integration_for_Repo_Scanning'
+          - delivery: saas
+            method: 'Upload and Scan · Veracode Platform'
+            transfer: code
+            findingsDestination: 'Veracode Platform'
+            evidence:
+              status: supported
+              note: 'アプリをパッケージ化してVeracode Platformへアップロードし、スキャンを手動で開始します。'
+              source: 'https://docs.veracode.com/r/Veracode_Upload_and_Scan'
+            scans:
+              manual:
+                event:
+                  status: supported
+                  note: 'Veracode Platformからアップロード済みアプリのスキャンを開始できます。'
+                  source: 'https://docs.veracode.com/r/Veracode_Upload_and_Scan'
+                scopes:
+                  full:
+                    status: supported
+                    note: 'アップロードしたアプリ全体を解析します。言語ごとのパッケージ要件があります。'
+                    source: 'https://docs.veracode.com/r/Veracode_Upload_and_Scan'
+                  diff:
+                    status: unsupported
+                    note: '変更ファイルだけに限定した解析ではありません。'
+                    source: 'https://docs.veracode.com/r/Veracode_Upload_and_Scan'
+            features:
+              pr-report:
+                status: unsupported
+                note: 'Platformから直接開始したスキャン結果はVeracode Platformで確認します。PRへの表示はGitHub Workflow Integrationなどの連携が必要です。'
+                source: 'https://docs.veracode.com/r/Veracode_Upload_and_Scan'
+              repo-dashboard:
+                status: supported
+                note: 'アプリケーションの結果画面で指摘、スキャン履歴、レポートを確認できます。'
+                source: 'https://docs.veracode.com/r/Access_results_in_the_Veracode_Platform'
+              org-dashboard:
+                status: conditional
+                note: 'Analyticsで複数アプリの結果を集計できます。対象データの契約と閲覧ロールが必要です。'
+                source: 'https://docs.veracode.com/r/Use_analytics_dashboards'
+              org-scan:
+                status: unsupported
+                note: 'Platformからの手動スキャンはアプリ単位です。組織内リポジトリの一括スキャンはGitHub Workflow Integrationなどを設定してください。'
+                source: 'https://docs.veracode.com/r/Veracode_Upload_and_Scan'
+          - delivery: saas
+            integration: jenkins
+            method: 'Upload and Scan · Jenkins / API'
+            transfer: code
+            findingsDestination: 'Veracode Platform（Jenkinsにも概要表示可能）'
+            evidence:
+              status: supported
+              note: 'JenkinsプラグインやAPIからUpload and Scanを実行し、結果をVeracode Platformへ送信します。'
+              source: 'https://docs.veracode.com/r/c_about_jenkins'
+            scans:
+              push:
+                event:
+                  status: supported
+                  note: 'JenkinsジョブをPushトリガーで起動するよう設定できます。'
+                  source: 'https://docs.veracode.com/r/c_about_jenkins'
+                scopes:
+                  full:
+                    status: supported
+                    note: 'ビルドしたアプリ全体をパッケージ化して解析します。'
+                    source: fullScan
+                  diff:
+                    status: unsupported
+                    note: '変更ファイルだけに限定した解析ではありません。'
+                    source: 'https://docs.veracode.com/r/Veracode_Upload_and_Scan'
+              pull:
+                event:
+                  status: supported
+                  note: 'PRを起動条件にしたJenkinsジョブで解析できます。'
+                  source: 'https://docs.veracode.com/r/c_about_jenkins'
+                scopes:
+                  full:
+                    status: supported
+                    note: 'PRブランチのビルド成果物全体を解析します。'
+                    source: fullScan
+                  diff:
+                    status: unsupported
+                    note: '変更ファイルだけに限定した解析ではありません。'
+                    source: 'https://docs.veracode.com/r/Veracode_Upload_and_Scan'
+              schedule:
+                event:
+                  status: supported
+                  note: 'Jenkinsのスケジュールトリガーでジョブを定期実行できます。'
+                  source: 'https://docs.veracode.com/r/c_about_jenkins'
+                scopes:
+                  full:
+                    status: supported
+                    note: '定期実行でビルド成果物全体を解析します。'
+                    source: fullScan
+              manual:
+                event:
+                  status: supported
+                  note: 'Jenkinsジョブを手動で開始できます。'
+                  source: 'https://docs.veracode.com/r/c_about_jenkins'
+                scopes:
+                  full:
+                    status: supported
+                    note: '手動起動したジョブでビルド成果物全体を解析します。'
+                    source: fullScan
+            features:
+              pr-report:
+                status: unsupported
+                note: 'Jenkinsに結果を表示できますが、Jenkins連携だけでGitHub PRへ指摘を投稿する機能は確認できません。'
+                source: 'https://docs.veracode.com/r/r_jenkins_pipeline_script_params/'
+              repo-dashboard:
+                status: supported
+                note: '解析結果はVeracode Platformで管理できます。Jenkinsジョブにも結果概要を表示できます。'
+                source: 'https://docs.veracode.com/r/r_jenkins_pipeline_script_params/'
+              org-dashboard:
+                status: conditional
+                note: 'Analyticsで複数アプリの結果を集計できます。対象データの契約と閲覧ロールが必要です。'
+                source: 'https://docs.veracode.com/r/Use_analytics_dashboards'
+              org-scan:
+                status: unverified
+                note: 'Jenkinsジョブから複数リポジトリを実行する構成は可能ですが、Veracodeの公式Jenkins連携が組織内リポジトリを一括管理する機能は確認できません。'
+                source: 'https://docs.veracode.com/r/c_about_jenkins'
+          - delivery: saas
+            method: 'Pipeline Scan · CI / CLI'
+            transfer: code
+            findingsDestination: '実行環境（CI・CLI・JSON）'
+            transferNote: '解析用パッケージをVeracodeのStatic Analysis Engineへ送信します。スキャン後にアプリのファイルは削除され、Pipeline Scanの結果ファイルは24時間保持されます。'
+            evidence:
+              status: supported
+              note: 'ローカルPCやCIランナーからPipeline Scanを起動し、Veracodeの解析エンジンへパッケージを送信します。'
+              source: 'https://docs.veracode.com/r/Pipeline_Scan'
+            scans:
+              push:
+                event:
+                  status: supported
+                  note: 'CIのPushトリガーでPipeline Scanを起動できます。'
+                  source: 'https://docs.veracode.com/r/Pipeline_Scan'
+                scopes:
+                  full:
+                    status: supported
+                    note: 'Pipeline Scanはアプリのパッケージ全体を解析します。'
+                    source: fullScan
+                  diff:
+                    status: unsupported
+                    note: 'Baselineは既知の指摘を結果から除外しますが、解析対象を変更ファイルだけには絞りません。'
+                    source: 'https://docs.veracode.com/r/Pipeline_Scan'
+              pull:
+                event:
+                  status: supported
+                  note: 'CIのPRトリガーでPipeline Scanを起動できます。GitHub PR画面への結果表示には別途連携が必要です。'
+                  source: 'https://docs.veracode.com/r/Pipeline_Scan'
+                scopes:
+                  full:
+                    status: supported
+                    note: 'PRブランチのアプリ全体を解析します。'
+                    source: fullScan
+                  diff:
+                    status: unsupported
+                    note: 'Baselineを使って既知の指摘を除外できますが、変更ファイルだけの解析ではありません。'
+                    source: 'https://docs.veracode.com/r/Pipeline_Scan'
+              schedule:
+                event:
+                  status: supported
+                  note: 'CIのスケジュールトリガーでPipeline Scanを定期実行できます。'
+                  source: 'https://docs.veracode.com/r/Pipeline_Scan'
+                scopes:
+                  full:
+                    status: supported
+                    note: '定期実行でアプリ全体を解析します。'
+                    source: fullScan
+              manual:
+                event:
+                  status: supported
+                  note: 'Pipeline Scan CLIを手動で起動できます。'
+                  source: 'https://docs.veracode.com/r/veracode_static_scan'
+                scopes:
+                  full:
+                    status: supported
+                    note: '指定したアプリのパッケージ全体を解析します。'
+                    source: fullScan
+            features:
+              pr-report:
+                status: unsupported
+                note: 'Pipeline Scan単体はPRへコメントを投稿しません。GitHub Workflow Integrationなどを使うと、GitHub Checksに結果を連携できます。'
+                source: 'https://docs.veracode.com/r/Pipeline_Scan'
+              repo-dashboard:
+                status: unsupported
+                note: 'Pipeline ScanはVeracode Platformと連携せず、結果をダッシュボードに保存しません。'
+                source: 'https://docs.veracode.com/r/c_static_overview'
+              org-dashboard:
+                status: unsupported
+                note: 'Pipeline Scanの結果はPlatformに保存されないため、組織横断ダッシュボードには集約されません。'
+                source: 'https://docs.veracode.com/r/c_static_overview'
+              org-scan:
+                status: unsupported
+                note: 'CLIは実行対象を指定して起動します。組織内リポジトリの一括管理は別途CI側で構成してください。'
+                source: 'https://docs.veracode.com/r/Pipeline_Scan'

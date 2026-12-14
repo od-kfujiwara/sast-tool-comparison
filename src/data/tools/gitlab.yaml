@@ -2,7 +2,7 @@ name: 'GitLab'
 vendor: 'GitLab'
 logo: 'gitlab'
 summary: 'GitLab CI/CDでSASTを実行できます。全ティアの標準アナライザーと、UltimateのAdvanced SASTを掲載します。'
-verifiedOn: '2026-12-08'
+verifiedOn: '2026-12-14'
 sources:
   sast:
     title: 'GitLab SASTの対応言語と利用条件'
@@ -19,6 +19,63 @@ sources:
   billing:
     title: 'GitLabの公開料金'
     url: 'https://about.gitlab.com/pricing/'
+  choosing-subscription:
+    title: 'GitLabのプラン選択'
+    url: 'https://docs.gitlab.com/subscriptions/choosing_subscription/'
+  use-security-scanning-tools-with-merge-request-pipelines:
+    title: '変更リクエストでのセキュリティスキャン'
+    url: 'https://docs.gitlab.com/user/application_security/detect/security_configuration/#use-security-scanning-tools-with-merge-request-pipelines'
+  pipelines-schedules:
+    title: '定期パイプラインの設定'
+    url: 'https://docs.gitlab.com/ci/pipelines/schedules/'
+  security-dashboard:
+    title: 'セキュリティダッシュボード'
+    url: 'https://docs.gitlab.com/user/application_security/security_dashboard/'
+  scan-execution-policies:
+    title: 'スキャン実行ポリシー'
+    url: 'https://docs.gitlab.com/user/application_security/policies/scan_execution_policies/'
+  diff-based-scanning:
+    title: 'Advanced SASTの差分スキャン'
+    url: 'https://docs.gitlab.com/user/application_security/sast/gitlab_advanced_sast/#diff-based-scanning'
+  security-scan-report:
+    title: '変更リクエストのセキュリティレポート'
+    url: 'https://docs.gitlab.com/user/project/merge_requests/reports/#security-scan-report'
+  running-sast-in-an-offline-environment:
+    title: 'オフライン環境でのSAST'
+    url: 'https://docs.gitlab.com/user/application_security/sast/#running-sast-in-an-offline-environment'
+  subscriptions-gitlab-dedicated:
+    title: 'GitLab Dedicatedの契約'
+    url: 'https://docs.gitlab.com/subscriptions/gitlab_dedicated/'
+  subscriptions-gitlab-dedicated-for-government:
+    title: 'GitLab Dedicated for Government'
+    url: 'https://docs.gitlab.com/subscriptions/gitlab_dedicated_for_government/'
+  manual-pipeline:
+    title: 'パイプラインの手動実行'
+    url: 'https://docs.gitlab.com/ci/pipelines/#run-a-pipeline-manually'
+  github-ci:
+    title: 'GitHubリポジトリとのCI/CD連携'
+    url: 'https://docs.gitlab.com/ci/ci_cd_for_external_repos/'
+  runners:
+    title: 'GitLab Runnerの種類と構成'
+    url: 'https://docs.gitlab.com/ci/runners/'
+  dedicated-runners:
+    title: 'GitLab Dedicatedのホスト型ランナー'
+    url: 'https://docs.gitlab.com/administration/dedicated/hosted_runners/'
+  report:
+    title: 'SASTのJSONレポートの取得方法'
+    url: 'https://docs.gitlab.com/user/application_security/sast/#download-a-sast-report'
+  vscode-sast:
+    title: 'VS CodeでのSASTと保存時スキャン'
+    url: 'https://docs.gitlab.com/editor_extensions/visual_studio_code/security_scanning/#static-application-security-testing-sast'
+  standard-template:
+    title: '標準SASTのジョブと対象ファイル'
+    url: 'https://gitlab.com/gitlab-org/gitlab/-/blob/master/lib/gitlab/ci/templates/Jobs/SAST.gitlab-ci.yml'
+  japanese-support:
+    title: 'GitLabサポートポータルの対応言語'
+    url: 'https://support.gitlab.com/hc/en-us/articles/11626501035292-Support-Portal-User-Guide'
+  partner-support:
+    title: 'クリエーションラインの日本語サポート'
+    url: 'https://gitlab-support.pages.creationline.com/'
 offerings:
   - id: 'standard-sast'
     name: '標準SAST'
@@ -29,6 +86,7 @@ offerings:
         'C#',
         'Go',
         'Java',
+        'JSP',
         'JavaScript',
         'Kotlin',
         'Objective-C',
@@ -45,7 +103,7 @@ offerings:
         'YAML',
       ]
     languageNotes:
-      text: 'GitLab標準アナライザーの公式対応表に基づきます。言語によって利用するアナライザーが異なります。'
+      text: 'JavaにはJSPとAndroidを含みます。YAMLはSpringの設定ファイルが対象です。'
       sources: ['sast', 'analyzers']
     integrations:
       gitlab:
@@ -58,8 +116,8 @@ offerings:
       - models:
           - free-private
         plan: Free
-        label: 無料
-        text: 標準アナライザーを利用できます。GitLab.comのFreeにはユーザー数・実行枠の制限があります。
+        label: $0
+        text: 標準SASTとJSONレポートを利用できます。
         sources:
           - sast
           - billing
@@ -67,7 +125,7 @@ offerings:
           - published
         plan: Premium
         label: $29 / ユーザー / 月
-        text: 年払い時の月額換算です。
+        text: 年払い時の月額換算です。GitHubリポジトリとのCI/CD連携と優先サポートを利用できます。
         sources:
           - billing
           - sast
@@ -100,8 +158,8 @@ offerings:
         sources:
           - sast
       prScan:
-        status: conditional
-        text: MRパイプラインから実行できます。ウィジェットなどの結果表示はティアの条件を確認します。
+        status: supported
+        text: GitLabのPR用パイプラインで実行できます。
         sources:
           - sast
       crossFile:
@@ -111,7 +169,7 @@ offerings:
           - advanced
       customExtensions:
         status: unverified
-        text: アナライザーが言語ごとに異なるため、独自拡張子の認識可否を個別に確認します。
+        text: ジョブの起動対象には拡張子を追加できます。任意の拡張子を解析言語に割り当てる標準設定は公開資料で確認できません。
         sources:
           - analyzers
           - sast
@@ -126,6 +184,397 @@ offerings:
         sources:
           - sast
           - billing
+    diagnosis:
+      - id: free-gitlab-com
+        name: GitLab.com
+        edition: Free
+        contract: https://docs.gitlab.com/subscriptions/choosing_subscription/
+        pricingModel: free-private
+        routes: &standard-sast-free-gitlab-com-routes
+          - delivery: saas
+            transfer: code
+            findingsDestination: GitLab.comへアップロード
+            evidence:
+              status: supported
+              note: GitLab.comでコードと解析結果を管理します。自社管理ランナーを使う場合も保存先はGitLab.comです。
+              source: https://docs.gitlab.com/user/application_security/sast/
+            method: GitLab CI/CD
+            scans: &standard-sast-free-gitlab-com-routes-1-scans
+              push:
+                event:
+                  status: supported
+                  note: 対象プロジェクトのブランチへのPushで実行できます。
+                  source: https://docs.gitlab.com/user/application_security/sast/
+                scopes:
+                  full:
+                    status: supported
+                    note: ''
+                    source: fullScan
+                  diff:
+                    status: unsupported
+                    note: ''
+                    source: https://docs.gitlab.com/user/application_security/sast/gitlab_advanced_sast/
+              pull:
+                event:
+                  status: supported
+                  note: 対象プロジェクトのPR用パイプラインにSASTジョブを追加できます。
+                  source: https://docs.gitlab.com/user/application_security/detect/security_configuration/#use-security-scanning-tools-with-merge-request-pipelines
+                scopes:
+                  full:
+                    status: supported
+                    note: ''
+                    source: fullScan
+                  diff:
+                    status: unsupported
+                    note: ''
+                    source: https://docs.gitlab.com/user/application_security/sast/gitlab_advanced_sast/
+              schedule:
+                event:
+                  status: supported
+                  note: 対象ブランチのパイプラインを定期実行し、SASTジョブを含めます。
+                  source: https://docs.gitlab.com/ci/pipelines/schedules/
+                scopes:
+                  full:
+                    status: supported
+                    note: ''
+                    source: fullScan
+              manual:
+                event:
+                  status: supported
+                  note: 対象ブランチを指定してパイプラインを手動実行できます。
+                  source: https://docs.gitlab.com/ci/pipelines/#run-a-pipeline-manually
+                scopes:
+                  full:
+                    status: supported
+                    note: ''
+                    source: fullScan
+            features: &standard-sast-free-gitlab-com-routes-1-features
+              pr-report:
+                status: unsupported
+                note: ''
+                source: https://docs.gitlab.com/user/application_security/sast/
+              repo-dashboard:
+                status: unsupported
+                note: ''
+                source: https://docs.gitlab.com/user/application_security/security_dashboard/
+              org-dashboard:
+                status: unsupported
+                note: ''
+                source: https://docs.gitlab.com/user/application_security/security_dashboard/
+              org-scan:
+                status: unsupported
+                note: 共有CI/CD設定を各プロジェクトで利用できます。スキャン実行ポリシーによるグループ一括適用は利用できません。
+                source: https://docs.gitlab.com/user/application_security/policies/scan_execution_policies/
+        customization:
+          customRules:
+            status: unsupported
+            note: 検出ルールの追加には対応していません。対象ファイルの除外は設定できます。
+            source: https://docs.gitlab.com/user/application_security/sast/customize_rulesets/
+        pricingCards: true
+        hideLanguageCardDetails: true
+        serviceFindings: &standard-findings
+          note: パイプラインのジョブからSASTのJSONレポートを取得できます。
+          sources: [report]
+        japaneseSupport: &free-support
+          note: クリエーションラインの日本語チケットサポートを別途購入できます。
+          sources: [partner-support]
+        executionMethods:
+          - label: ① GitLab CI/CD
+            note: GitLabのプロジェクトでSASTジョブを設定し、GitLabのホスト型ランナーまたは自社管理ランナーで実行します。
+            sources: [sast, runners]
+        editor: &unsupported-editor
+          evidence:
+            status: unsupported
+            note: 保存時スキャンはGitLab.com Ultimateの試験機能です。
+            source: https://docs.gitlab.com/editor_extensions/visual_studio_code/security_scanning/#static-application-security-testing-sast
+      - id: premium-gitlab-com
+        name: GitLab.com
+        edition: Premium
+        contract: https://docs.gitlab.com/subscriptions/choosing_subscription/
+        pricingModel: published
+        routes: *standard-sast-free-gitlab-com-routes
+        customization:
+          customRules:
+            status: unsupported
+            note: 検出ルールの追加には対応していません。対象ファイルの除外は設定できます。
+            source: https://docs.gitlab.com/user/application_security/sast/customize_rulesets/
+        pricingCards: true
+        hideLanguageCardDetails: true
+        serviceFindings: *standard-findings
+        japaneseSupport: &paid-support
+          note: GitLabの技術サポートに日本語で問い合わせできます。通話と添付資料は英語です。
+          sources: [japanese-support]
+        executionMethods:
+          - label: ① GitLab CI/CD
+            note: GitLabのプロジェクトでSASTジョブを設定し、GitLabのホスト型ランナーまたは自社管理ランナーで実行します。
+            sources: [sast, runners]
+          - label: ② GitHubリポジトリとの連携
+            note: GitHubリポジトリをGitLabにミラーし、WebhookでPushやPRを受けてCI/CDを実行できます。GitHubにはパイプラインの状態が表示されます。フォークからのPRと、手動接続したGitHub EnterpriseのPRはトリガー対象外です。
+            sources: [github-ci]
+        editor: *unsupported-editor
+      - id: ultimate-gitlab-com
+        name: GitLab.com
+        edition: Ultimate
+        contract: https://docs.gitlab.com/subscriptions/choosing_subscription/
+        pricingModel: quote
+        additionalOfferings:
+          - advanced-sast
+        routes:
+          - delivery: saas
+            transfer: code
+            findingsDestination: GitLab.comへアップロード
+            evidence:
+              status: supported
+              note: GitLab.comでコードと解析結果を管理します。自社管理ランナーを使う場合も保存先はGitLab.comです。
+              source: https://docs.gitlab.com/user/application_security/sast/
+            method: GitLab CI/CD
+            scans: &standard-sast-ultimate-gitlab-com-routes-1-scans
+              push:
+                event:
+                  status: supported
+                  note: 対象プロジェクトのブランチへのPushで実行できます。
+                  source: https://docs.gitlab.com/user/application_security/sast/
+                scopes:
+                  full:
+                    status: supported
+                    note: ''
+                    source: fullScan
+                  diff:
+                    status: conditional
+                    note: Advanced SASTの差分モードを有効にし、対象ブランチに紐づくオープンなPRが1件の場合に実行できます。条件を満たさない場合は全体スキャンになります。
+                    source: https://docs.gitlab.com/user/application_security/sast/gitlab_advanced_sast/#diff-based-scanning
+                    languageOffering: advanced-sast
+                    excludedLanguages:
+                      &diff-exclusions [
+                        Apex,
+                        Dart,
+                        Elixir,
+                        Groovy,
+                        Java Properties,
+                        Kotlin,
+                        Objective-C,
+                        Rust,
+                        Scala,
+                        Swift,
+                        YAML,
+                      ]
+              pull:
+                event:
+                  status: supported
+                  note: 対象プロジェクトのPR用パイプラインにSASTジョブを追加できます。
+                  source: https://docs.gitlab.com/user/application_security/detect/security_configuration/#use-security-scanning-tools-with-merge-request-pipelines
+                scopes:
+                  full:
+                    status: supported
+                    note: ''
+                    source: fullScan
+                  diff:
+                    status: supported
+                    note: Advanced SASTの差分モードを有効にすると、変更ファイルとそのファイルに直接依存するファイルを解析できます。Dart、Kotlin、Objective-C、Rust、Scala、Swiftのベータアナライザーは差分解析に非対応です。C/C++はヘッダー内のみの指摘が漏れる場合があります。
+                    source: https://docs.gitlab.com/user/application_security/sast/gitlab_advanced_sast/#diff-based-scanning
+                    languageOffering: advanced-sast
+                    excludedLanguages: *diff-exclusions
+              schedule:
+                event:
+                  status: supported
+                  note: 対象ブランチのパイプラインを定期実行し、SASTジョブを含めます。
+                  source: https://docs.gitlab.com/ci/pipelines/schedules/
+                scopes:
+                  full:
+                    status: supported
+                    note: ''
+                    source: https://docs.gitlab.com/user/application_security/sast/gitlab_advanced_sast/
+              manual:
+                event:
+                  status: supported
+                  note: 対象ブランチを指定してパイプラインを手動実行できます。
+                  source: https://docs.gitlab.com/ci/pipelines/#run-a-pipeline-manually
+                scopes:
+                  full:
+                    status: supported
+                    note: ''
+                    source: fullScan
+            features: &standard-sast-ultimate-gitlab-com-routes-1-features
+              pr-report:
+                status: supported
+                note: GitLabのPRに指摘を表示できます。新規・解消済みの指摘を比較するにはマージ先ブランチのレポートも必要です。
+                source: https://docs.gitlab.com/user/project/merge_requests/reports/#security-scan-report
+              repo-dashboard:
+                status: supported
+                note: プロジェクトのダッシュボードに既定ブランチの検出結果が表示されます。
+                source: https://docs.gitlab.com/user/application_security/security_dashboard/
+              org-scan:
+                status: supported
+                note: スキャン実行ポリシーをグループに適用し、対象プロジェクトのスキャンを一括管理できます。
+                source: https://docs.gitlab.com/user/application_security/policies/scan_execution_policies/
+              org-dashboard:
+                status: supported
+                note: グループ配下のプロジェクトについて、既定ブランチの検出結果を横断して確認できます。
+                source: https://docs.gitlab.com/user/application_security/security_dashboard/
+        customization: &ultimate-customization
+          customRules:
+            status: conditional
+            note: SemgrepベースのアナライザーとAdvanced SASTで追加できます。Advanced SASTの構造ルールはファイルまたはインラインで設定します。Dart・Rust用のベータアナライザーや、Apex・Elixir・Groovy専用アナライザーはルール追加の対象外です。
+            source: https://docs.gitlab.com/user/application_security/sast/customize_rulesets/
+            byLanguage:
+              Apex: unsupported
+              C: supported
+              C++: supported
+              C#: supported
+              Dart: unsupported
+              Elixir: unsupported
+              Go: supported
+              Groovy: unsupported
+              Java: supported
+              Java Properties: supported
+              JavaScript: supported
+              JSP: supported
+              Kotlin: supported
+              Objective-C: supported
+              PHP: supported
+              Python: supported
+              Ruby: supported
+              Rust: unsupported
+              Scala: supported
+              Swift: supported
+              TypeScript: supported
+              YAML: supported
+        pricingCards: true
+        serviceFindings: &ultimate-findings
+          note: GitLabのPRや、プロジェクト・グループのセキュリティ画面で結果を確認できます。ジョブからJSONレポートも取得できます。
+          sources: [security-scan-report, security-dashboard, report]
+        japaneseSupport: *paid-support
+        executionMethods:
+          - label: ① GitLab CI/CD
+            note: GitLabのプロジェクトでSASTジョブを設定し、GitLabのホスト型ランナーまたは自社管理ランナーで実行します。
+            sources: [sast, runners]
+          - label: ② GitHubリポジトリとの連携
+            note: GitHubリポジトリをGitLabにミラーし、WebhookでPushやPRを受けてCI/CDを実行できます。GitHubにはパイプラインの状態が表示されます。フォークからのPRと、手動接続したGitHub EnterpriseのPRはトリガー対象外です。
+            sources: [github-ci]
+          - label: ③ VS Codeからの保存時スキャン
+            note: GitLab for VS Code 5.31以降で認証し、保存時スキャンを有効にすると、編集中のファイルをGitLabに送って解析できます。試験提供です。
+            sources: [vscode-sast]
+        editor:
+          transfer: code
+          evidence:
+            status: conditional
+            note: 試験提供です。GitLab for VS Code 5.31以降で認証し、保存時スキャンを有効にします。対応言語一覧は公開資料に記載されていません。
+            source: https://docs.gitlab.com/editor_extensions/visual_studio_code/security_scanning/#static-application-security-testing-sast
+      - id: free-self-managed
+        edition: Free
+        contract: https://docs.gitlab.com/subscriptions/choosing_subscription/
+        pricingModel: free-private
+        routes: &standard-sast-free-self-managed-routes
+          - delivery: self-hosted
+            transfer: none
+            evidence:
+              status: supported
+              note: 自社管理のGitLabとランナーで解析し、結果は自社管理のGitLabに保存します。
+              source: https://docs.gitlab.com/user/application_security/sast/#running-sast-in-an-offline-environment
+            transferNote: アナライザーのイメージを内部レジストリに配置すると、閉域環境でも実行できます。
+            method: GitLab CI/CD
+            scans: *standard-sast-free-gitlab-com-routes-1-scans
+            features: *standard-sast-free-gitlab-com-routes-1-features
+        customization:
+          customRules:
+            status: unsupported
+            note: 検出ルールの追加には対応していません。対象ファイルの除外は設定できます。
+            source: https://docs.gitlab.com/user/application_security/sast/customize_rulesets/
+        pricingCards: true
+        hideLanguageCardDetails: true
+        serviceFindings: *standard-findings
+        japaneseSupport: *free-support
+        executionMethods:
+          - label: ① GitLab CI/CD
+            note: 自社管理のGitLabでSASTジョブを設定し、自社管理ランナーで実行します。
+            sources: [sast, running-sast-in-an-offline-environment]
+        editor: *unsupported-editor
+      - id: premium-self-managed
+        edition: Premium
+        contract: https://docs.gitlab.com/subscriptions/choosing_subscription/
+        pricingModel: published
+        routes: *standard-sast-free-self-managed-routes
+        customization:
+          customRules:
+            status: unsupported
+            note: 検出ルールの追加には対応していません。対象ファイルの除外は設定できます。
+            source: https://docs.gitlab.com/user/application_security/sast/customize_rulesets/
+        pricingCards: true
+        hideLanguageCardDetails: true
+        serviceFindings: *standard-findings
+        japaneseSupport: *paid-support
+        executionMethods:
+          - label: ① GitLab CI/CD
+            note: 自社管理のGitLabでSASTジョブを設定し、自社管理ランナーで実行します。
+            sources: [sast, running-sast-in-an-offline-environment]
+          - label: ② GitHubリポジトリとの連携
+            note: GitHubリポジトリをGitLabにミラーし、WebhookでPushやPRを受けてCI/CDを実行できます。GitHubにはパイプラインの状態が表示されます。フォークからのPRと、手動接続したGitHub EnterpriseのPRはトリガー対象外です。
+            sources: [github-ci]
+        editor: *unsupported-editor
+      - id: ultimate-self-managed
+        edition: Ultimate
+        contract: https://docs.gitlab.com/subscriptions/choosing_subscription/
+        pricingModel: quote
+        additionalOfferings:
+          - advanced-sast
+        routes:
+          - delivery: self-hosted
+            transfer: none
+            evidence:
+              status: supported
+              note: 自社管理のGitLabとランナーで解析し、結果は自社管理のGitLabに保存します。
+              source: https://docs.gitlab.com/user/application_security/sast/#running-sast-in-an-offline-environment
+            transferNote: アナライザーのイメージを内部レジストリに配置すると、閉域環境でも実行できます。
+            method: GitLab CI/CD
+            scans: *standard-sast-ultimate-gitlab-com-routes-1-scans
+            features: *standard-sast-ultimate-gitlab-com-routes-1-features
+        customization: *ultimate-customization
+        pricingCards: true
+        serviceFindings: *ultimate-findings
+        japaneseSupport: *paid-support
+        executionMethods:
+          - label: ① GitLab CI/CD
+            note: 自社管理のGitLabでSASTジョブを設定し、自社管理ランナーで実行します。
+            sources: [sast, running-sast-in-an-offline-environment]
+          - label: ② GitHubリポジトリとの連携
+            note: GitHubリポジトリをGitLabにミラーし、WebhookでPushやPRを受けてCI/CDを実行できます。GitHubにはパイプラインの状態が表示されます。フォークからのPRと、手動接続したGitHub EnterpriseのPRはトリガー対象外です。
+            sources: [github-ci]
+        editor: *unsupported-editor
+      - id: ultimate-dedicated
+        name: GitLab Dedicated
+        edition: Ultimate
+        contract: https://docs.gitlab.com/subscriptions/gitlab_dedicated/
+        contractVariant:
+          label: 米国公共部門向けのGitLab Dedicated for Government
+          href: https://docs.gitlab.com/subscriptions/gitlab_dedicated_for_government/
+        pricingModel: quote
+        additionalOfferings:
+          - advanced-sast
+        routes:
+          - delivery: saas
+            transfer: code
+            findingsDestination: GitLab Dedicatedで管理
+            evidence:
+              status: supported
+              note: GitLabが運用する単一テナント環境でコードと解析結果を管理します。
+              source: https://docs.gitlab.com/user/application_security/sast/
+            method: GitLab CI/CD
+            scans: *standard-sast-ultimate-gitlab-com-routes-1-scans
+            features: *standard-sast-ultimate-gitlab-com-routes-1-features
+        customization: *ultimate-customization
+        pricingCards: true
+        serviceFindings: *ultimate-findings
+        japaneseSupport:
+          note: GitLabの技術サポートに日本語で問い合わせできます。通話と添付資料は英語です。米国政府向けの専用ポータルでは日本語チケットを利用できません。
+          sources: [japanese-support]
+        executionMethods:
+          - label: ① GitLab CI/CD
+            note: 専用のGitLab環境でSASTジョブを設定し、GitLabのホスト型ランナーまたは自社管理ランナーで実行します。ホスト型ランナーは有効化の依頼が必要で、使用量に応じて課金されます。
+            sources: [sast, dedicated-runners]
+          - label: ② GitHubリポジトリとの連携
+            note: GitHubリポジトリをGitLabにミラーし、WebhookでPushやPRを受けてCI/CDを実行できます。GitHubにはパイプラインの状態が表示されます。フォークからのPRと、手動接続したGitHub EnterpriseのPRはトリガー対象外です。
+            sources: [github-ci]
+        editor: *unsupported-editor
   - id: 'advanced-sast'
     name: 'Advanced SAST'
     languages:
@@ -149,7 +598,7 @@ offerings:
         'Rust',
       ]
     languageNotes:
-      text: 'Dart、Kotlin、Objective-C、Rust、Scala、Swiftはベータです。PHPには動的なファイル読み込みに関する制約があります。'
+      text: 'Dart、Kotlin、Objective-C、Rust、Scala、Swiftはベータです。C/C++にはコンパイルデータベースが必要です。'
       sources: ['advanced']
     integrations:
       gitlab:
@@ -203,17 +652,17 @@ offerings:
           - advanced
       prScan:
         status: conditional
-        text: MRパイプラインで実行でき、条件に応じて差分モードを利用できます。
+        text: GitLabのPR用パイプラインで、対象言語の差分を解析できます。
         sources:
           - advanced
       crossFile:
         status: conditional
-        text: 対応言語でファイル間を追跡します。PHPの動的なファイル読み込みには制約があります。
+        text: 対応言語で関数間・ファイル間のデータフローを解析します。
         sources:
           - advanced
       customExtensions:
         status: unverified
-        text: 独自拡張子を解析言語として扱う設定の適用範囲は要確認です。
+        text: 任意の拡張子を解析言語に割り当てる標準設定は公開資料で確認できません。
         sources:
           - advanced
           - rules
@@ -228,3 +677,4 @@ offerings:
         sources:
           - advanced
     edition: Ultimate
+    diagnosis: []

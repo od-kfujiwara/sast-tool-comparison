@@ -5,12 +5,32 @@ interface Props {
   choice: Choice;
   name: string;
   single?: boolean;
+  illustrated?: boolean;
 }
-const { choice, name, single = false } = Astro.props;
+const { choice, name, single = false, illustrated = name !== 'language' } = Astro.props;
 ---
 
-<label class:list={['matching-choice', { 'matching-choice-illustrated': name !== 'language' }]}>
-  {name !== 'language' && <MatchingChoiceDiagram name={choice.id} />}
-  <input type={single ? 'radio' : 'checkbox'} name={name} value={choice.id} />
-  <strong>{choice.label}</strong>
+<label
+  class:list={[
+    'min-h-11 min-w-0 cursor-pointer items-center border border-solid border-ui-control bg-ui-subtle has-checked:border-ui-accent has-checked:bg-ui-selected [&:hover:not(:has(input:checked))]:bg-ui-raised',
+    illustrated
+      ? 'matching-choice-illustrated grid aspect-square grid-cols-[16px_minmax(0,1fr)] grid-rows-[minmax(0,1fr)_minmax(3em,auto)] gap-x-[0.55rem] gap-y-[0.35rem] rounded-[10px] px-[0.55rem] py-[0.45rem] text-[0.83rem] narrow:gap-x-[0.4rem] narrow:gap-y-[0.22rem] narrow:px-[0.35rem] narrow:py-[0.3rem]'
+      : 'flex gap-[0.55rem] rounded-lg px-[0.62rem] py-[0.51rem] narrow:gap-[0.4rem] narrow:px-[0.45rem]',
+  ]}
+>
+  {illustrated && <MatchingChoiceDiagram name={choice.id} />}
+  <input
+    class:list={['m-0 size-4 flex-none accent-ui-accent', illustrated && 'col-start-1 row-start-2']}
+    type={single ? 'radio' : 'checkbox'}
+    name={name}
+    value={choice.id}
+  />
+  <strong
+    class:list={[
+      'block text-[0.83rem]/[1.4] font-[650] wrap-anywhere',
+      illustrated && 'col-start-2 row-start-2 narrow:text-[0.75rem]',
+    ]}
+  >
+    {choice.label}
+  </strong>
 </label>

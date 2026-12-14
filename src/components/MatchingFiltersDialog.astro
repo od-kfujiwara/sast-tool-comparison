@@ -1,0 +1,73 @@
+---
+import type { Question } from '../lib/matching-options';
+import Icon from './Icon.astro';
+import MatchingChoice from './MatchingChoice.astro';
+
+interface Props {
+  questions: Question[];
+  topLanguageCount: number;
+}
+
+const { questions, topLanguageCount } = Astro.props;
+const choiceGrid = 'grid grid-cols-2 gap-2 narrow:grid-cols-1';
+---
+
+<dialog
+  class="max-h-[85dvh] w-full max-w-[min(700px,calc(100%-2rem))] overflow-hidden rounded-xl border-0 bg-ui-surface p-0 text-ui-text backdrop:bg-[#1118]"
+  id="matching-filters"
+  aria-labelledby="matching-filters-title"
+  closedby="any"
+>
+  <form
+    class="grid max-h-[85dvh] grid-rows-[auto_minmax(0,1fr)_auto]"
+    method="dialog"
+    data-filter-form
+  >
+    <div class="flex items-center justify-between gap-4 border-b border-ui-line px-5 py-3 [border-bottom-style:solid]">
+      <h2 class="text-xl focus:outline-none" id="matching-filters-title" tabindex="-1">
+        条件を変更
+      </h2>
+      <button class="button icon-button" type="button" aria-label="閉じる" data-filter-cancel>
+        <Icon name="close" />
+      </button>
+    </div>
+    <div class="grid gap-5 overflow-y-auto overscroll-contain px-5 py-4" data-filter-body>
+      {questions.map(({ id, title, mode, choices }) => (
+        <fieldset class="m-0 min-w-0 border-0 p-0" data-filter-question={id}>
+          <legend class="mb-2 px-0 text-sm font-semibold">{title}</legend>
+          <div class={choiceGrid}>
+            {mode === 'one' && (
+              <MatchingChoice
+                name={id}
+                choice={{ id: '', label: '指定しない' }}
+                single
+                illustrated={false}
+              />
+            )}
+            {choices.slice(0, id === 'language' ? topLanguageCount : undefined).map((choice) => (
+              <MatchingChoice name={id} {choice} single={mode === 'one'} illustrated={false} />
+            ))}
+          </div>
+          {id === 'language' && choices.length > topLanguageCount && (
+            <details class="mt-2" data-filter-more-languages>
+              <summary class="w-fit cursor-pointer text-sm text-ui-accent">その他の言語</summary>
+              <div class:list={[choiceGrid, 'mt-2']}>
+                {choices.slice(topLanguageCount).map((choice) => (
+                  <MatchingChoice name={id} {choice} />
+                ))}
+              </div>
+            </details>
+          )}
+        </fieldset>
+      ))}
+    </div>
+    <div class="flex justify-end gap-2 border-t border-ui-line px-5 py-3 [border-top-style:solid]">
+      <button class="button button-quiet" type="button" data-filter-cancel>
+        キャンセル
+      </button>
+      <button class="button button-primary" type="submit">
+        適用
+      </button>
+    </div>
+  </form>
+</dialog>

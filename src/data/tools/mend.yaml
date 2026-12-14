@@ -1,0 +1,532 @@
+name: Mend SAST
+vendor: Mend.io
+logo: mend
+summary: Mend AppSecに含まれるMend SASTの契約・実行構成を掲載します。
+verifiedOn: '2026-12-14'
+sources:
+  pricing:
+    title: Mend AppSecの公開価格とContributing Developerの定義
+    url: https://www.mend.io/pricing/
+  japan-reseller:
+    title: 国内代理店の提供価格と日本語サポート予定
+    url: https://g-gravity.jp/news/178/
+  sast-included:
+    title: Mend AppSecでのSAST利用条件
+    url: https://docs.mend.io/platform/latest/sast-adoption-wizard
+  languages:
+    title: Mend SASTの対応言語とエンジン世代
+    url: https://docs.mend.io/platform/latest/supported-languages-and-frameworks
+  cli:
+    title: Mend CLIによるSASTスキャン
+    url: https://docs.mend.io/platform/latest/scan-your-custom-code-sast-with-the-mend-cli
+  cli-config:
+    title: Mend CLIのSAST設定とコード抜粋の送信設定
+    url: https://docs.mend.io/platform/latest/configure-the-mend-cli-for-sast
+  cli-results:
+    title: Mend CLIの解析結果とレポート
+    url: https://docs.mend.io/platform/latest/view-the-results-of-your-mend-cli-sast-scan
+  cli-incremental:
+    title: Mend CLIの差分スキャンと基準スキャン
+    url: https://docs.mend.io/platform/latest/run-an-incremental-mend-cli-code-scan
+  cli-offline:
+    title: Mend CLIのオフライン出力
+    url: https://docs.mend.io/wsk/implementing-the-mend-cli-in-the-ide
+  github-install:
+    title: Mend for GitHub.comのインストールと連携
+    url: https://docs.mend.io/integrations/latest/install-mend-for-github-com
+  github-scan:
+    title: Mend for GitHub.comのSASTスキャン
+    url: https://docs.mend.io/integrations/latest/scan-your-custom-code-sast-with-mend-for-github
+  github-config:
+    title: Mend for GitHub.comのPush・PR・差分スキャン設定
+    url: https://docs.mend.io/integrations/latest/configure-mend-for-github-com-for-sast
+  github-results:
+    title: Mend for GitHub.comの解析結果とGitHub上の表示
+    url: https://docs.mend.io/integrations/latest/view-results-dev-platform-sast-scan-github
+  github-manual:
+    title: Mend Developer Platformからの手動スキャン
+    url: https://docs.mend.io/integrations/latest/sast-scan-in-github-cloud
+  github-dashboard:
+    title: Mend Developer Platformのリポジトリ・組織ダッシュボード
+    url: https://docs.mend.io/integrations/latest/sast-scan-in-github-cloud
+  ghe-overview:
+    title: Mend for GitHub Enterpriseのセルフホスト構成
+    url: https://docs.mend.io/integrations/latest/mend-for-github-enterprise
+  ghe-install:
+    title: Mend for GitHub Enterpriseのコンテナ構成
+    url: https://docs.mend.io/integrations/latest/install-mend-for-github-enterprise
+  ghe-dataflow:
+    title: Mend for GitHub Enterpriseのスキャンとデータ連携
+    url: https://docs.mend.io/integrations/latest/mend-integration-containers
+  ghe-scan:
+    title: Mend for GitHub EnterpriseのSASTスキャン
+    url: https://docs.mend.io/integrations/latest/scan-custom-code-sast-mend-for-github-enterprise
+  ghe-config:
+    title: Mend for GitHub EnterpriseのPush・PR・コード抜粋設定
+    url: https://docs.mend.io/integrations/latest/configure-mend-for-github-enterprise-for-sast
+  ghe-results:
+    title: Mend for GitHub Enterpriseの解析結果表示
+    url: https://docs.mend.io/integrations/latest/view-results-mend-github-enterprise-sast-scan
+  ide:
+    title: Mend for Visual Studio Codeの実行方法・対応エンジン
+    url: https://docs.mend.io/integrations/latest/mend-sast-visual-studio-code-plugin
+  customization:
+    title: Mend SASTの組織・言語別スキャン設定
+    url: https://docs.mend.io/platform/latest/customize-your-code-scan-configuration
+  custom-protocols:
+    title: Mend SASTの独自CWE・検出プロトコル
+    url: https://docs.mend.io/platform/latest/protocol-customization
+  support:
+    title: Mendのサポート窓口
+    url: https://www.mend.io/contact-us/
+offerings:
+  - id: mend-sast
+    name: Mend SAST
+    languages:
+      - ABAP
+      - Android Java
+      - Apex
+      - ASP Classic
+      - C
+      - C++
+      - C#
+      - COBOL
+      - ColdFusion
+      - Go
+      - Groovy
+      - iOS Objective-C
+      - Java
+      - JavaScript
+      - Kotlin
+      - Kotlin Mobile
+      - PHP
+      - PL/SQL
+      - Python
+      - R
+      - Ruby
+      - Rust
+      - Scala
+      - Swift
+      - TypeScript
+      - VB.NET
+      - VB Basic
+      - VBScript
+      - Visual Basic
+      - Xamarin (C#)
+    languageScope: all
+    languageNotes:
+      text: エンジンはGen 1とGen 2があり、言語ごとに利用できる世代・設定が異なります。Android JavaはGen 1で対応し、Gen 2は早期アクセスです。
+      sources: [languages]
+    integrations:
+      github:
+        coverage: supported
+        text: GitHub.com連携とGitHub Enterpriseのセルフホスト連携でSASTを実行できます。
+        sources: [github-scan, ghe-scan, languages]
+      actions:
+        coverage: supported
+        text: GitHub ActionsなどのCI/CDランナーでMend CLIを実行できます。
+        sources: [cli, cli-config]
+      jenkins:
+        coverage: supported
+        text: JenkinsなどのCI/CDランナーでMend CLIを実行できます。
+        sources: [cli, cli-config]
+      cli:
+        coverage: supported
+        text: Mend CLIでローカルまたはCI/CD上からスキャンできます。
+        sources: [cli, cli-config]
+    pricing:
+      - plan: 直接契約
+        models: [published, quote]
+        label: 最大 $1,000 / 開発者 / 年
+        text: Mend AppSecの公開上限価格です。Contributing Developerはコードを書く人またはMendのWeb UI利用者で、同一人物は重複計上されません。SASTはプランに含まれます。実際の契約価格は見積もりで確認してください。
+        sources: [pricing, sast-included]
+      - plan: 国内代理店契約
+        models: [published]
+        label: ¥200,000 / 年間ユーザーライセンス（税別）
+        text: 国内代理店が公表するMend AppSecの年間価格です。ライセンス人数の算定条件は販売元へ確認してください。
+        sources: [japan-reseller]
+    facts:
+      analysis:
+        text: 言語別のSASTエンジンで解析し、脆弱性の検出とデータフローの確認を行います。Gen 2では対応言語ごとに追加の検出設定があります。
+        sources: [languages, cli]
+      delivery:
+        text: GitHub.com連携はSaaSで解析し、Mend CLI・IDEはローカル実行、GitHub Enterprise連携は自社環境のコンテナでスキャンします。
+        sources: [github-scan, ghe-overview, ghe-install, cli, ide]
+      workflow:
+        text: GitHub連携、CI/CDからのMend CLI、IDE拡張の手動スキャンに対応します。
+        sources: [github-scan, cli, ide]
+      customization:
+        text: 対応言語のCWEプロトコルを調整したり、独自CWEや言語別のsource・sink・sanitizerを追加できます。利用範囲は言語・エンジン世代で異なります。
+        sources: [customization, custom-protocols, languages]
+      operations:
+        text: Mend AppSec Platformで検出結果とプロジェクトを管理できます。CLIからレポートを出力する方法もあります。
+        sources: [github-dashboard, cli-results]
+      eligibility:
+        summary: Mend AppSec
+        text: Mend SASTはMend AppSecに含まれ、利用開始に追加料金はかかりません。契約窓口・価格は直接契約と国内代理店契約で異なります。
+        sources: [sast-included, pricing, japan-reseller]
+    capabilities:
+      fullScan:
+        status: supported
+        text: 初回解析や設定によりリポジトリ全体をスキャンできます。
+        sources: [github-config, cli-config, ghe-config]
+      prScan:
+        status: supported
+        text: GitHub連携でPRスキャンを有効にできます。CI/CDではPRを起動条件にしてMend CLIを実行できます。
+        sources: [github-config, ghe-config, cli]
+      crossFile:
+        status: unverified
+        text: データフローの表示と追跡は確認できますが、対応言語全体でファイル間解析を保証する記述は公開資料にありません。必要な言語・フレームワークで精度と範囲をベンダーに確認してください。
+        sources: [github-results, ghe-results, languages]
+      customExtensions:
+        status: unverified
+        text: 言語ごとの対応ファイル拡張子は公開されていますが、任意の拡張子を解析エンジンへ割り当てる設定は確認できません。拡張子の変更だけで解析できるとは判断できません。
+        sources: [languages, cli-config]
+      customRules:
+        status: conditional
+        text: 対応言語のCWEプロトコルを調整し、独自CWEやsource・sink・sanitizerを追加できます。適用可能なルール形式と機能は言語・エンジン世代で異なります。単なる命名規約チェックができるかは要確認です。
+        sources: [customization, custom-protocols, languages]
+      findingManagement:
+        status: supported
+        text: Mend AppSec Platformでプロジェクト別・組織別に確認でき、CLIでは結果表示とレポート出力ができます。
+        sources: [github-dashboard, cli-results]
+    diagnosis:
+      - id: mend-appsec-direct
+        name: Mend AppSec
+        edition: 直接契約
+        contract: https://www.mend.io/pricing/
+        documentation: https://docs.mend.io/platform/latest/mend-sast
+        pricingPlans: [直接契約]
+        pricingCards: true
+        hideLanguageCardDetails: true
+        japaneseSupport:
+          note: Mendの公式窓口は公開されていますが、日本語でのサポート提供は資料に明記されていません。契約前に対応言語と範囲を確認してください。
+          sources: [support]
+        serviceFindings: &mend-service-findings
+          note: Mend AppSec Platformのプロジェクト・組織画面で結果を管理できます。GitHub連携ではチェックやPRへのコメント、CLIではターミナル表示とレポート出力ができます。IDEで手動実行した結果はMend Platformには反映されません。
+          sources: [github-results, ghe-results, cli-results, ide]
+        executionMethods: &mend-execution-methods
+          - label: ① GitHubリポジトリ連携
+            note: Mend for GitHub.comはMend側でスキャンします。GitHub Enterpriseでは自社環境に配置したコンテナでスキャンし、結果をMend AppSec Platformへ連携します。
+            sources: [github-scan, ghe-overview, ghe-install, ghe-dataflow]
+          - label: ② CI/CD・ローカルでMend CLIを実行
+            note: GitHub ActionsやJenkins、自分のPC・サーバーでMend CLIを実行できます。通常は結果をMendへ送信し、コード抜粋の送信は設定で抑止できます。
+            sources: [cli, cli-config, cli-results]
+          - label: ③ IDE拡張で手動スキャン
+            note: VS Code拡張からGen 2エンジンを使ってローカルスキャンを実行できます。自動保存時のスキャンではありません。
+            sources: [ide, languages]
+        routes: &mend-routes
+          - delivery: saas
+            integration: github-app
+            method: Mend for GitHub.com · SaaS連携
+            transfer: code
+            findingsDestination: Mend AppSec Platform
+            evidence:
+              status: supported
+              note: GitHubリポジトリを連携し、Mend側でSASTを実行します。
+              source: https://docs.mend.io/integrations/latest/scan-your-custom-code-sast-with-mend-for-github
+            scans:
+              push:
+                event:
+                  status: supported
+                  note: 連携リポジトリの対象ブランチへのPushでスキャンします。
+                  source: https://docs.mend.io/integrations/latest/scan-your-custom-code-sast-with-mend-for-github
+                scopes: &mend-repo-scopes
+                  full:
+                    status: supported
+                    note: incrementalScanを無効にすると、リポジトリ全体をスキャンできます。
+                    source: https://docs.mend.io/integrations/latest/configure-mend-for-github-com-for-sast
+                  diff:
+                    status: supported
+                    note: incrementalScanを有効にすると、前回スキャンとの差分を解析します。
+                    source: https://docs.mend.io/integrations/latest/configure-mend-for-github-com-for-sast
+              pull:
+                event:
+                  status: supported
+                  note: scanPullRequestsを有効にすると、対象PRのスキャンを実行できます。
+                  source: https://docs.mend.io/integrations/latest/configure-mend-for-github-com-for-sast
+                scopes: *mend-repo-scopes
+              schedule:
+                event:
+                  status: unverified
+                  note: GitHubリポジトリ連携の定期実行設定は公開資料で確認できません。定期実行はMend CLIをスケジュール設定したCI/CDから実行できます。
+                  source: https://docs.mend.io/integrations/latest/configure-mend-for-github-com-for-sast
+              manual:
+                event:
+                  status: supported
+                  note: Mend Developer Platformから手動スキャンを開始できます。対象にできるのは、ベースブランチへの未完了PRがあるブランチです。
+                  source: https://docs.mend.io/integrations/latest/sast-scan-in-github-cloud
+                scopes: *mend-repo-scopes
+            features: &mend-cloud-features
+              pr-report:
+                status: supported
+                note: 設定に応じてGitHubのチェック、レポート、PRコメントに検出結果を表示できます。
+                source: https://docs.mend.io/integrations/latest/configure-mend-for-github-com-for-sast
+              repo-dashboard:
+                status: supported
+                note: ベースブランチの結果はMend Developer Platformで確認できます。PRブランチの結果はGitHub上で確認し、Mend SASTのダッシュボードには含まれません。
+                source: https://docs.mend.io/integrations/latest/sast-scan-in-github-cloud
+              org-dashboard:
+                status: supported
+                note: ベースブランチの結果を組織・アプリケーション画面で集約できます。PRブランチの結果はMend SASTのダッシュボードに含まれません。
+                source: https://docs.mend.io/platform/latest/sast-adoption-wizard
+              org-scan:
+                status: supported
+                note: GitHub組織から対象リポジトリを連携し、SASTを有効にできます。対象リポジトリの追加と設定が必要です。
+                source: https://docs.mend.io/platform/latest/sast-adoption-wizard
+          - delivery: hybrid
+            integration: github-app
+            method: Mend for GitHub Enterprise · 自社環境スキャナー
+            transfer: findings
+            findingsDestination: Mend AppSec PlatformとGitHub Enterprise
+            transferCondition:
+              status: conditional
+              note: 自社環境でスキャンしますが、結果には既定で10行のコード抜粋が含まれます。snippetSizeを0にすると抜粋を送らずに結果を連携できます。
+              source: https://docs.mend.io/integrations/latest/configure-mend-for-github-enterprise-for-sast
+            evidence:
+              status: supported
+              note: 自社環境にコントローラー・スキャナー等のコンテナを配置し、GitHub Enterpriseのリポジトリをスキャンします。解析結果はMendへ連携します。
+              source: https://docs.mend.io/integrations/latest/mend-integration-containers
+            scans:
+              push:
+                event:
+                  status: supported
+                  note: 連携リポジトリの対象ブランチへのPushでスキャンします。
+                  source: https://docs.mend.io/integrations/latest/scan-custom-code-sast-mend-for-github-enterprise
+                scopes: &mend-ghe-scopes
+                  full:
+                    status: supported
+                    note: incrementalScanを無効にすると、リポジトリ全体をスキャンできます。
+                    source: https://docs.mend.io/integrations/latest/configure-mend-for-github-enterprise-for-sast
+                  diff:
+                    status: supported
+                    note: incrementalScanを有効にすると、ベースブランチとの差分を解析できます。
+                    source: https://docs.mend.io/integrations/latest/configure-mend-for-github-enterprise-for-sast
+              pull:
+                event:
+                  status: supported
+                  note: scanPullRequestsを有効にすると、対象PRのスキャンを実行できます。
+                  source: https://docs.mend.io/integrations/latest/configure-mend-for-github-enterprise-for-sast
+                scopes: *mend-ghe-scopes
+              schedule:
+                event:
+                  status: unverified
+                  note: GitHub Enterprise連携の定期実行設定は公開資料で確認できません。定期実行はMend CLIをスケジュール設定したCI/CDから実行できます。
+                  source: https://docs.mend.io/integrations/latest/configure-mend-for-github-enterprise-for-sast
+              manual:
+                event:
+                  status: supported
+                  note: GitHub Enterprise上のCode Security Reportから手動スキャンを開始できます。
+                  source: https://docs.mend.io/integrations/latest/view-results-mend-github-enterprise-sast-scan
+                scopes: *mend-ghe-scopes
+            features:
+              pr-report:
+                status: supported
+                note: Mend Code Security Checkや設定したPRコメントで結果を確認できます。
+                source: https://docs.mend.io/integrations/latest/view-results-mend-github-enterprise-sast-scan
+              repo-dashboard:
+                status: supported
+                note: Mend AppSec PlatformとGitHub EnterpriseのCode Security Checkで確認できます。
+                source: https://docs.mend.io/integrations/latest/view-results-mend-github-enterprise-sast-scan
+              org-dashboard:
+                status: supported
+                note: Mend AppSec Platformの組織・アプリケーション画面で結果を集約できます。
+                source: https://docs.mend.io/platform/latest/sast-adoption-wizard
+              org-scan:
+                status: supported
+                note: GitHub Enterprise組織にアプリを導入して対象リポジトリへ設定します。
+                source: https://docs.mend.io/integrations/latest/install-mend-for-github-enterprise
+          - delivery: hybrid
+            method: Mend CLI · CI/CDまたはローカルからMendへ結果を送信
+            transfer: findings
+            findingsDestination: Mend AppSec Platform
+            transferCondition:
+              status: conditional
+              note: ローカルでスキャンしますが、既定では10行のコード抜粋もMendへ送られます。snippet-sizeを0にするとコード抜粋を抑止できます。解析結果自体はMendへ送信されます。
+              source: https://docs.mend.io/platform/latest/configure-the-mend-cli-for-sast
+            evidence:
+              status: supported
+              note: Mend CLIでローカルまたはCI/CDランナー上のコードを解析し、結果をMend AppSec Platformで管理できます。
+              source: https://docs.mend.io/platform/latest/scan-your-custom-code-sast-with-the-mend-cli
+            scans:
+              push:
+                event:
+                  status: supported
+                  note: CI/CDのPushイベントでMend CLIを起動できます。
+                  source: https://docs.mend.io/platform/latest/scan-with-the-mend-cli
+                scopes: &mend-cli-scopes
+                  full:
+                    status: supported
+                    note: Mend CLIで対象ディレクトリ全体をスキャンできます。
+                    source: https://docs.mend.io/platform/latest/scan-your-custom-code-sast-with-the-mend-cli
+                  diff:
+                    status: conditional
+                    note: 事前に全体スキャンの基準を登録し、差分スキャンを設定してください。
+                    source: https://docs.mend.io/platform/latest/run-an-incremental-mend-cli-code-scan
+              pull:
+                event:
+                  status: supported
+                  note: CI/CDのPRイベントでMend CLIを起動できます。
+                  source: https://docs.mend.io/platform/latest/scan-with-the-mend-cli
+                scopes: *mend-cli-scopes
+              schedule:
+                event:
+                  status: supported
+                  note: CI/CDの定期スケジュールからMend CLIを実行できます。
+                  source: https://docs.mend.io/platform/latest/scan-with-the-mend-cli
+                scopes: *mend-cli-scopes
+              manual:
+                event:
+                  status: supported
+                  note: PCやサーバー、CI/CDの手動実行からMend CLIを起動できます。
+                  source: https://docs.mend.io/platform/latest/scan-your-custom-code-sast-with-the-mend-cli
+                scopes: *mend-cli-scopes
+            features:
+              pr-report:
+                status: unsupported
+                note: Mend CLI単体でPRへコメントを投稿する機能はありません。結果はMend Platform、CLI、対応レポート形式で確認します。
+                source: https://docs.mend.io/platform/latest/view-the-results-of-your-mend-cli-sast-scan
+              repo-dashboard:
+                status: supported
+                note: アップロードしたスキャン結果をMend AppSec Platformで確認できます。
+                source: https://docs.mend.io/platform/latest/view-the-results-of-your-mend-cli-sast-scan
+              org-dashboard:
+                status: supported
+                note: Mend AppSec Platformでプロジェクト・組織ごとに結果を集約できます。
+                source: https://docs.mend.io/platform/latest/scan-your-custom-code-sast-with-the-mend-cli
+              org-scan:
+                status: conditional
+                note: CLI単体は指定した作業ディレクトリを解析します。組織内の複数リポジトリを対象にするには、CI/CD側でリポジトリを列挙してジョブを構成してください。
+                source: https://docs.mend.io/platform/latest/scan-with-the-mend-cli
+          - delivery: standalone
+            method: Mend CLI · 結果を外部送信しないオフライン実行
+            transfer: none
+            findingsDestination: 実行した端末のCLI出力
+            evidence:
+              status: supported
+              note: Mend CLIを--offlineで実行すると、検出結果をMend Platformへアップロードせず、ローカルに出力できます。詳細な検出データは保存されず、検出種別のみ表示されます。
+              source: https://docs.mend.io/wsk/implementing-the-mend-cli-in-the-ide
+            scans:
+              push:
+                event:
+                  status: supported
+                  note: CI/CDのPushイベントからオフライン実行を起動できます。
+                  source: https://docs.mend.io/wsk/implementing-the-mend-cli-in-the-ide
+                scopes:
+                  full:
+                    status: supported
+                    note: 対象ディレクトリ全体をローカルで解析します。
+                    source: https://docs.mend.io/wsk/implementing-the-mend-cli-in-the-ide
+              pull:
+                event:
+                  status: supported
+                  note: CI/CDのPRイベントからオフライン実行を起動できます。
+                  source: https://docs.mend.io/wsk/implementing-the-mend-cli-in-the-ide
+                scopes:
+                  full:
+                    status: supported
+                    note: 対象ディレクトリ全体をローカルで解析します。
+                    source: https://docs.mend.io/wsk/implementing-the-mend-cli-in-the-ide
+              schedule:
+                event:
+                  status: supported
+                  note: CI/CDの定期スケジュールからオフライン実行を起動できます。
+                  source: https://docs.mend.io/wsk/implementing-the-mend-cli-in-the-ide
+                scopes:
+                  full:
+                    status: supported
+                    note: 対象ディレクトリ全体をローカルで解析します。
+                    source: https://docs.mend.io/wsk/implementing-the-mend-cli-in-the-ide
+              manual:
+                event:
+                  status: supported
+                  note: Mend CLIに--offlineを指定してローカル実行します。利用者にはスキャンマネージャー権限が必要です。
+                  source: https://docs.mend.io/wsk/implementing-the-mend-cli-in-the-ide
+                scopes:
+                  full:
+                    status: supported
+                    note: 対象ディレクトリ全体をローカルで解析します。
+                    source: https://docs.mend.io/wsk/implementing-the-mend-cli-in-the-ide
+                  diff:
+                    status: unverified
+                    note: オフライン実行時にクラウドへ保存した基準を使う差分スキャンができるか、公開資料で確認できません。
+                    source: https://docs.mend.io/platform/latest/run-an-incremental-mend-cli-code-scan
+            features:
+              pr-report:
+                status: unsupported
+                note: オフラインCLIは結果をMend PlatformやGitHubへ送信しません。PR上のコメントも作成しません。
+                source: https://docs.mend.io/wsk/implementing-the-mend-cli-in-the-ide
+              repo-dashboard:
+                status: unsupported
+                note: Mend Platformへスキャン結果を送らないため、ダッシュボードでは確認できません。
+                source: https://docs.mend.io/wsk/implementing-the-mend-cli-in-the-ide
+              org-dashboard:
+                status: unsupported
+                note: Mend Platformへスキャン結果を送らないため、組織画面では確認できません。
+                source: https://docs.mend.io/wsk/implementing-the-mend-cli-in-the-ide
+              org-scan:
+                status: unsupported
+                note: CLIを実行した端末・ジョブ内のコードが対象です。組織横断のリポジトリ管理はありません。
+                source: https://docs.mend.io/wsk/implementing-the-mend-cli-in-the-ide
+          - delivery: standalone
+            method: Mend for Visual Studio Code · ローカル手動スキャン
+            transfer: none
+            findingsDestination: IDE内
+            evidence:
+              status: supported
+              note: VS Code拡張でローカルコードを解析し、結果をIDE内に表示します。ローカル結果はMend Platformへ送信されません。
+              source: https://docs.mend.io/integrations/latest/mend-sast-visual-studio-code-plugin
+            editor:
+              transfer: none
+              evidence:
+                status: conditional
+                note: IDEのScan Nowボタンから手動で解析できます。保存時の自動実行には対応しません。Gen 2エンジンが必要で、結果はIDE内に表示されます。
+                source: https://docs.mend.io/integrations/latest/mend-sast-visual-studio-code-plugin
+              languages:
+                - C
+                - C++
+                - C#
+                - Go
+                - Java
+                - JavaScript
+                - Kotlin
+                - Kotlin Mobile
+                - PHP
+                - Python
+                - Ruby
+                - Rust
+                - Scala
+                - Swift
+                - TypeScript
+            editorOnly: true
+            features:
+              pr-report:
+                status: unsupported
+                note: IDEのローカルスキャン結果はMend PlatformやGitHubへ送信されません。
+                source: https://docs.mend.io/integrations/latest/mend-sast-visual-studio-code-plugin
+              repo-dashboard:
+                status: unsupported
+                note: ローカルIDEスキャンの結果はMend Platformのスキャン履歴や画面に反映されません。
+                source: https://docs.mend.io/integrations/latest/mend-sast-visual-studio-code-plugin
+              org-dashboard:
+                status: unsupported
+                note: ローカルIDEスキャンの結果はMend Platformへ送信されません。
+                source: https://docs.mend.io/integrations/latest/mend-sast-visual-studio-code-plugin
+              org-scan:
+                status: unsupported
+                note: IDEで開いたローカルリポジトリが解析対象です。
+                source: https://docs.mend.io/integrations/latest/mend-sast-visual-studio-code-plugin
+      - id: mend-appsec-japan
+        name: Mend AppSec
+        edition: 国内代理店契約
+        contract: https://g-gravity.jp/news/178/
+        documentation: https://docs.mend.io/platform/latest/mend-sast
+        pricingPlans: [国内代理店契約]
+        pricingCards: true
+        hideLanguageCardDetails: true
+        japaneseSupport:
+          note: 国内代理店は日本語アフターサービスを今後提供予定と公表していますが、開始時期と提供範囲は確認できません。契約前に現状を確認してください。
+          sources: [japan-reseller]
+        serviceFindings: *mend-service-findings
+        executionMethods: *mend-execution-methods
+        routes: *mend-routes

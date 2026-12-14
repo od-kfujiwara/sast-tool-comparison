@@ -1,0 +1,37 @@
+---
+import Icon from './Icon.astro';
+import MatchingDetailDiagram from './MatchingDetailDiagram.astro';
+import { detailCardIcons } from '../lib/matching';
+import '../styles/matching-detail.css';
+---
+
+<dialog
+  class="max-h-[85dvh] w-full max-w-[min(700px,calc(100%-2rem))] scroll-pt-18 overscroll-contain rounded-xl border border-solid border-ui-control bg-ui-surface p-0 text-ui-text backdrop:bg-[#1118]"
+  data-match-dialog
+  aria-labelledby="matching-detail-title"
+  aria-describedby="matching-detail-configuration"
+>
+  <div class="sticky top-0 z-1 flex items-center justify-between gap-4 border-b border-ui-line bg-ui-surface px-[1.2rem] py-[0.85rem] [border-bottom-style:solid]">
+    <h2
+      class="flex items-center gap-[0.65rem] text-[1.25rem] focus:outline-none"
+      id="matching-detail-title"
+      tabindex="-1"
+      data-match-detail-title
+    ></h2>
+    <form method="dialog">
+      <button class="button icon-button" aria-label="詳細を閉じる">
+        <Icon name="close" />
+      </button>
+    </form>
+  </div>
+  <div
+    class="px-[1.2rem] pt-[0.9rem] pb-[1.2rem] text-[0.87rem] text-ui-secondary"
+    data-match-detail-body
+  ></div>
+</dialog>
+
+{detailCardIcons.map((icon) => (
+  <template data-detail-icon={icon}>
+    <MatchingDetailDiagram name={icon} />
+  </template>
+))}

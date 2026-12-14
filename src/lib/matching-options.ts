@@ -117,5 +117,15 @@ export function matchingQuestions(languages: string[]): Question[] {
         { id: 'extensions', label: '独自の拡張子のファイルも解析したい' },
       ],
     },
+    {
+      id: 'budget',
+      title: '有料プランも候補に含めますか？',
+      mode: 'one',
+      choices: [
+        { id: 'free-only', label: '無料で使えるものだけ' },
+        { id: 'prefer-free', label: '無料を優先する' },
+        { id: 'include-paid', label: '有料も含めて比較する' },
+      ],
+    },
   ];
 }

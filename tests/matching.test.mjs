@@ -1,13 +1,104 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import { URL } from 'node:url';
+import { parse } from 'yaml';
 import {
   getConfigurationDetails,
   getCriteria,
+  getPlanDetails,
   matchCandidate,
   recommendDeliveries,
 } from '../src/lib/matching.ts';
 import { editorChoice, matchingQuestions } from '../src/lib/matching-options.ts';
-import { getMatchingConfigurations } from '../src/lib/matching-evidence.ts';
+import { getMatchingCatalog, resolveConfiguration } from '../src/lib/matching-catalog.ts';
+import { toolSchema } from '../src/lib/tool-schema.ts';
+
+const tools = new Map();
+function readTool(id) {
+  const source = readFileSync(new URL(`../src/data/tools/${id}.yaml`, import.meta.url), 'utf8');
+  return parse(source, { merge: true });
+}
+
+function getMatchingConfigurations(key) {
+  const [id, offeringId] = key.split('/');
+  if (!tools.has(id)) tools.set(id, toolSchema.parse(readTool(id)));
+  const offering = tools.get(id).offerings.find((offering) => offering.id === offeringId);
+  assert.ok(offering, `Unknown offering: ${key}`);
+  return offering.diagnosis.map(resolveConfiguration);
+}
+
+test('prioritizes plan and service labels, appending features only to distinguish candidates', () => {
+  const { cards } = getMatchingCatalog(
+    ['checkmarx', 'codacy', 'github', 'gitlab', 'sonarqube'].map((id) => ({
+      id,
+      data: toolSchema.parse(readTool(id)),
+    })),
+  );
+  const byKey = new Map(cards.map((card) => [card.key, card]));
+  const cxSast = byKey.get('checkmarx/on-premises-sast');
+  assert.equal(cxSast.product, 'Checkmarx');
+  assert.equal(cxSast.subtitle, 'CxSAST');
+  assert.equal(cxSast.name, 'SAST · CxSAST');
+  assert.deepEqual(cxSast.deliveries, ['self-hosted']);
+  const checkmarxOne = byKey.get('checkmarx/one-sast');
+  assert.equal(checkmarxOne.product, 'Checkmarx');
+  assert.equal(checkmarxOne.subtitle, 'Checkmarx One');
+  assert.equal(byKey.get('codacy/codacy-team').subtitle, 'Team');
+  assert.equal(byKey.get('codacy/codacy-business').subtitle, 'Business');
+  assert.equal(byKey.get('github/codeql/team').subtitle, 'GitHub Team');
+  assert.equal(byKey.has('github/ai-scan/team'), false);
+  assert.equal(byKey.get('github/codeql/enterprise-server').subtitle, 'GitHub Enterprise Server');
+  assert.equal(
+    byKey.get('gitlab/standard-sast/ultimate-dedicated').subtitle,
+    'Ultimate · GitLab Dedicated',
+  );
+  const sonarCommunity = byKey.get('sonarqube/community-build/community-build');
+  assert.equal(sonarCommunity.subtitle, 'Community Build');
+  assert.equal(sonarCommunity.name, 'Community Build');
+});
+
+test('rejects unknown diagnosis evidence sources', () => {
+  const tool = readTool('coverity');
+  tool.offerings[0].diagnosis[0].routes[0].evidence.source = 'no-such-source';
+
+  const result = toolSchema.safeParse(tool);
+  assert.ok(!result.success);
+  assert.deepEqual(result.error.issues[0].path, [
+    'offerings',
+    0,
+    'diagnosis',
+    0,
+    'routes',
+    0,
+    'evidence',
+    'source',
+  ]);
+});
+
+test('rejects a scope linking to an analyzer not selected by its configuration', () => {
+  const tool = readTool('gitlab');
+  const configuration = tool.offerings[0].diagnosis.find(({ additionalOfferings }) =>
+    additionalOfferings?.includes('advanced-sast'),
+  );
+  assert.ok(configuration);
+  configuration.additionalOfferings = ['missing-analyzer'];
+
+  const result = toolSchema.safeParse(tool);
+  assert.ok(!result.success);
+  assert.ok(
+    result.error.issues.some(
+      ({ path, message }) =>
+        path.at(-2) === 'additionalOfferings' && message.includes('missing-analyzer'),
+    ),
+  );
+  assert.ok(
+    result.error.issues.some(
+      ({ path, message }) =>
+        path.at(-1) === 'languageOffering' && message.includes('advanced-sast'),
+    ),
+  );
+});
 
 const candidate = {
   key: 'example/scanner',
@@ -60,12 +151,49 @@ test('accepts either dashboard scope and keeps organization-wide scanning out of
   assert.equal(matchCandidate(candidate, criteria, [repo]).group, 'matches');
   assert.equal(matchCandidate(candidate, criteria, [org]).checks[0].status, 'conditional');
   assert.equal(matchCandidate(candidate, criteria, [noDashboard]).group, 'mismatch');
-  const { scans, results } = getConfigurationDetails(candidate, org);
-  assert.equal(scans.length, 0);
+  const { scans, scanScopes, results } = getConfigurationDetails(candidate, org);
   assert.deepEqual(
-    results.map(({ status }) => status),
-    ['unverified', 'unsupported', 'conditional'],
+    scans.map(({ icon, status }) => [icon, status]),
+    ['vscode-live', 'push', 'pull', 'schedule', 'manual'].map((icon) => [icon, 'unverified']),
   );
+  assert.deepEqual(
+    scanScopes.map(({ icon, status }) => [icon, status]),
+    ['diff', 'full', 'org-scan'].map((icon) => [icon, 'unverified']),
+  );
+  assert.deepEqual(
+    results.map(({ icon, status }) => [icon, status]),
+    [
+      ['pr-report', 'unverified'],
+      ['repo-dashboard', 'unsupported'],
+      ['org-dashboard', 'conditional'],
+    ],
+  );
+});
+
+test('keeps distinct timing conditions within a single scope card', () => {
+  const source = 'https://example.com/full-scan';
+  const { scanScopes } = getConfigurationDetails(candidate, {
+    delivery: 'saas',
+    evidence: supported,
+    scans: {
+      push: { event: supported, scopes: { full: { ...supported, source } } },
+      pull: { event: conditional, scopes: { full: { ...supported, source } } },
+    },
+  });
+
+  assert.deepEqual(
+    scanScopes.map(({ icon }) => icon),
+    ['diff', 'full', 'org-scan'],
+  );
+  const full = scanScopes.find(({ icon }) => icon === 'full');
+  assert.deepEqual(
+    full.entries.map(({ label, status, source }) => [label, status, source]),
+    [
+      ['Push時', 'supported', source],
+      ['PR時', 'conditional', source],
+    ],
+  );
+  assert.match(full.entries[1].note, /連携設定が必要/);
 });
 
 test('matches PR reporting alongside a full scan, without requiring a diff scan', () => {
@@ -105,7 +233,9 @@ test('leaves the recommendation empty when the only candidates need review or co
 
 test('does not inherit CLI extension support on the Semgrep managed scan route', () => {
   const [{ routes }] = getMatchingConfigurations('semgrep/semgrep-code');
-  const [ci, managed] = routes;
+  const ci = routes.find(({ integration }) => integration === 'actions-runner');
+  const managed = routes.find(({ integration }) => integration === 'github-app');
+  assert.ok(ci && managed);
   const criteria = getCriteria(matchingQuestions([]), { customization: ['extensions'] });
   const offering = {
     ...candidate,
@@ -116,19 +246,26 @@ test('does not inherit CLI extension support on the Semgrep managed scan route',
   assert.equal(matchCandidate(offering, criteria, [ci]).checks[0].status, 'conditional');
   const managedMatch = matchCandidate(offering, criteria, [managed]);
   assert.equal(managedMatch.group, 'review');
-  assert.match(managedMatch.checks[0].note, /マネージドスキャン/);
+  assert.match(managedMatch.checks[0].note, /未知の拡張子/);
 });
 
 test('normal pull request reporting is supported while restrictions retain their specific reason', () => {
   const [{ routes: checkmarx }] = getMatchingConfigurations('checkmarx/one-sast');
-  const [{ routes: githubAI }] = getMatchingConfigurations('github/ai-scan');
+  const githubTool = toolSchema.parse(readTool('github'));
+  const { candidates } = getMatchingCatalog([{ id: 'github', data: githubTool }]);
+  const githubCodeSecurity = candidates.find(({ key }) => key === 'github/codeql/team');
+  const { relatedFeature } = githubCodeSecurity;
   const criteria = getCriteria(matchingQuestions([]), { results: ['pr-report'] });
 
   assert.equal(matchCandidate(candidate, criteria, checkmarx).checks[0].status, 'supported');
-  const [check] = matchCandidate(candidate, criteria, githubAI).checks;
-  assert.equal(check.status, 'conditional');
-  assert.match(check.note, /既定または保護ブランチ/);
-  assert.equal(check.cardNote, '既定・保護ブランチ宛ての対象PRのみ');
+  const [check] = matchCandidate(githubCodeSecurity, criteria).checks;
+  assert.equal(check.status, 'supported');
+  const pull = getConfigurationDetails(githubCodeSecurity, githubCodeSecurity.routes[1]).scans.find(
+    ({ icon }) => icon === 'pull',
+  );
+  assert.equal(pull.entries[0].label, 'AI Scan（追加機能）');
+  assert.equal(pull.entries[0].status, relatedFeature.status);
+  assert.match(pull.entries[0].note, /既定・保護ブランチ宛て/);
 });
 
 test('describes the transfer of the selected route without grading permission to send code', () => {
@@ -145,7 +282,41 @@ test('describes the transfer of the selected route without grading permission to
   const [, github] = getMatchingConfigurations('github/codeql')[0].routes;
   const [results] = matchCandidate(candidate, [restricted], [github]).checks;
   assert.match(results.summary, /解析結果（SARIF）をGitHubに送信/);
-  assert.equal(results.badgeLabel, '条件付き');
+  assert.equal(results.badgeLabel, '条件内');
+});
+
+test('shows only transfer destinations established for the selected route', () => {
+  const [local, hybrid, hosted] = getMatchingConfigurations('github/codeql')[0].routes;
+  const cloud = { delivery: 'saas', transfer: 'code', evidence: supported };
+  const dashboard = { ...cloud, features: { 'repo-dashboard': supported } };
+  const destinations = (route) => getConfigurationDetails(candidate, route).transfer.destinations;
+
+  assert.deepEqual(destinations(local), { code: '実行環境内', findings: '実行環境にSARIFを保存' });
+  assert.deepEqual(destinations(hybrid), { code: '実行環境内', findings: 'GitHubへ送信' });
+  assert.deepEqual(destinations(hosted), { code: 'GitHubの環境内', findings: 'GitHubで管理' });
+  assert.deepEqual(destinations(dashboard), {
+    code: '提供元のサービスへ送信',
+    findings: undefined,
+  });
+  assert.deepEqual(destinations(), { code: undefined, findings: undefined });
+  assert.equal(getConfigurationDetails(candidate, cloud).transfer.note, '');
+  assert.match(getConfigurationDetails(candidate, hybrid).transfer.note, /SARIF形式/);
+
+  const plan = {
+    ...candidate,
+    routes: [local, hybrid, hosted],
+    serviceFindings: { note: '補足', sources: [] },
+  };
+  const transfer = getPlanDetails(plan, local).transfer;
+  assert.equal(transfer.destinations.findings, '実行方法によって異なります');
+  assert.deepEqual(
+    transfer.findingsByMethod.map(({ destination }) => destination),
+    ['実行環境にSARIFを保存', 'GitHubへ送信', 'GitHubで管理'],
+  );
+  assert.equal(
+    getConfigurationDetails(plan, local).transfer.destinations.findings,
+    '実行環境にSARIFを保存',
+  );
 });
 
 test('states what each selected trigger can do and leaves undocumented behavior unconfirmed', () => {
@@ -193,49 +364,122 @@ test('allows uploading CodeQL results to GitHub when transfers to other services
   });
   const [codeql] = getMatchingConfigurations('github/codeql');
   const [semgrep] = getMatchingConfigurations('semgrep/semgrep-code');
-  const [aiScan] = getMatchingConfigurations('github/ai-scan');
-
   assert.equal(matchCandidate(candidate, criteria, codeql.routes).group, 'matches');
-  assert.equal(matchCandidate(candidate, criteria, semgrep.routes).group, 'mismatch');
-  assert.equal(matchCandidate(candidate, criteria, aiScan.routes).group, 'review');
+  const local = semgrep.routes.find(({ delivery }) => delivery === 'standalone');
+  const connected = semgrep.routes.filter(({ integration }) => integration);
+  assert.ok(local);
+  assert.equal(connected.length, 2);
+  for (const route of connected) {
+    const match = matchCandidate(candidate, criteria, [route]);
+    assert.equal(match.group, 'mismatch');
+    assert.equal(
+      match.checks.find(({ question }) => question === 'transfer').status,
+      'unsupported',
+    );
+  }
+  const localMatch = matchCandidate(candidate, criteria, [local]);
+  assert.equal(localMatch.group, 'review');
+  assert.equal(
+    localMatch.checks.find(({ question }) => question === 'transfer').status,
+    'conditional',
+  );
+  assert.equal(
+    localMatch.checks.find(({ question }) => question === 'trigger').status,
+    'unverified',
+  );
+  assert.equal(matchCandidate(candidate, criteria, semgrep.routes).group, 'review');
+  assert.deepEqual(getMatchingConfigurations('github/ai-scan'), []);
 });
 
-test('lists GitHub Code Security by plan and feature for private repositories', () => {
+test('lists GitHub Code Security by contract and keeps AI Scan as supplementary coverage', () => {
   const [team, cloud, server] = getMatchingConfigurations('github/codeql');
-  const pullRequestScans = getMatchingConfigurations('github/ai-scan');
-  const repositoryScans = getMatchingConfigurations('github/ai-scan-repository');
   assert.deepEqual(
     [team.id, cloud.id, server.id],
     ['team', 'enterprise-cloud', 'enterprise-server'],
   );
-  assert.deepEqual(
-    pullRequestScans.map(({ id }) => id),
-    ['team', 'enterprise-cloud'],
+  assert.deepEqual(team.additionalOfferings, ['ai-scan', 'ai-scan-repository']);
+  assert.deepEqual(cloud.additionalOfferings, ['ai-scan', 'ai-scan-repository']);
+  assert.equal(server.additionalOfferings, undefined);
+  assert.equal(team.relatedFeature.status, 'conditional');
+  assert.equal(cloud.relatedFeature.status, 'conditional');
+  assert.equal(server.relatedFeature.status, 'unverified');
+  assert.match(server.relatedFeature.note, /設定API/);
+  assert.match(server.relatedFeature.note, /PRスキャン/);
+  assert.deepEqual(getMatchingConfigurations('github/ai-scan'), []);
+  assert.deepEqual(getMatchingConfigurations('github/ai-scan-repository'), []);
+
+  const githubTool = toolSchema.parse(readTool('github'));
+  const { cards, candidates } = getMatchingCatalog([{ id: 'github', data: githubTool }]);
+  assert.equal(cards.length, 3);
+  const teamCandidate = candidates.find(({ key }) => key === 'github/codeql/team');
+  const cloudCandidate = candidates.find(({ key }) => key === 'github/codeql/enterprise-cloud');
+  const serverCandidate = candidates.find(({ key }) => key === 'github/codeql/enterprise-server');
+  const teamCard = cards.find(({ key }) => key === teamCandidate.key);
+  const cloudCard = cards.find(({ key }) => key === cloudCandidate.key);
+  const serverCard = cards.find(({ key }) => key === serverCandidate.key);
+  assert.ok(
+    teamCard.priceRows.some(
+      ({ heading, label }) => heading === '基本料金' && label === '$4 / ユーザー / 月',
+    ),
   );
-  assert.deepEqual(
-    repositoryScans.map(({ id }) => id),
-    ['team', 'enterprise-cloud'],
+  assert.ok(cloudCard.priceRows.some(({ label }) => label === '$21 / ユーザー / 月'));
+  assert.ok(serverCard.priceRows.some(({ label }) => label === '要問い合わせ'));
+  assert.ok(teamCard.priceRows.some(({ label }) => label === '$30 / アクティブコミッター / 月'));
+  assert.match(teamCard.japaneseSupport.note, /要確認/);
+  assert.match(cloudCard.japaneseSupport.note, /9:00〜17:00/);
+  assert.match(serverCard.japaneseSupport.note, /9:00〜17:00/);
+  assert.match(teamCard.japaneseSupport.sources[0].url, /\/ja\//);
+  assert.equal(teamCandidate.routes[1].scans.pull.scopes.diff.status, 'supported');
+  assert.equal(teamCandidate.routes[3].scans.pull.scopes.diff.status, 'conditional');
+  assert.equal(serverCandidate.routes[1].scans.pull.scopes.diff.status, 'conditional');
+  const teamDetails = getConfigurationDetails(teamCandidate, teamCandidate.routes[1]);
+  const cloudDetails = getConfigurationDetails(cloudCandidate, cloudCandidate.routes[1]);
+  assert.equal(
+    teamDetails.scans.find(({ icon }) => icon === 'pull').entries[0].status,
+    'conditional',
   );
-  assert.equal(pullRequestScans[0].relatedFeature, undefined);
-  assert.equal(pullRequestScans[1].relatedFeature.name, 'Scan for AI Applications');
-  assert.ok(repositoryScans.every(({ relatedFeature }) => !relatedFeature));
+  assert.equal(
+    getConfigurationDetails(teamCandidate, teamCandidate.routes[0]).scans.find(
+      ({ icon }) => icon === 'pull',
+    ).entries,
+    undefined,
+  );
+  assert.equal(
+    cloudDetails.scans.find(({ icon }) => icon === 'pull').entries[0].source,
+    cloudCandidate.relatedFeature.href,
+  );
 
   const criteria = getCriteria(matchingQuestions([]), { transfer: ['none'] });
-  const cloudMatch = matchCandidate({ ...candidate, routes: cloud.routes }, criteria);
-  const serverMatch = matchCandidate({ ...candidate, routes: server.routes }, criteria);
-
-  assert.deepEqual(
-    [cloudMatch.route, ...cloudMatch.alternatives.map(({ route }) => route)].map(
-      ({ delivery }) => delivery,
+  const cloudMatch = matchCandidate(cloudCandidate, criteria);
+  const serverMatch = matchCandidate(serverCandidate, criteria);
+  assert.equal(cloudMatch.group, 'matches');
+  assert.ok(
+    [cloudMatch.route, ...cloudMatch.alternatives.map(({ route }) => route)].some(
+      ({ delivery }) => delivery === 'saas',
     ),
-    ['saas', 'standalone', 'hybrid'],
   );
-  assert.match(cloudMatch.checks[0].summary, /GitHubの環境でソースコードを解析/);
-  assert.equal(serverMatch.route.delivery, 'self-hosted');
-  assert.deepEqual(serverMatch.alternatives, []);
-  const { scans, scanScopes, results } = getConfigurationDetails(candidate, cloud.routes[1]);
+  assert.ok(
+    [cloudMatch.route, ...cloudMatch.alternatives.map(({ route }) => route)].some(
+      ({ delivery }) => delivery === 'hybrid',
+    ),
+  );
+  assert.equal(serverMatch.group, 'matches');
+  assert.ok(
+    [serverMatch.route, ...serverMatch.alternatives.map(({ route }) => route)].some(
+      ({ delivery }) => delivery === 'self-hosted',
+    ),
+  );
+  const languageCriteria = getCriteria(matchingQuestions(['PHP']), { language: ['PHP'] });
+  assert.equal(matchCandidate(teamCandidate, languageCriteria).checks[0].status, 'conditional');
+  assert.equal(matchCandidate(cloudCandidate, languageCriteria).checks[0].status, 'conditional');
+  assert.equal(matchCandidate(serverCandidate, languageCriteria).checks[0].status, 'unsupported');
+
+  const { scans, scanScopes, results } = getConfigurationDetails(
+    cloudCandidate,
+    cloudCandidate.routes[1],
+  );
   assert.ok(scans.some(({ label }) => label === '定期実行'));
-  assert.ok(scanScopes.some(({ label }) => label === 'リポジトリ全体（Push時・PR時・定期実行）'));
+  assert.ok(scanScopes.some(({ label }) => label === 'リポジトリ全体'));
   assert.equal(scanScopes.filter(({ label }) => label.startsWith('リポジトリ全体')).length, 1);
   assert.ok(results.some(({ label, status }) => label === 'PR上' && status === 'supported'));
 });
@@ -284,15 +528,15 @@ test('treats normal GitLab CI setup as supported and distinguishes actual limita
   const diff = getCriteria(questions, { trigger: ['push-or-pull'], scope: ['diff'] });
   assert.equal(matchCandidate(candidate, diff, basic.routes).group, 'mismatch');
   const differential = matchCandidate(candidate, diff, ultimate.routes).checks[1];
-  assert.equal(differential.status, 'conditional');
+  assert.equal(differential.status, 'supported');
   assert.deepEqual(differential.timings, ['push', 'pull']);
-  assert.match(differential.note, /レビューが1件のときだけ差分解析/);
-  assert.match(differential.cardNote, /Push時の差分解析/);
+  assert.match(differential.note, /オープンなPRが1件の場合/);
+  assert.match(differential.note, /差分モードを有効にすると/);
 
   const transfer = getCriteria(questions, { transfer: ['none'] });
   const restriction = matchCandidate(candidate, transfer, ultimate.routes).checks[0];
-  assert.equal(restriction.status, 'conditional');
-  assert.match(restriction.note, /コードや解析結果を外部に送る連携を使わない/);
+  assert.equal(restriction.status, 'supported');
+  assert.match(restriction.note, /自社管理のGitLabに保存/);
 });
 
 test('counts both GitLab Ultimate analyzers for language coverage and limits diffs to Advanced SAST', () => {
@@ -315,6 +559,12 @@ test('counts both GitLab Ultimate analyzers for language coverage and limits dif
   assert.equal(matchCandidate(standard, run(['Rust'], 'full'), free.routes).group, 'mismatch');
   assert.equal(matchCandidate(combined, run(['Apex', 'Rust'], 'full')).group, 'matches');
   assert.equal(matchCandidate(combined, run(['PHP'], 'diff')).group, 'matches');
+  const rustDiff = matchCandidate(combined, run(['Rust'], 'diff'));
+  assert.equal(rustDiff.group, 'mismatch');
+  assert.match(
+    rustDiff.checks.find(({ question }) => question === 'scope').note,
+    /Rustはこのスキャン範囲の対象外/,
+  );
   const mixedDiff = matchCandidate(combined, run(['Apex', 'PHP'], 'diff'));
   assert.equal(mixedDiff.group, 'mismatch');
   assert.match(
@@ -466,13 +716,32 @@ test('checks the VS Code transfer policy separately when both editor and CI scan
   assert.equal(matchCandidate(candidate, criteria, [localEditor]).group, 'matches');
 });
 
+test('limits Checkmarx realtime editor scanning to the languages supported by Developer Assist', () => {
+  const [{ routes }] = getMatchingConfigurations('checkmarx/one-sast');
+  const { languages, integrations } = tools.get('checkmarx').offerings[0];
+  const checkmarx = { ...candidate, coverage: { languages, integrations } };
+  const questions = matchingQuestions(languages);
+  const matches = (language, trigger) =>
+    matchCandidate(checkmarx, getCriteria(questions, { language: [language], trigger }), routes);
+
+  assert.equal(matches('Python', [editorChoice.id, 'push-or-pull']).group, 'matches');
+  assert.equal(matches('PHP', ['push-or-pull']).group, 'matches');
+  const php = matches('PHP', [editorChoice.id]);
+  assert.equal(php.group, 'mismatch');
+  const { scans } = getConfigurationDetails(checkmarx, php.route, ['PHP']);
+  assert.equal(scans[0].status, 'unsupported');
+  assert.match(scans[0].note, /PHPはIDEでのリアルタイム解析の対象外/);
+});
+
 test('uses the editor-only route for the editor timing and leaves it out of CI-only matching', () => {
   const questions = matchingQuestions([]);
-  const [{ routes: sonarqube }] = getMatchingConfigurations('sonarqube/community-build');
+  const [{ routes }] = getMatchingConfigurations('snyk/snyk-code');
+  const editorRoute = routes.find(({ editorOnly }) => editorOnly);
+  assert.ok(editorRoute);
   const editorCriteria = getCriteria(questions, { trigger: ['vscode-live'] });
-  const editorMatch = matchCandidate(candidate, editorCriteria, sonarqube);
+  const editorMatch = matchCandidate(candidate, editorCriteria, routes);
   assert.equal(editorMatch.group, 'matches');
-  assert.match(editorMatch.route.method, /VS Code/);
+  assert.equal(editorMatch.route, editorRoute);
   assert.equal(
     editorMatch.alternatives.some(({ route }) => route.editorOnly),
     false,
@@ -481,9 +750,10 @@ test('uses the editor-only route for the editor timing and leaves it out of CI-o
   const ciCriteria = getCriteria(questions, {
     trigger: ['push-or-pull'],
   });
-  const ciMatch = matchCandidate(candidate, ciCriteria, sonarqube);
+  const ciMatch = matchCandidate(candidate, ciCriteria, routes);
   assert.equal(ciMatch.group, 'matches');
-  assert.equal(ciMatch.route.editorOnly, undefined);
-  assert.deepEqual(ciMatch.checks[0].timings, ['push']);
+  assert.notEqual(ciMatch.route, editorRoute);
+  assert.ok(ciMatch.checks[0].timings.includes('push'));
+  assert.ok(ciMatch.alternatives.every(({ route }) => route !== editorRoute));
   assert.ok(ciMatch.alternatives.some(({ route }) => route.integration === 'jenkins'));
 });

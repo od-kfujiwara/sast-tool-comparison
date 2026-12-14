@@ -1,4 +1,0 @@
-{
-  // Semgrep is installed via Python, not npm.
-  "ignoreBinaries": ["semgrep"],
-}

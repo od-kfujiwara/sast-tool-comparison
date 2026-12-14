@@ -1,21 +1,21 @@
 name: 'Semgrep'
 vendor: 'Semgrep'
 logo: 'semgrep'
-summary: 'ソースをパターンやデータフローから検査します。ローカルのCommunity Editionと、Proエンジンを使えるSemgrep Codeを掲載します。'
-verifiedOn: '2026-12-08'
+summary: 'Community Editionと、Semgrep AppSec PlatformのSemgrep Codeを掲載します。'
+verifiedOn: '2026-12-14'
 sources:
   ce:
-    title: 'Community Editionの仕様'
-    url: 'https://semgrep.dev/products/community-edition'
+    title: 'Community Editionの機能'
+    url: 'https://semgrep.dev/products/community-edition/'
   ce-lang:
     title: 'Community Editionの対応言語'
     url: 'https://docs.semgrep.dev/semgrep-ce-languages'
   languages:
-    title: 'Semgrep Codeの対応言語'
+    title: 'Semgrep Codeの対応言語と解析範囲'
     url: 'https://docs.semgrep.dev/supported-languages'
   engines:
-    title: 'ProとCommunity Editionの違い'
-    url: 'https://semgrep.dev/products/semgrep-vs-ce'
+    title: 'Semgrep CodeとCommunity Editionの違い'
+    url: 'https://semgrep.dev/products/semgrep-vs-ce/'
   platform:
     title: 'Semgrep AppSec Platform'
     url: 'https://semgrep.dev/products/semgrep-appsec-platform/'
@@ -23,11 +23,38 @@ sources:
     title: 'Semgrep CLIの設定と出力'
     url: 'https://docs.semgrep.dev/cli-reference'
   price:
-    title: 'Semgrepの公開価格'
+    title: 'Semgrepの料金・プラン比較'
     url: 'https://semgrep.dev/pricing/'
   ci:
-    title: 'CIの設定例'
+    title: 'CI/CDの設定とスキャン方式'
     url: 'https://docs.semgrep.dev/semgrep-ci/sample-ci-configs'
+  integrations:
+    title: 'CI/CD・IDE連携'
+    url: 'https://semgrep.dev/products/integrations/'
+  vscode:
+    title: 'VS Code拡張のスキャン方法'
+    url: 'https://marketplace.visualstudio.com/items?itemName=Semgrep.semgrep'
+  managed:
+    title: 'Managed Scansの実行方式とデータの扱い'
+    url: 'https://semgrep.dev/blog/2024/rapidly-deploy-code-scans-with-semgrep-managed-scanning/'
+  managed-ga:
+    title: 'Managed Scansの提供状況'
+    url: 'https://semgrep.dev/products/product-updates/semgrep-managed-scans-is-now-generally-available/'
+  managed-docs:
+    title: 'Managed Scansの実行契機と再スキャン'
+    url: 'https://docs.semgrep.dev/deployment/managed-scanning/overview'
+  rules:
+    title: 'Semgrepルールの作成方法'
+    url: 'https://docs.semgrep.dev/writing-rules/overview'
+  customer-success:
+    title: 'Semgrepのサポート窓口と言語'
+    url: 'https://semgrep.dev/resources/customer-success/'
+  terms:
+    title: 'Community Editionの利用規約とサポート'
+    url: 'https://semgrep.dev/legal/terms/'
+  dashboard:
+    title: 'Semgrep AppSec Platformの検出結果管理'
+    url: 'https://semgrep.dev/blog/2024/new-insight-into-backlogs-developer-engagement-and-security-posture/'
 offerings:
   - id: 'community-edition'
     name: 'Community Edition'
@@ -68,60 +95,43 @@ offerings:
         'XML',
         'YAML',
       ]
-    languageNotes:
-      text: '公式CE対応表に掲載されたコミュニティ対応・実験的な言語です。言語ごとに利用可能なルールの範囲が異なります。'
-      sources: ['ce-lang']
+    languageSource: ce-lang
     integrations:
       cli:
         coverage: supported
-        text: Community EditionのCLIでスキャンします。
-        sources:
-          - ce
-          - ce-lang
-          - cli
+        sources: [ce, cli]
       actions:
         coverage: supported
-        text: ランナー上でCommunity EditionのCLIを実行します。
-        sources:
-          - ce
-          - ci
-          - ce-lang
+        sources: [ce, ci]
       gitlab:
         coverage: supported
-        text: GitLab CI/CDからCommunity EditionのCLIを実行します。
-        sources:
-          - ce
-          - ci
-          - ce-lang
+        sources: [ce, ci]
     pricing:
-      - models:
-          - free-private
-        label: 無料
-        text: ソースの公開範囲を問わず利用できるOSSエンジンです。CIの実行環境と運用コストは別途見込みます。
-        sources:
-          - ce
+      - plan: Community Edition
+        models: [free-private]
+        label: 無料（OSS）
+        text: ソースコードを自分の環境で解析するオープンソース版です。
+        sources: [ce, terms]
     facts:
       analysis:
-        text: 'コミュニティルールと独自ルールを実行できます。関数内のデータフロー解析が中心です。'
-        sources: ['ce', 'ce-lang', 'engines']
+        text: コミュニティルールや独自ルールを実行できます。解析の深さやルールの保守状況は言語ごとに異なります。
+        sources: [ce, ce-lang, engines]
       delivery:
-        text: インストール型の解析エンジン。
-        sources: ['ce']
+        text: Semgrep CLIをローカルPCや自社管理のCIランナーで実行します。
+        sources: [ce, cli, ci]
       workflow:
-        text: 'CLIでローカルやCIで実行します。結果はターミナル、JSON、SARIFなどに出力できます。'
-        sources: ['ce', 'cli', 'ci']
+        text: CLIやCIでスキャンし、結果をターミナル、JSON、SARIFなどに出力できます。
+        sources: [cli, ci]
       customization:
-        text: 'ルールを独自に記述できます。未知の拡張子には、CLIでファイルを直接指定する場合のオプションがあります。'
-        sources: ['ce', 'cli']
+        text: 独自ルールを追加できます。未知の拡張子はCLIでファイルを直接指定し、言語を指定して解析します。
+        sources: [cli, rules]
       operations:
-        text: 'CLIの出力を活用します。製品サポートの条件は商用プラン側で確認します。'
-        sources: ['ce', 'price']
+        text: Community Editionはコミュニティとドキュメントで利用方法を確認します。
+        sources: [ce, terms]
       eligibility:
-        summary: Community Editionの解析エンジンをローカル実行
-        text: Community Editionの解析エンジンが対象です。クラウド管理付きのFree EditionはSemgrep Codeの利用条件に掲載しています。
-        sources:
-          - ce
-          - price
+        summary: オープンソース版
+        text: Community EditionのCLIをローカルまたは自社管理のCIランナーで実行する構成が対象です。
+        sources: [ce, terms]
     languageRules:
       - languages:
           - Bash
@@ -143,7 +153,7 @@ offerings:
           - XML
           - YAML
         status: conditional
-        note: 実験的な対応言語。対応するルールと解析範囲を確認します。
+        note: 実験的な対応です。利用できるルールと解析範囲を確認してください。
       - languages:
           - C#
           - Dart
@@ -162,44 +172,185 @@ offerings:
           - Terraform
           - TypeScript
         status: conditional
-        note: コミュニティ対応。ルールの適用範囲を確認します。
+        note: コミュニティ対応です。言語ごとのルール適用範囲を確認してください。
     capabilities:
       fullScan:
         status: supported
-        text: 指定したディレクトリのソースをCLIでスキャンできます。
-        sources:
-          - ce
-          - cli
+        text: CLIで指定したディレクトリやファイルをスキャンできます。
+        sources: [ce, cli]
       prScan:
         status: conditional
-        text: CIで差分スキャンや結果のアップロードを構成できます。
-        sources:
-          - ci
-          - cli
+        text: CIでPRの変更をスキャンできます。比較元コミットなどの設定が必要です。
+        sources: [ci, cli]
       crossFile:
         status: unsupported
-        text: Community Editionのデータフロー解析は主に単一関数内です。
-        sources:
-          - ce-lang
-          - engines
+        text: Community EditionではPro Engineのファイル間データフロー解析を利用できません。
+        sources: [engines]
       customExtensions:
         status: conditional
-        text: CLIでは未知の拡張子のファイルを直接指定できます。ディレクトリから自動で発見されるファイルには適用されません。
-        cardNote: 独自拡張子のファイルはCLIで直接指定
-        sources:
-          - cli
+        text: CLIで未知の拡張子のファイルを直接指定し、言語を明示すれば解析できます。ディレクトリ走査では自動検出されません。
+        cardNote: ファイルを直接指定して言語を明示
+        sources: [cli]
       customRules:
         status: supported
-        text: 独自のパターンルールを記述できます。
-        sources:
-          - ce
-          - cli
+        text: YAML形式の独自ルールを作成して実行できます。
+        sources: [rules, ce]
       findingManagement:
         status: conditional
-        text: CLI、JSON、SARIFに出力できます。継続管理には別途ツールや基盤が必要です。
-        sources:
-          - ce
-          - cli
+        text: CLIからテキスト、JSON、SARIF形式で出力できます。継続管理用のダッシュボードは含まれません。
+        sources: [cli, ce]
+    diagnosis:
+      - edition: Community Edition
+        pricingPlans: [Community Edition]
+        pricingCards: true
+        japaneseSupport:
+          note: ベンダーの日本語サポートはありません。コミュニティとドキュメントを利用できます。
+          sources: [terms, customer-success]
+        serviceFindings:
+          note: CLIのターミナル出力、JSON、SARIFで確認できます。SemgrepのWebダッシュボードには登録されません。
+          sources: [cli, ce]
+        executionMethods:
+          - label: ① ローカルPCのSemgrep CLI
+            note: Community Editionをインストールし、ローカルでルールを実行します。ファイルを外部サービスに送らずに解析できます。
+            sources: [ce, cli]
+          - label: ② GitHub ActionsなどのCIランナー
+            note: 自社管理ランナーでCommunity Editionを実行し、結果をジョブログやSARIFに出力できます。
+            sources: [ci, cli]
+        routes:
+          - delivery: standalone
+            method: Semgrep CLI
+            transfer: none
+            findingsDestination: 実行環境に出力
+            evidence:
+              status: supported
+              note: Semgrep CLIをローカルPCやサーバー上で実行します。
+              source: https://semgrep.dev/products/community-edition/
+            transferCondition:
+              status: conditional
+              note: 利用状況データを送信したくない場合は、CLIのメトリクス送信を無効にしてください。
+              source: https://github.com/semgrep/semgrep/blob/develop/metrics.md
+              cardNote: メトリクス送信を無効化
+            editor:
+              transfer: none
+              evidence:
+                status: supported
+                note: VS Code拡張はファイルを開いたときや保存したときにローカル解析を実行できます。
+                source: https://marketplace.visualstudio.com/items?itemName=Semgrep.semgrep
+            customization:
+              customExtensions:
+                status: conditional
+                note: 未知の拡張子のファイルをコマンドに直接指定し、解析言語を明示してください。フォルダーからの自動検出には適用されません。
+                source: https://docs.semgrep.dev/cli-reference
+            scans:
+              manual:
+                event:
+                  status: supported
+                  note: CLIを実行してスキャンを開始できます。
+                  source: https://docs.semgrep.dev/cli-reference
+                scopes:
+                  full:
+                    status: supported
+                    note: 指定したディレクトリ全体を解析します。
+                    source: fullScan
+            features:
+              pr-report:
+                status: unsupported
+                note: CLI単体でPRコメントを投稿する機能はありません。
+                source: https://semgrep.dev/products/community-edition/
+              repo-dashboard:
+                status: unsupported
+                note: Community EditionにWebダッシュボードはありません。
+                source: https://semgrep.dev/products/community-edition/
+              org-dashboard:
+                status: unsupported
+                note: Community Editionに組織横断ダッシュボードはありません。
+                source: https://semgrep.dev/products/community-edition/
+              org-scan:
+                status: unsupported
+                note: CLIは指定された対象を解析します。複数リポジトリの実行管理は別途構成してください。
+                source: https://docs.semgrep.dev/cli-reference
+          - delivery: standalone
+            integration: actions-runner
+            method: GitHub Actions · CIランナー
+            transfer: none
+            findingsDestination: CIジョブに出力
+            evidence:
+              status: supported
+              note: GitHub ActionsのCIランナーでCommunity Editionを実行できます。
+              source: https://docs.semgrep.dev/semgrep-ci/sample-ci-configs
+            transferCondition:
+              status: conditional
+              note: 利用状況データを送信したくない場合は、CLIのメトリクス送信を無効にしてください。
+              source: https://github.com/semgrep/semgrep/blob/develop/metrics.md
+              cardNote: メトリクス送信を無効化
+            scans:
+              push:
+                event:
+                  status: supported
+                  note: ワークフローの起動条件にPushを設定できます。
+                  source: https://docs.semgrep.dev/semgrep-ci/sample-ci-configs
+                scopes:
+                  full:
+                    status: supported
+                    note: CIジョブからリポジトリ全体をスキャンできます。
+                    source: fullScan
+              pull:
+                event:
+                  status: supported
+                  note: PRイベントを起動条件に設定できます。
+                  source: https://docs.semgrep.dev/semgrep-ci/sample-ci-configs
+                scopes:
+                  full:
+                    status: supported
+                    note: CIジョブからリポジトリ全体をスキャンできます。
+                    source: fullScan
+                  diff:
+                    status: conditional
+                    note: 比較元コミットを取得し、CLIのベースラインとして指定してください。
+                    source: https://docs.semgrep.dev/cli-reference
+                    cardNote: 比較元コミットの設定が必要
+              schedule:
+                event:
+                  status: supported
+                  note: GitHub Actionsのスケジュール実行を設定できます。
+                  source: https://docs.semgrep.dev/semgrep-ci/sample-ci-configs
+                scopes:
+                  full:
+                    status: supported
+                    note: CIジョブからリポジトリ全体をスキャンできます。
+                    source: fullScan
+              manual:
+                event:
+                  status: supported
+                  note: GitHub Actionsのワークフローを手動で起動できます。
+                  source: https://docs.semgrep.dev/semgrep-ci/sample-ci-configs
+                scopes:
+                  full:
+                    status: supported
+                    note: CIジョブからリポジトリ全体をスキャンできます。
+                    source: fullScan
+            features:
+              pr-report:
+                status: unsupported
+                note: CLI単体でPRコメントを投稿する機能はありません。
+                source: https://semgrep.dev/products/community-edition/
+              repo-dashboard:
+                status: unsupported
+                note: Community EditionにWebダッシュボードはありません。
+                source: https://semgrep.dev/products/community-edition/
+              org-dashboard:
+                status: unsupported
+                note: Community Editionに組織横断ダッシュボードはありません。
+                source: https://semgrep.dev/products/community-edition/
+              org-scan:
+                status: unsupported
+                note: 複数リポジトリを順にスキャンするには、対象列挙とジョブ管理を別途構成してください。
+                source: https://docs.semgrep.dev/cli-reference
+            customization:
+              customExtensions:
+                status: conditional
+                note: 未知の拡張子のファイルをコマンドに直接指定し、解析言語を明示してください。フォルダーからの自動検出には適用されません。
+                source: https://docs.semgrep.dev/cli-reference
   - id: 'semgrep-code'
     name: 'Semgrep Code'
     languages:
@@ -243,84 +394,58 @@ offerings:
         'XML',
         'YAML',
       ]
-    languageNotes:
-      text: 'GA・ベータ・実験的な言語を含みます。ファイル間解析の可否は言語別です。公式表ではPythonはファイル間、PHPは関数間のデータフロー解析が記載されています。'
-      sources: ['languages']
+    languageSource: languages
     integrations:
       github:
-        coverage: unverified
-        text: GitHubへの接続やマネージドスキャンはプランとスキャン設定を確認します。
-        sources:
-          - price
-          - languages
-          - ci
+        coverage: supported
+        sources: [managed, price]
       actions:
         coverage: supported
-        text: GitHub ActionsのランナーでSemgrep Codeを実行できます。
-        sources:
-          - ci
-          - languages
-          - cli
+        sources: [ci, price]
       gitlab:
         coverage: supported
-        text: GitLab CI/CDでSemgrep Codeを実行できます。
-        sources:
-          - ci
-          - languages
-          - cli
+        sources: [ci, integrations]
       cli:
         coverage: supported
-        text: CLIから対象コードをスキャンします。Proエンジンとルールへのアクセスには利用条件があります。
-        sources:
-          - cli
-          - engines
-          - languages
+        sources: [cli, engines]
     pricing:
-      - models:
-          - free-private
-        plan: Free Edition
+      - plan: Free Edition
+        models: [free-private]
         label: 無料
-        text: クラウド管理付きで最大10リポジトリ、10人まで利用できます。スキャン対象とAIクレジットに上限があります。
-        sources:
-          - price
-      - models:
-          - published
-        plan: Teams
-        label: $30〜 / コントリビューター / 月
-        text: Code機能の公開単価です。Supply ChainやSecretsは別の機能です。
-        sources:
-          - price
-      - models:
-          - quote
-        plan: Enterprise
+        text: Code (SAST)を含みます。privateリポジトリは最大10件、contributorsは最大10人です。publicリポジトリは無制限です。
+        sources: [price]
+      - plan: Teams
+        models: [published]
+        label: '$30 / contributor / 月'
+        text: Code (SAST)の公開価格です。privateリポジトリは最大500件で、publicリポジトリは無制限です。
+        sources: [price]
+      - plan: Enterprise
+        models: [quote]
         label: 要見積もり
-        text: 契約する機能やサポートの条件に応じた個別料金です。
-        sources:
-          - price
+        text: privateリポジトリ数に上限はありません。利用者数、契約機能、専用インフラなどの条件は個別見積もりです。
+        sources: [price]
     facts:
       analysis:
-        text: 'Proルールと高度なデータフロー解析を利用できます。対応範囲は言語ごとに異なります。'
-        sources: ['languages', 'engines']
+        text: Pro EngineとProルールを利用できます。ファイル間解析に対応し、言語ごとに解析機能が異なります。
+        sources: [languages, engines, price]
       delivery:
-        text: SaaS（Semgrep AppSec Platform）。解析は利用者のCI環境またはSemgrepの管理基盤で実行できます。
-        sources: ['platform', 'price']
+        text: SaaS（Semgrep AppSec Platform）。ローカルやCIでの実行と、Semgrep管理インフラでのManaged Scansを選べます。
+        sources: [platform, price, managed]
       workflow:
-        text: 'リポジトリに接続する方法やCLIを使うCI構成があります。'
-        sources: ['price', 'ci', 'cli']
+        text: CLI、CI/CD連携、GitHubリポジトリ連携、IDE拡張からスキャンできます。プランにより利用上限と連携方式が異なります。
+        sources: [cli, ci, managed, integrations, price]
       customization:
-        text: '独自ルールを使えます。独自拡張子は実際に採用するスキャン経路で取り込みを確認します。'
-        sources: ['ce', 'cli']
+        text: 独自ルールを追加できます。非公開ルールをSemgrep Registryで共有する機能はTeamsとEnterpriseに含まれます。
+        sources: [rules, price]
       operations:
-        text: 'クラウドのダッシュボードで結果を管理できます。専任の支援などの条件は契約によります。'
-        sources: ['engines', 'price']
+        text: Semgrep AppSec Platformで結果を管理できます。有償プランの公式サポート共通言語は英語です。
+        sources: [dashboard, customer-success]
       eligibility:
         summary: Free Edition / Teams / Enterprise
-        text: Semgrep Codeが対象です。Free Edition、Teams、Enterpriseでリポジトリ数、連携、AIクレジット、サポートの条件が異なります。
-        sources:
-          - price
+        text: Semgrep Codeの各契約プランが対象です。privateリポジトリ数、CI/CD連携、SCM接続、サポート条件が異なります。
+        sources: [price]
     languageRules:
-      - languages:
-          - Apex
+      - languages: [Apex]
         status: conditional
         note: ベータとして掲載されています。
       - languages:
@@ -344,40 +469,573 @@ offerings:
           - XML
           - YAML
         status: conditional
-        note: 実験的対応。ルールと解析範囲を確認します。
+        note: 実験的対応です。ルールと解析範囲を確認してください。
     capabilities:
       fullScan:
         status: supported
-        text: 対象リポジトリをCIやCLIで全体スキャンできます。
-        sources:
-          - cli
-          - ci
+        text: CLI、CI/CD、Managed Scansでリポジトリ全体をスキャンできます。
+        sources: [cli, managed]
       prScan:
-        status: conditional
-        text: PR・MRでスキャンを実行し、設定に応じて検出結果を通知できます。
-        sources:
-          - ci
-          - engines
+        status: supported
+        text: CI/CDやManaged ScansでPRの差分をスキャンできます。
+        sources: [ci, managed]
       crossFile:
-        status: conditional
-        text: 言語により異なります。Pythonはファイル間、PHPは関数間のデータフロー解析が公式表に掲載されています。
-        sources:
-          - languages
+        status: supported
+        text: Pro Engineのファイル間解析に対応します。解析範囲は言語ごとに異なります。
+        sources: [languages, price]
       customExtensions:
         status: conditional
-        text: CLIにファイルを直接渡す場合は未知の拡張子向けの設定があります。マネージドスキャンは別途確認します。
-        cardNote: 独自拡張子のファイルはCLIで直接指定
-        sources:
-          - cli
+        text: CLIで未知の拡張子のファイルを直接指定し、言語を明示すれば解析できます。フォルダーの自動走査やManaged Scansの対応範囲は異なります。
+        cardNote: CLIで対象ファイルと言語を明示
+        sources: [cli]
       customRules:
         status: supported
-        text: 利用する言語・エンジンに応じて独自ルールを作成できます。
-        sources:
-          - cli
-          - engines
+        text: YAML形式の独自ルールを作成できます。非公開ルールのRegistry共有はTeamsまたはEnterpriseが必要です。
+        sources: [rules, price]
       findingManagement:
         status: supported
-        text: クラウドのダッシュボードで検出結果を管理できます。
-        sources:
-          - engines
-          - price
+        text: Semgrep AppSec Platformで検出結果を管理できます。
+        sources: [dashboard, price]
+    diagnosis:
+      - id: semgrep-code-free
+        edition: Free Edition
+        pricingPlans: [Free Edition]
+        pricingCards: true
+        contract: https://semgrep.dev/pricing/
+        japaneseSupport:
+          note: コミュニティサポートです。有償プランの公式サポート共通言語は英語です。
+          sources: [price, customer-success]
+        serviceFindings:
+          note: Semgrep AppSec Platformのダッシュボードで確認できます。PR時はGitHubのPRコメントにも表示できます。
+          sources: [dashboard, ci, managed]
+        executionMethods:
+          - label: ① Semgrep CLI・CI/CD
+            note: ローカルPCやCIランナーで解析します。Free Editionでは標準のCI/CD連携にSemgrepのインフラを利用でき、privateリポジトリは最大10件です。
+            sources: [price, ci, cli]
+          - label: ② Semgrep Managed Scans
+            note: GitHubリポジトリを連携し、Semgrepのインフラで週次の全体スキャンとPR差分スキャンを実行します。privateリポジトリは最大10件です。
+            sources: [managed-docs, price]
+          - label: ③ IDE拡張
+            note: VS Code拡張でファイルを開いたときや保存したときにローカル解析できます。Semgrep CloudにサインインするとSemgrep CodeとProルールを利用できます。
+            sources: [vscode, price]
+        routes:
+          - delivery: standalone
+            method: Semgrep CLI（ローカル実行）
+            transfer: none
+            findingsDestination: 実行環境に出力
+            evidence:
+              status: conditional
+              note: CLIでローカル解析できます。Platformに結果を登録しない場合は、クラウド連携とメトリクス送信を無効にしてください。
+              source: https://docs.semgrep.dev/cli-reference
+              cardNote: クラウド連携とメトリクス送信を無効化
+            transferCondition:
+              status: conditional
+              note: Semgrep Codeのクラウド機能やメトリクス送信を使わない設定が必要です。
+              source: https://github.com/semgrep/semgrep/blob/develop/metrics.md
+              cardNote: クラウド機能とメトリクス送信を無効化
+            editor:
+              transfer: none
+              evidence:
+                status: supported
+                note: VS Code拡張はファイルを開いたときや保存したときにローカル解析を実行できます。
+                source: https://marketplace.visualstudio.com/items?itemName=Semgrep.semgrep
+            scans: &semgrep-code-local-scans
+              manual:
+                event:
+                  status: supported
+                  note: CLIから手動でスキャンできます。
+                  source: https://docs.semgrep.dev/cli-reference
+                scopes:
+                  full:
+                    status: supported
+                    note: 指定したディレクトリ全体を解析します。
+                    source: fullScan
+            features:
+              pr-report:
+                status: unsupported
+                note: ローカルCLI単体ではPRコメントを投稿しません。
+                source: https://semgrep.dev/products/community-edition/
+              repo-dashboard:
+                status: unsupported
+                note: 結果をSemgrep AppSec Platformに送らない構成ではダッシュボードに表示されません。
+                source: https://semgrep.dev/blog/2024/new-insight-into-backlogs-developer-engagement-and-security-posture/
+              org-dashboard:
+                status: unsupported
+                note: Platformに結果を送らない構成では組織ダッシュボードに表示されません。
+                source: https://semgrep.dev/blog/2024/new-insight-into-backlogs-developer-engagement-and-security-posture/
+              org-scan:
+                status: unsupported
+                note: CLIは指定された対象を解析します。複数リポジトリの列挙と実行管理は別途構成してください。
+                source: https://docs.semgrep.dev/cli-reference
+            customization:
+              customExtensions:
+                status: conditional
+                note: 未知の拡張子のファイルをコマンドに直接指定し、解析言語を明示してください。フォルダーからの自動検出には適用されません。
+                source: https://docs.semgrep.dev/cli-reference
+          - delivery: hybrid
+            integration: actions-runner
+            method: GitHub ActionsなどのCIランナー
+            transfer: findings
+            findingsDestination: Semgrep AppSec Platformで管理
+            evidence:
+              status: supported
+              note: CIランナー上で解析し、結果をSemgrep AppSec Platformに連携できます。
+              source: https://docs.semgrep.dev/semgrep-ci/sample-ci-configs
+            transferNote: ソースコードはCI環境に残り、検出結果とスキャン情報がSemgrepに送信されます。
+            editor:
+              transfer: none
+              evidence:
+                status: supported
+                note: VS Code拡張はファイルを開いたときや保存したときにローカル解析を実行できます。
+                source: https://marketplace.visualstudio.com/items?itemName=Semgrep.semgrep
+            scans: &semgrep-code-ci-scans
+              push:
+                event:
+                  status: supported
+                  note: CIワークフローをPush時に起動できます。
+                  source: https://docs.semgrep.dev/semgrep-ci/sample-ci-configs
+                scopes:
+                  full:
+                    status: supported
+                    note: リポジトリ全体を解析できます。
+                    source: fullScan
+              pull:
+                event:
+                  status: supported
+                  note: CIワークフローをPR時に起動できます。
+                  source: https://docs.semgrep.dev/semgrep-ci/sample-ci-configs
+                scopes:
+                  full:
+                    status: conditional
+                    note: PRパイプラインの差分解析を無効にすると全体スキャンになります。
+                    source: https://docs.semgrep.dev/semgrep-ci/sample-ci-configs
+                  diff:
+                    status: supported
+                    note: Semgrep CIでPRの変更を差分解析できます。
+                    source: https://docs.semgrep.dev/semgrep-ci/sample-ci-configs
+              schedule:
+                event:
+                  status: supported
+                  note: CIワークフローを定期実行できます。
+                  source: https://docs.semgrep.dev/semgrep-ci/sample-ci-configs
+                scopes:
+                  full:
+                    status: supported
+                    note: リポジトリ全体を解析できます。
+                    source: fullScan
+              manual:
+                event:
+                  status: supported
+                  note: CIワークフローを手動で起動できます。
+                  source: https://docs.semgrep.dev/semgrep-ci/sample-ci-configs
+                scopes:
+                  full:
+                    status: supported
+                    note: リポジトリ全体を解析できます。
+                    source: fullScan
+            features:
+              pr-report:
+                status: supported
+                note: 設定によりGitHubのPRに検出結果をコメント表示できます。
+                source: https://docs.semgrep.dev/semgrep-ci/sample-ci-configs
+              repo-dashboard:
+                status: supported
+                note: Semgrep AppSec Platformのダッシュボードで結果を管理できます。
+                source: https://semgrep.dev/blog/2024/new-insight-into-backlogs-developer-engagement-and-security-posture/
+              org-dashboard:
+                status: supported
+                note: Semgrep AppSec Platformで複数プロジェクトの結果を確認できます。
+                source: https://semgrep.dev/blog/2024/new-insight-into-backlogs-developer-engagement-and-security-posture/
+              org-scan:
+                status: conditional
+                note: CIジョブを対象リポジトリごとに設定する必要があります。Free Editionはprivateリポジトリ最大10件です。
+                source: https://semgrep.dev/pricing/
+            customization:
+              customExtensions:
+                status: conditional
+                note: CLIで未知の拡張子のファイルを直接指定し、解析言語を明示してください。フォルダーからの自動検出には適用されません。
+                source: https://docs.semgrep.dev/cli-reference
+          - delivery: saas
+            integration: github-app
+            method: Semgrep Managed Scans
+            transfer: code
+            findingsDestination: Semgrep AppSec Platformで管理
+            evidence:
+              status: supported
+              note: GitHubリポジトリを連携し、Semgrepのインフラでコードを解析します。Free Editionはprivateリポジトリ最大10件です。
+              source: https://semgrep.dev/blog/2024/rapidly-deploy-code-scans-with-semgrep-managed-scanning/
+            transferNote: スキャン時にコードの一時コピーを作成し、完了後に削除します。
+            editor:
+              transfer: none
+              evidence:
+                status: supported
+                note: VS Code拡張はファイルを開いたときや保存したときにローカル解析を実行できます。
+                source: https://marketplace.visualstudio.com/items?itemName=Semgrep.semgrep
+            scans: &semgrep-code-managed-scans
+              push:
+                event:
+                  status: conditional
+                  note: PRブランチへの追加Pushで差分スキャンが実行されます。PRを伴わないPushだけでは起動しません。
+                  source: https://docs.semgrep.dev/deployment/managed-scanning/overview
+                scopes:
+                  full:
+                    status: unsupported
+                    note: Push時の全体スキャンには対応していません。全体スキャンは週次です。
+                    source: https://docs.semgrep.dev/deployment/managed-scanning/overview
+                  diff:
+                    status: conditional
+                    note: オープン中のPRブランチへの追加Pushで差分スキャンが実行されます。
+                    source: https://docs.semgrep.dev/deployment/managed-scanning/overview
+              pull:
+                event:
+                  status: supported
+                  note: PRごとに差分スキャンを実行できます。
+                  source: https://docs.semgrep.dev/deployment/managed-scanning/overview
+                scopes:
+                  full:
+                    status: unsupported
+                    note: PR時は差分スキャンが実行され、全体スキャンは週次です。
+                    source: https://docs.semgrep.dev/deployment/managed-scanning/overview
+                  diff:
+                    status: supported
+                    note: PRの変更を差分解析します。
+                    source: https://docs.semgrep.dev/deployment/managed-scanning/overview
+              schedule:
+                event:
+                  status: supported
+                  note: 週次の全体スキャンが実行されます。
+                  source: https://docs.semgrep.dev/deployment/managed-scanning/overview
+                scopes:
+                  full:
+                    status: supported
+                    note: リポジトリ全体を週次スキャンします。
+                    source: https://docs.semgrep.dev/deployment/managed-scanning/overview
+                  diff:
+                    status: unsupported
+                    note: 定期スキャンは全体スキャンです。差分スキャンはPR時に実行されます。
+                    source: https://docs.semgrep.dev/deployment/managed-scanning/overview
+              manual:
+                event:
+                  status: supported
+                  note: Semgrep AppSec PlatformのProjectsページから全体スキャンを再実行できます。差分スキャンの手動再実行はできません。
+                  source: https://docs.semgrep.dev/deployment/managed-scanning/overview
+                scopes:
+                  full:
+                    status: supported
+                    note: 選択したプロジェクトの全体スキャンを再実行できます。
+                    source: https://docs.semgrep.dev/deployment/managed-scanning/overview
+                  diff:
+                    status: unsupported
+                    note: 差分スキャンはPR/MRに対して自動実行し、手動では再実行できません。
+                    source: https://docs.semgrep.dev/deployment/managed-scanning/overview
+            features:
+              pr-report:
+                status: supported
+                note: 設定によりGitHubのPRに検出結果をコメント表示できます。
+                source: https://semgrep.dev/blog/2024/rapidly-deploy-code-scans-with-semgrep-managed-scanning/
+              repo-dashboard:
+                status: supported
+                note: Semgrep AppSec Platformのダッシュボードで結果を管理できます。
+                source: https://semgrep.dev/blog/2024/new-insight-into-backlogs-developer-engagement-and-security-posture/
+              org-dashboard:
+                status: supported
+                note: Semgrep AppSec Platformで複数プロジェクトの結果を確認できます。
+                source: https://semgrep.dev/blog/2024/new-insight-into-backlogs-developer-engagement-and-security-posture/
+              org-scan:
+                status: conditional
+                note: GitHub Appに対象リポジトリへのアクセスを許可します。Free Editionはprivateリポジトリ最大10件です。
+                source: https://semgrep.dev/blog/2024/rapidly-deploy-code-scans-with-semgrep-managed-scanning/
+            customization:
+              customExtensions:
+                status: unverified
+                note: Managed Scansは既存のsemgrep.yml設定を読み込まないと明記されています。未知の拡張子を言語へ割り当てる方法も公開資料に記載がなく、対応可否を判定できません。
+                source: https://docs.semgrep.dev/deployment/managed-scanning/overview
+      - id: semgrep-code-teams
+        edition: Teams
+        pricingPlans: [Teams]
+        pricingCards: true
+        contract: https://semgrep.dev/pricing/
+        japaneseSupport:
+          note: 公式サポートの共通言語は英語です。日本語対応は公開資料で確認できません。
+          sources: [customer-success]
+        serviceFindings:
+          note: Semgrep AppSec Platformのダッシュボードで確認できます。PR時はGitHubのPRコメントにも表示できます。
+          sources: [dashboard, ci, managed]
+        executionMethods:
+          - label: ① Semgrep CLI・CI/CD
+            note: ローカルPCやCIランナーで解析します。Teamsの標準CI/CD連携はSemgrepのインフラを利用し、privateリポジトリは最大500件です。
+            sources: [price, ci, cli]
+          - label: ② Semgrep Managed Scans
+            note: GitHubリポジトリを連携し、Semgrepのインフラで週次の全体スキャンとPR差分スキャンを実行します。privateリポジトリは最大500件です。
+            sources: [managed-docs, price]
+          - label: ③ IDE拡張
+            note: VS Code拡張でファイルを開いたときや保存したときにローカル解析できます。Semgrep CloudにサインインするとSemgrep CodeとProルールを利用できます。
+            sources: [vscode, price]
+        routes:
+          - delivery: standalone
+            method: Semgrep CLI（ローカル実行）
+            transfer: none
+            findingsDestination: 実行環境に出力
+            evidence:
+              status: conditional
+              note: CLIでローカル解析できます。Platformに結果を登録しない場合は、クラウド連携とメトリクス送信を無効にしてください。
+              source: https://docs.semgrep.dev/cli-reference
+              cardNote: クラウド連携とメトリクス送信を無効化
+            transferCondition:
+              status: conditional
+              note: Semgrep Codeのクラウド機能やメトリクス送信を使わない設定が必要です。
+              source: https://github.com/semgrep/semgrep/blob/develop/metrics.md
+              cardNote: クラウド機能とメトリクス送信を無効化
+            editor:
+              transfer: none
+              evidence:
+                status: supported
+                note: VS Code拡張はファイルを開いたときや保存したときにローカル解析を実行できます。
+                source: https://marketplace.visualstudio.com/items?itemName=Semgrep.semgrep
+            scans: *semgrep-code-local-scans
+            features:
+              pr-report:
+                status: unsupported
+                note: ローカルCLI単体ではPRコメントを投稿しません。
+                source: https://semgrep.dev/products/community-edition/
+              repo-dashboard:
+                status: unsupported
+                note: 結果をSemgrep AppSec Platformに送らない構成ではダッシュボードに表示されません。
+                source: https://semgrep.dev/blog/2024/new-insight-into-backlogs-developer-engagement-and-security-posture/
+              org-dashboard:
+                status: unsupported
+                note: Platformに結果を送らない構成では組織ダッシュボードに表示されません。
+                source: https://semgrep.dev/blog/2024/new-insight-into-backlogs-developer-engagement-and-security-posture/
+              org-scan:
+                status: unsupported
+                note: CLIは指定された対象を解析します。複数リポジトリの列挙と実行管理は別途構成してください。
+                source: https://docs.semgrep.dev/cli-reference
+            customization:
+              customExtensions:
+                status: conditional
+                note: 未知の拡張子のファイルをコマンドに直接指定し、解析言語を明示してください。フォルダーからの自動検出には適用されません。
+                source: https://docs.semgrep.dev/cli-reference
+          - delivery: hybrid
+            integration: actions-runner
+            method: GitHub ActionsなどのCIランナー
+            transfer: findings
+            findingsDestination: Semgrep AppSec Platformで管理
+            evidence:
+              status: supported
+              note: CIランナー上で解析し、結果をSemgrep AppSec Platformに連携できます。
+              source: https://docs.semgrep.dev/semgrep-ci/sample-ci-configs
+            transferNote: ソースコードはCI環境に残り、検出結果とスキャン情報がSemgrepに送信されます。
+            editor:
+              transfer: none
+              evidence:
+                status: supported
+                note: VS Code拡張はファイルを開いたときや保存したときにローカル解析を実行できます。
+                source: https://marketplace.visualstudio.com/items?itemName=Semgrep.semgrep
+            scans: *semgrep-code-ci-scans
+            features:
+              pr-report:
+                status: supported
+                note: 設定によりGitHubのPRに検出結果をコメント表示できます。
+                source: https://docs.semgrep.dev/semgrep-ci/sample-ci-configs
+              repo-dashboard:
+                status: supported
+                note: Semgrep AppSec Platformのダッシュボードで結果を管理できます。
+                source: https://semgrep.dev/blog/2024/new-insight-into-backlogs-developer-engagement-and-security-posture/
+              org-dashboard:
+                status: supported
+                note: Semgrep AppSec Platformで複数プロジェクトの結果を確認できます。
+                source: https://semgrep.dev/blog/2024/new-insight-into-backlogs-developer-engagement-and-security-posture/
+              org-scan:
+                status: conditional
+                note: CIジョブを対象リポジトリごとに設定する必要があります。Teamsはprivateリポジトリ最大500件です。
+                source: https://semgrep.dev/pricing/
+            customization:
+              customExtensions:
+                status: conditional
+                note: CLIで未知の拡張子のファイルを直接指定し、解析言語を明示してください。フォルダーからの自動検出には適用されません。
+                source: https://docs.semgrep.dev/cli-reference
+          - delivery: saas
+            integration: github-app
+            method: Semgrep Managed Scans
+            transfer: code
+            findingsDestination: Semgrep AppSec Platformで管理
+            evidence:
+              status: supported
+              note: GitHubリポジトリを連携し、Semgrepのインフラでコードを解析します。Teamsはprivateリポジトリ最大500件です。
+              source: https://semgrep.dev/blog/2024/rapidly-deploy-code-scans-with-semgrep-managed-scanning/
+            transferNote: スキャン時にコードの一時コピーを作成し、完了後に削除します。
+            editor:
+              transfer: none
+              evidence:
+                status: supported
+                note: VS Code拡張はファイルを開いたときや保存したときにローカル解析を実行できます。
+                source: https://marketplace.visualstudio.com/items?itemName=Semgrep.semgrep
+            scans: *semgrep-code-managed-scans
+            features:
+              pr-report:
+                status: supported
+                note: 設定によりGitHubのPRに検出結果をコメント表示できます。
+                source: https://semgrep.dev/blog/2024/rapidly-deploy-code-scans-with-semgrep-managed-scanning/
+              repo-dashboard:
+                status: supported
+                note: Semgrep AppSec Platformのダッシュボードで結果を管理できます。
+                source: https://semgrep.dev/blog/2024/new-insight-into-backlogs-developer-engagement-and-security-posture/
+              org-dashboard:
+                status: supported
+                note: Semgrep AppSec Platformで複数プロジェクトの結果を確認できます。
+                source: https://semgrep.dev/blog/2024/new-insight-into-backlogs-developer-engagement-and-security-posture/
+              org-scan:
+                status: conditional
+                note: GitHub Appに対象リポジトリへのアクセスを許可します。Teamsはprivateリポジトリ最大500件です。
+                source: https://semgrep.dev/blog/2024/rapidly-deploy-code-scans-with-semgrep-managed-scanning/
+            customization:
+              customExtensions:
+                status: unverified
+                note: Managed Scansは既存のsemgrep.yml設定を読み込まないと明記されています。未知の拡張子を言語へ割り当てる方法も公開資料に記載がなく、対応可否を判定できません。
+                source: https://docs.semgrep.dev/deployment/managed-scanning/overview
+      - id: semgrep-code-enterprise
+        edition: Enterprise
+        pricingPlans: [Enterprise]
+        pricingCards: true
+        contract: https://semgrep.dev/pricing/
+        japaneseSupport:
+          note: 公式サポートの共通言語は英語です。日本語対応は公開資料で確認できません。
+          sources: [customer-success]
+        serviceFindings:
+          note: Semgrep AppSec Platformのダッシュボードで確認できます。PR時はGitHubのPRコメントにも表示できます。
+          sources: [dashboard, ci, managed]
+        executionMethods:
+          - label: ① Semgrep CLI・カスタムCI/CD
+            note: ローカルPCやCIランナーで解析できます。Enterpriseは独自CI/CD連携と自社管理SCMに対応します。
+            sources: [price, ci, cli]
+          - label: ② Semgrep Managed Scans
+            note: GitHubリポジトリを連携し、Semgrepのインフラで週次の全体スキャンとPR差分スキャンを実行します。privateリポジトリ数は無制限です。
+            sources: [managed-docs, price]
+          - label: ③ 専用インフラ
+            note: Enterpriseでは専用インフラへのデプロイを選べます。自社環境へSemgrep AppSec Platform全体をセルフホストするプランとは確認できていません。
+            sources: [price]
+          - label: ④ IDE拡張
+            note: VS Code拡張でファイルを開いたときや保存したときにローカル解析できます。Semgrep CloudにサインインするとSemgrep CodeとProルールを利用できます。
+            sources: [vscode, price]
+        routes:
+          - delivery: standalone
+            method: Semgrep CLI（ローカル実行）
+            transfer: none
+            findingsDestination: 実行環境に出力
+            evidence:
+              status: conditional
+              note: CLIでローカル解析できます。Platformに結果を登録しない場合は、クラウド連携とメトリクス送信を無効にしてください。
+              source: https://docs.semgrep.dev/cli-reference
+              cardNote: クラウド連携とメトリクス送信を無効化
+            transferCondition:
+              status: conditional
+              note: Semgrep Codeのクラウド機能やメトリクス送信を使わない設定が必要です。
+              source: https://github.com/semgrep/semgrep/blob/develop/metrics.md
+              cardNote: クラウド機能とメトリクス送信を無効化
+            editor:
+              transfer: none
+              evidence:
+                status: supported
+                note: VS Code拡張はファイルを開いたときや保存したときにローカル解析を実行できます。
+                source: https://marketplace.visualstudio.com/items?itemName=Semgrep.semgrep
+            scans: *semgrep-code-local-scans
+            features:
+              pr-report:
+                status: unsupported
+                note: ローカルCLI単体ではPRコメントを投稿しません。
+                source: https://semgrep.dev/products/community-edition/
+              repo-dashboard:
+                status: unsupported
+                note: 結果をSemgrep AppSec Platformに送らない構成ではダッシュボードに表示されません。
+                source: https://semgrep.dev/blog/2024/new-insight-into-backlogs-developer-engagement-and-security-posture/
+              org-dashboard:
+                status: unsupported
+                note: Platformに結果を送らない構成では組織ダッシュボードに表示されません。
+                source: https://semgrep.dev/blog/2024/new-insight-into-backlogs-developer-engagement-and-security-posture/
+              org-scan:
+                status: unsupported
+                note: CLIは指定された対象を解析します。複数リポジトリの列挙と実行管理は別途構成してください。
+                source: https://docs.semgrep.dev/cli-reference
+            customization:
+              customExtensions:
+                status: conditional
+                note: 未知の拡張子のファイルをコマンドに直接指定し、解析言語を明示してください。フォルダーからの自動検出には適用されません。
+                source: https://docs.semgrep.dev/cli-reference
+          - delivery: hybrid
+            integration: actions-runner
+            method: カスタムCI/CDランナー
+            transfer: findings
+            findingsDestination: Semgrep AppSec Platformで管理
+            evidence:
+              status: supported
+              note: 独自CI/CDや自社管理SCMと連携し、CIランナー上で解析できます。
+              source: https://semgrep.dev/pricing/
+            transferNote: ソースコードはCI環境に残り、検出結果とスキャン情報がSemgrepに送信されます。
+            editor:
+              transfer: none
+              evidence:
+                status: supported
+                note: VS Code拡張はファイルを開いたときや保存したときにローカル解析を実行できます。
+                source: https://marketplace.visualstudio.com/items?itemName=Semgrep.semgrep
+            scans: *semgrep-code-ci-scans
+            features:
+              pr-report:
+                status: supported
+                note: 設定によりGitHubのPRに検出結果をコメント表示できます。
+                source: https://docs.semgrep.dev/semgrep-ci/sample-ci-configs
+              repo-dashboard:
+                status: supported
+                note: Semgrep AppSec Platformのダッシュボードで結果を管理できます。
+                source: https://semgrep.dev/blog/2024/new-insight-into-backlogs-developer-engagement-and-security-posture/
+              org-dashboard:
+                status: supported
+                note: Semgrep AppSec Platformで複数プロジェクトの結果を確認できます。
+                source: https://semgrep.dev/blog/2024/new-insight-into-backlogs-developer-engagement-and-security-posture/
+              org-scan:
+                status: supported
+                note: 独自CI/CDを使って組織内リポジトリをスキャンできます。privateリポジトリ数に上限はありません。
+                source: https://semgrep.dev/pricing/
+            customization:
+              customExtensions:
+                status: conditional
+                note: CLIで未知の拡張子のファイルを直接指定し、解析言語を明示してください。フォルダーからの自動検出には適用されません。
+                source: https://docs.semgrep.dev/cli-reference
+          - delivery: saas
+            integration: github-app
+            method: Semgrep Managed Scans
+            transfer: code
+            findingsDestination: Semgrep AppSec Platformで管理
+            evidence:
+              status: supported
+              note: GitHubリポジトリを連携し、Semgrepのインフラでコードを解析します。Enterpriseはprivateリポジトリ数に上限がありません。
+              source: https://semgrep.dev/blog/2024/rapidly-deploy-code-scans-with-semgrep-managed-scanning/
+            transferNote: スキャン時にコードの一時コピーを作成し、完了後に削除します。
+            editor:
+              transfer: none
+              evidence:
+                status: supported
+                note: VS Code拡張はファイルを開いたときや保存したときにローカル解析を実行できます。
+                source: https://marketplace.visualstudio.com/items?itemName=Semgrep.semgrep
+            scans: *semgrep-code-managed-scans
+            features:
+              pr-report:
+                status: supported
+                note: 設定によりGitHubのPRに検出結果をコメント表示できます。
+                source: https://semgrep.dev/blog/2024/rapidly-deploy-code-scans-with-semgrep-managed-scanning/
+              repo-dashboard:
+                status: supported
+                note: Semgrep AppSec Platformのダッシュボードで結果を管理できます。
+                source: https://semgrep.dev/blog/2024/new-insight-into-backlogs-developer-engagement-and-security-posture/
+              org-dashboard:
+                status: supported
+                note: Semgrep AppSec Platformで複数プロジェクトの結果を確認できます。
+                source: https://semgrep.dev/blog/2024/new-insight-into-backlogs-developer-engagement-and-security-posture/
+              org-scan:
+                status: supported
+                note: GitHub Appで組織内の対象リポジトリを選択できます。privateリポジトリ数に上限はありません。
+                source: https://semgrep.dev/blog/2024/rapidly-deploy-code-scans-with-semgrep-managed-scanning/
+            customization:
+              customExtensions:
+                status: unverified
+                note: Managed Scansは既存のsemgrep.yml設定を読み込まないと明記されています。未知の拡張子を言語へ割り当てる方法も公開資料に記載がなく、対応可否を判定できません。
+                source: https://docs.semgrep.dev/deployment/managed-scanning/overview

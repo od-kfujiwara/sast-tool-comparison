@@ -1,0 +1,585 @@
+name: 'Aikido Security'
+vendor: 'Aikido Security'
+logo: 'aikido'
+summary: 'SASTをGit連携・CI・IDEから実行し、脆弱性の検出結果を一元管理できます。'
+verifiedOn: '2026-12-14'
+sources:
+  pricing:
+    title: 'Aikido Platformの料金・プラン比較'
+    url: 'https://jp.aikido.dev/pricing'
+  pricing-en:
+    title: 'Aikido Platformの英語料金ページ'
+    url: 'https://www.aikido.dev/pricing'
+  sast-module:
+    title: 'Aikido SASTの機能と概要'
+    url: 'https://www.aikido.dev/code/static-code-analysis-sast'
+  language-support:
+    title: 'SAST対応言語とファイル間解析の範囲'
+    url: 'https://help.aikido.dev/code-scanning/scanning-practices/sast-by-aikido-supported-languages-and-security-focus'
+  repositories:
+    title: 'Gitリポジトリ連携と初回スキャン'
+    url: 'https://help.aikido.dev/getting-started/setting-up-your-account/create-account-and-connect-your-repositories'
+  scanning-frequency:
+    title: 'プラン別の定期スキャンと手動実行'
+    url: 'https://help.aikido.dev/code-scanning/miscellaneous/scanning-frequencies'
+  migration-workflow:
+    title: 'Push・定期・PR時のスキャン運用'
+    url: 'https://help.aikido.dev/workflows-and-guides/migrating-from-sonarqube-to-aikido'
+  github-pr-gating:
+    title: 'GitHub PRスキャンの設定'
+    url: 'https://help.aikido.dev/pr-and-release-gating/github-ci-pr-gating-via-aikido-dashboard'
+  pr-comments:
+    title: 'PRコメントとインライン指摘'
+    url: 'https://help.aikido.dev/pr-and-release-gating/aikido-ci-gating-functionality/autofix-suggestions-and-inline-commenting-for-pr-checks'
+  local-scanning:
+    title: 'Local Scannerの解析場所とデータ送信'
+    url: 'https://help.aikido.dev/code-scanning/local-code-scanning'
+  local-github-action:
+    title: 'GitHub Actions上のLocal Scanner'
+    url: 'https://help.aikido.dev/code-scanning/local-code-scanning/github-action-setup-for-local-code-scanning'
+  local-pr-gating:
+    title: 'Local ScannerのPR差分スキャンとゲート'
+    url: 'https://help.aikido.dev/code-scanning/local-code-scanning/pr-gating-for-code-using-local-scanner'
+  local-nightly:
+    title: 'Local Scannerの夜間スキャン'
+    url: 'https://help.aikido.dev/code-scanning/local-code-scanning/performing-nightly-scans-using-the-aikido-local-scanner'
+  local-cli:
+    title: 'Local ScannerのCLI・出力設定'
+    url: 'https://help.aikido.dev/code-scanning/local-code-scanning/cli-options-for-local-scanner'
+  code-retention:
+    title: 'ソースコードの一時解析と削除方針'
+    url: 'https://help.aikido.dev/getting-started/setting-up-your-account/aikido-never-stores-your-code'
+  main-feed:
+    title: 'Aikidoの検出結果Feed'
+    url: 'https://help.aikido.dev/getting-started/core-functionalities/main-feed'
+  teams:
+    title: 'チーム・プロジェクト別の結果管理'
+    url: 'https://help.aikido.dev/getting-started/manage-teams-and-applications/manage-and-view-your-apps-and-projects-via-our-teams-feature'
+  custom-rules:
+    title: '独自SASTルールの作成と有効化'
+    url: 'https://help.aikido.dev/code-scanning/scanning-practices/add-custom-sast-iac-rules'
+  opengrep-unknown-extensions:
+    title: 'OpenGrepの未知の拡張子の扱い'
+    url: 'https://www.opengrep.dev/docs/flags/scan-unknown-extensions.html'
+  ide-scanning:
+    title: 'IDEでのリアルタイム解析'
+    url: 'https://help.aikido.dev/ai-and-dev-tools/ide-plugins-overview/features/real-time-code-scanning-in-ide'
+  ide-integrations:
+    title: 'IDEプラグインの契約条件・対応範囲'
+    url: 'https://www.aikido.dev/code/ide-integrations'
+  ide-connectivity:
+    title: 'IDE解析で送受信されるデータ'
+    url: 'https://help.aikido.dev/ai-and-dev-tools/ide-plugins-overview/troubleshooting/troubleshooting-ide-plugin-connectivity'
+  app-language:
+    title: 'アプリ画面の対応言語'
+    url: 'https://help.aikido.dev/getting-started/setting-up-your-account/change-language'
+  japanese-docs:
+    title: 'Aikido日本語ドキュメント'
+    url: 'https://help.aikido.dev/docs/docs-ja'
+  japanese-support:
+    title: 'Aikidoの問い合わせ窓口'
+    url: 'https://help.aikido.dev/docs/docs-ja/miscellaneous-info/contact-support'
+  japan-partner:
+    title: '国内パートナーの日本語導入支援'
+    url: 'https://andgo.co.jp/aikido-security'
+  japan-launch:
+    title: 'Aikido Securityの日本市場参入と国内支援'
+    url: 'https://prtimes.jp/main/html/rd/p/000000001.000194415.html'
+  press-kit:
+    title: 'Aikido公式プレスキット・ロゴ'
+    url: 'https://www.aikido.dev/company/press-kit'
+offerings:
+  - id: aikido-developer
+    name: 'SAST'
+    edition: 'Developer (Free)'
+    languages: &aikido-languages
+      - JavaScript
+      - TypeScript
+      - PHP
+      - 'C#'
+      - Java
+      - Rust
+      - Go
+      - Ruby
+      - Python
+      - Scala
+      - C
+      - 'C++'
+      - 'Visual Basic'
+      - Swift
+      - Android
+      - Kotlin
+      - Dart
+      - Elixir
+      - Apex
+      - Clojure
+    languageScope: all
+    languageNotes: &aikido-language-notes
+      text: 'PHP、Python、JavaScript、TypeScript、Javaなどは複数ファイルをまたぐデータフロー解析に対応します。Swift、Dart、Elixir、Apex、Clojureなどはファイル内解析です。'
+      sources: [language-support]
+    integrations:
+      github:
+        coverage: supported
+        text: GitHub、GitLab、Bitbucket、Azure DevOpsなどのリポジトリを連携できます。
+        sources: [repositories]
+    pricing:
+      - plan: Developer
+        models: [free-private]
+        label: '$0'
+        text: '永続無料。2ユーザー、10リポジトリまでです。SASTは利用できますが、手動スキャンとPR Security Checksは含まれません。'
+        sources: [pricing, scanning-frequency]
+    facts: &aikido-facts
+      eligibility:
+        summary: '2ユーザー・10リポジトリまで無料'
+        text: 'Developerプランは無料でSASTを利用できます。利用上限を超える場合やPRチェックが必要な場合は有料プランが必要です。'
+        sources: [pricing]
+      analysis:
+        text: 'AikidoのSASTエンジンとOpenGrepを組み合わせ、危険なコードパターンやデータフローを検出します。'
+        sources: [language-support, sast-module]
+      delivery:
+        text: 'SaaS。GitリポジトリをAikidoへ連携して解析し、IDE拡張機能ではローカル解析できます。'
+        sources: [repositories, ide-scanning]
+      workflow:
+        text: 'Developerはリポジトリ連携後に3日ごとに自動スキャンします。手動実行とPR Security Checksは含まれません。IDE解析はJavaScript、TypeScript、Pythonに対応します。'
+        sources: [pricing, ide-scanning, scanning-frequency]
+      customization:
+        text: 'OpenGrep形式の独自SASTルールを追加できます。ワークスペースで初期状態では無効のため、Aikidoへの連絡と有効化が必要です。独自拡張子を解析対象にする設定方法は公開資料で確認できません。'
+        sources: [custom-rules, opengrep-unknown-extensions]
+      operations:
+        text: 'AikidoのFeedとリポジトリ画面で結果を管理できます。アプリ画面とドキュメントは日本語に対応し、国内パートナーが日本語の導入支援を提供します。'
+        sources: [main-feed, teams, app-language, japanese-docs, japan-partner]
+    capabilities: &aikido-capabilities
+      fullScan:
+        status: supported
+        text: '接続したリポジトリ全体をスキャンできます。'
+        sources: [repositories, sast-module]
+      prScan:
+        status: unsupported
+        text: 'DeveloperプランにはPR Security Checksが含まれません。'
+        sources: [pricing]
+      crossFile:
+        status: conditional
+        cardNote: 言語によりファイル間解析の範囲が異なります
+        text: 'PHP、Python、JavaScript、TypeScriptなどは複数ファイルをまたぐ解析に対応します。一部の言語はファイル内解析です。'
+        sources: [language-support]
+      customExtensions:
+        status: unverified
+        text: '対応言語以外の独自拡張子を解析対象にする設定は、公開資料で確認できません。OpenGrepは通常、未知の拡張子をスキップします。'
+        sources: [language-support, opengrep-unknown-extensions]
+      customRules:
+        status: conditional
+        text: 'Opengrep形式の独自SASTルールを追加できます。初期状態では無効のため、Aikidoへの連絡と有効化が必要です。'
+        sources: [custom-rules]
+      findingManagement:
+        status: supported
+        text: '検出結果をAikidoのFeedとリポジトリ画面で確認・管理できます。'
+        sources: [main-feed, teams]
+    diagnosis:
+      - id: developer-cloud
+        name: 'Aikido Platform'
+        edition: 'Developer (Free)'
+        hideLanguageCardDetails: true
+        pricingCards: true
+        documentation: 'https://www.aikido.dev/code/static-code-analysis-sast'
+        japaneseSupport: &aikido-japanese-support
+          note: '画面とドキュメントは日本語に対応し、国内パートナーは日本語の導入支援を提供します。Aikido標準サポートが日本語で応答するか、契約プランごとの範囲やSLAは公開資料で確認できません。'
+          sources: [app-language, japanese-docs, japanese-support, japan-partner, japan-launch]
+        serviceFindings: &aikido-service-findings
+          note: 'AikidoのFeedとリポジトリ画面で結果を確認できます。PRコメントはPR Security Checksを利用できる有料プランで設定できます。'
+          sources: [main-feed, teams, pr-comments]
+        executionMethods:
+          - label: '① Gitリポジトリ連携'
+            note: 'GitHub、GitLab、Bitbucket、Azure DevOpsなどのリポジトリをAikidoへ接続し、SASTを実行します。'
+            sources: [repositories]
+          - label: '② IDE拡張機能'
+            note: 'VS CodeなどのIDEでファイルを開く・保存するとローカル解析します。DeveloperプランのIDE解析はJavaScript、TypeScript、Pythonが対象です。'
+            sources: [ide-integrations, ide-scanning]
+        editor:
+          transfer: findings
+          languages: [JavaScript, TypeScript, Python]
+          evidence:
+            status: supported
+            note: 'IDEで開く・保存するたびにローカル解析します。ソースコードは送信せず、検出結果はスコア付けや重複排除のためAikidoへ送信します。無料プランのIDE SASTはJavaScript、TypeScript、Pythonに対応します。'
+            source: 'https://help.aikido.dev/ai-and-dev-tools/ide-plugins-overview/features/real-time-code-scanning-in-ide'
+        routes:
+          - &aikido-free-cloud-route
+            delivery: saas
+            integration: github-app
+            transfer: code
+            findingsDestination: 提供元のサービスで管理
+            evidence:
+              status: supported
+              note: 'GitリポジトリをAikidoへ接続してSaaS上で解析します。解析後にソースコードは削除されます。'
+              source: 'https://help.aikido.dev/getting-started/setting-up-your-account/aikido-never-stores-your-code'
+            scans:
+              push:
+                event:
+                  status: unverified
+                  note: '無料プランは3日ごとに再スキャンされます。Push直後に解析を起動できるかは公開資料で確認できません。'
+                  source: 'https://help.aikido.dev/code-scanning/miscellaneous/scanning-frequencies'
+                scopes:
+                  full:
+                    status: supported
+                    note: '接続したリポジトリ全体をスキャンします。'
+                    source: 'https://help.aikido.dev/getting-started/setting-up-your-account/create-account-and-connect-your-repositories'
+              pull:
+                event:
+                  status: unsupported
+                  note: 'DeveloperプランにはPR Security Checksが含まれません。'
+                  source: 'https://jp.aikido.dev/pricing'
+              schedule:
+                event:
+                  status: supported
+                  note: '無料ワークスペースは3日ごとに自動再スキャンされます。'
+                  source: 'https://help.aikido.dev/code-scanning/miscellaneous/scanning-frequencies'
+                scopes:
+                  full:
+                    status: supported
+                    note: '接続したリポジトリを自動再スキャンします。'
+                    source: 'https://help.aikido.dev/code-scanning/miscellaneous/scanning-frequencies'
+              manual:
+                event:
+                  status: unsupported
+                  note: '無料プランでは手動スキャンを開始できません。'
+                  source: 'https://help.aikido.dev/code-scanning/miscellaneous/scanning-frequencies'
+            features:
+              repo-dashboard:
+                status: supported
+                note: 'Aikidoのリポジトリ画面で結果を確認できます。'
+                source: 'https://help.aikido.dev/getting-started/core-functionalities/main-feed'
+              org-dashboard:
+                status: supported
+                note: 'AikidoのFeedでワークスペース内の結果を確認でき、チーム単位でも絞り込めます。'
+                source: 'https://help.aikido.dev/getting-started/manage-teams-and-applications/manage-and-view-your-apps-and-projects-via-our-teams-feature'
+              org-scan:
+                status: conditional
+                note: '組織リポジトリをまとめて接続できますが、Developerプランは10リポジトリまでです。'
+                source: 'https://jp.aikido.dev/pricing'
+        customization:
+          customRules:
+            status: conditional
+            note: 'Opengrep形式のルールを追加できます。ワークスペースで初期状態では無効のため、Aikidoへの連絡と有効化が必要です。'
+            source: 'https://help.aikido.dev/code-scanning/scanning-practices/add-custom-sast-iac-rules'
+
+  - id: aikido-basic
+    name: 'SAST'
+    edition: 'Basic'
+    languages: *aikido-languages
+    languageScope: all
+    languageNotes: *aikido-language-notes
+    integrations:
+      github:
+        coverage: supported
+        text: GitHub、GitLab、Bitbucket、Azure DevOpsなどのリポジトリを連携できます。
+        sources: [repositories]
+      actions:
+        coverage: supported
+        text: GitHub ActionsからPR Security Checksを設定できます。Local ScannerはProプランから利用できます。
+        sources: [github-pr-gating, local-scanning]
+    pricing:
+      - plan: Basic
+        models: [published]
+        label: '$300 / 月'
+        text: '公式日本語料金ページの表示額です。10ユーザーを含み、年払いは10%割引です。開発者数で合計額が変わり、英語ページとは表示額が異なるため契約時に確認してください。最大100リポジトリです。'
+        sources: [pricing, pricing-en]
+    facts:
+      <<: *aikido-facts
+      eligibility:
+        summary: 'Basicプラン'
+        text: 'Basicは有料プランです。公式日本語料金ページの表示額は月額$300で、10ユーザーを含みます。'
+        sources: [pricing]
+      workflow:
+        text: 'Basicは接続したリポジトリを毎日自動スキャンし、手動スキャンとPR Security Checksを利用できます。Local ScannerはProプランから利用できます。'
+        sources: [scanning-frequency, github-pr-gating, local-scanning]
+    capabilities:
+      <<: *aikido-capabilities
+      prScan:
+        status: supported
+        text: 'PR Security Checksを有効にし、SASTの検出結果をチェックやコメントとしてPRに連携できます。'
+        sources: [pricing, github-pr-gating, pr-comments]
+    diagnosis:
+      - id: basic-cloud
+        name: 'Aikido Platform'
+        edition: 'Basic'
+        hideLanguageCardDetails: true
+        pricingCards: true
+        documentation: 'https://www.aikido.dev/code/static-code-analysis-sast'
+        japaneseSupport: *aikido-japanese-support
+        serviceFindings: *aikido-service-findings
+        executionMethods:
+          - label: '① Gitリポジトリ連携'
+            note: 'GitHub、GitLab、Bitbucket、Azure DevOpsなどのリポジトリをAikidoへ接続し、SASTを実行します。'
+            sources: [repositories]
+          - label: '② CI/CDからのスキャン'
+            note: 'GitHub Actions、GitLab CI、JenkinsなどのCI/CDからスキャンを起動できます。PRスキャンやCIゲートは対象リポジトリで設定します。'
+            sources: [github-pr-gating, pr-comments, sast-module]
+          - label: '③ IDE拡張機能'
+            note: 'VS CodeなどのIDEでファイルを開く・保存するとローカル解析します。'
+            sources: [ide-integrations, ide-scanning]
+        editor:
+          transfer: findings
+          evidence:
+            status: supported
+            note: 'IDEで開く・保存するたびにローカル解析します。ソースコードは送信せず、検出結果はスコア付けや重複排除のためAikidoへ送信します。'
+            source: 'https://help.aikido.dev/ai-and-dev-tools/ide-plugins-overview/troubleshooting/troubleshooting-ide-plugin-connectivity'
+        routes:
+          - &aikido-paid-cloud-route
+            delivery: saas
+            integration: github-app
+            transfer: code
+            findingsDestination: 提供元のサービスで管理
+            evidence:
+              status: supported
+              note: 'GitリポジトリをAikidoへ接続してSaaS上で解析します。解析後にソースコードは削除されます。'
+              source: 'https://help.aikido.dev/getting-started/setting-up-your-account/aikido-never-stores-your-code'
+            scans:
+              push:
+                event:
+                  status: supported
+                  note: '接続したリポジトリへのPushでスキャンできます。'
+                  source: 'https://help.aikido.dev/workflows-and-guides/migrating-from-sonarqube-to-aikido'
+                scopes:
+                  full:
+                    status: supported
+                    note: '接続したリポジトリ全体をスキャンできます。'
+                    source: 'https://www.aikido.dev/code/static-code-analysis-sast'
+                  diff:
+                    status: unverified
+                    note: 'PR以外のPushで変更行だけを解析する設定は、公開資料で確認できません。'
+                    source: 'https://help.aikido.dev/workflows-and-guides/migrating-from-sonarqube-to-aikido'
+              pull:
+                event:
+                  status: supported
+                  note: 'PR Security Checksを対象リポジトリで有効にすると、PR時にSASTを実行できます。'
+                  source: 'https://help.aikido.dev/pr-and-release-gating/github-ci-pr-gating-via-aikido-dashboard'
+                scopes:
+                  full:
+                    status: unsupported
+                    note: 'PRゲートはPRで変更されたコードを対象にします。'
+                    source: 'https://help.aikido.dev/pr-and-release-gating/aikido-ci-gating-functionality/autofix-suggestions-and-inline-commenting-for-pr-checks'
+                  diff:
+                    status: supported
+                    note: 'PRで変更されたコードを解析し、設定によりチェックとインラインコメントを表示できます。'
+                    source: 'https://help.aikido.dev/pr-and-release-gating/aikido-ci-gating-functionality/autofix-suggestions-and-inline-commenting-for-pr-checks'
+              schedule:
+                event:
+                  status: supported
+                  note: '有料プランでは接続リポジトリを毎日自動スキャンします。頻度は管理者が変更できます。'
+                  source: 'https://help.aikido.dev/code-scanning/miscellaneous/scanning-frequencies'
+                scopes:
+                  full:
+                    status: supported
+                    note: 'リポジトリの自動再スキャンは既存コードを対象にします。'
+                    source: 'https://help.aikido.dev/code-scanning/miscellaneous/scanning-frequencies'
+              manual:
+                event:
+                  status: supported
+                  note: 'Aikidoの画面から接続リポジトリのスキャンを手動で開始できます。'
+                  source: 'https://help.aikido.dev/code-scanning/miscellaneous/scanning-frequencies'
+                scopes:
+                  full:
+                    status: supported
+                    note: '接続したリポジトリ全体を再スキャンできます。'
+                    source: 'https://www.aikido.dev/code/static-code-analysis-sast'
+            features: &aikido-cloud-features
+              repo-dashboard:
+                status: supported
+                note: 'Aikidoのリポジトリ画面で結果を確認できます。'
+                source: 'https://help.aikido.dev/getting-started/core-functionalities/main-feed'
+              org-dashboard:
+                status: supported
+                note: 'AikidoのFeedで組織内の結果を確認でき、チームやプロジェクト単位でも絞り込めます。'
+                source: 'https://help.aikido.dev/getting-started/manage-teams-and-applications/manage-and-view-your-apps-and-projects-via-our-teams-feature'
+              pr-report:
+                status: supported
+                note: 'PRチェックと、設定した場合はSAST指摘のインラインコメントを表示できます。'
+                source: 'https://help.aikido.dev/pr-and-release-gating/aikido-ci-gating-functionality/autofix-suggestions-and-inline-commenting-for-pr-checks'
+              org-scan:
+                status: conditional
+                note: '全リポジトリを接続できますが、Basicプランは100リポジトリまでです。'
+                source: 'https://jp.aikido.dev/pricing'
+        customization:
+          customRules:
+            status: conditional
+            note: 'Opengrep形式のルールを追加できます。ワークスペースで初期状態では無効のため、Aikidoへの連絡と有効化が必要です。'
+            source: 'https://help.aikido.dev/code-scanning/scanning-practices/add-custom-sast-iac-rules'
+
+  - id: aikido-pro-plus
+    name: 'SAST'
+    edition: 'Pro / Advanced / Enterprise'
+    languages: *aikido-languages
+    languageScope: all
+    languageNotes: *aikido-language-notes
+    integrations:
+      github:
+        coverage: supported
+        text: GitHub、GitLab、Bitbucket、Azure DevOpsなどのリポジトリを連携できます。
+        sources: [repositories]
+      actions:
+        coverage: supported
+        text: GitHub ActionsからSaaSスキャンまたはLocal Scannerを実行できます。
+        sources: [github-pr-gating, local-github-action]
+      jenkins:
+        coverage: supported
+        text: JenkinsからLocal Scannerを実行できます。
+        sources: [local-scanning]
+    pricing:
+      - plan: Pro
+        models: [published]
+        label: '$600 / 月'
+        text: '公式日本語料金ページの表示額です。10ユーザーを含み、年払いは10%割引です。開発者数で合計額が変わり、英語ページとは表示額が異なるため契約時に確認してください。最大200リポジトリで、Local Scannerが含まれます。'
+        sources: [pricing, pricing-en, local-scanning]
+      - plan: Advanced
+        models: [published]
+        label: '$600 / 月'
+        text: '公式日本語料金ページの表示額です。10ユーザーを含み、年払いは10%割引です。開発者数で合計額が変わり、英語ページとは表示額が異なるため契約時に確認してください。最大500リポジトリです。'
+        sources: [pricing, pricing-en]
+      - plan: Enterprise
+        models: [quote]
+        label: 要見積もり
+        text: 'カスタム条件・上限での提供です。料金と契約内容は問い合わせが必要です。'
+        sources: [pricing]
+    facts:
+      <<: *aikido-facts
+      eligibility:
+        summary: 'Pro・Advanced・Enterpriseプラン'
+        text: 'Pro・Advancedは公式日本語料金ページで月額$600、Enterpriseは個別見積もりです。ProからLocal Scannerを利用できます。'
+        sources: [pricing, local-scanning]
+      workflow:
+        text: 'Git連携の定期・手動スキャンに加え、Pro以上はLocal ScannerをCIやCLIから実行できます。'
+        sources: [scanning-frequency, local-scanning, local-cli]
+    capabilities: &aikido-paid-capabilities
+      <<: *aikido-capabilities
+      prScan:
+        status: supported
+        text: 'PR Security Checksを有効にし、SASTの検出結果をチェックやコメントとしてPRに連携できます。'
+        sources: [pricing, github-pr-gating, pr-comments]
+    diagnosis:
+      - id: pro-plus
+        name: 'Aikido Platform'
+        edition: 'Pro / Advanced / Enterprise'
+        hideLanguageCardDetails: true
+        pricingCards: true
+        documentation: 'https://www.aikido.dev/code/static-code-analysis-sast'
+        japaneseSupport: *aikido-japanese-support
+        serviceFindings: *aikido-service-findings
+        executionMethods:
+          - label: '① Gitリポジトリ連携'
+            note: 'GitHub、GitLab、Bitbucket、Azure DevOpsなどのリポジトリをAikidoへ接続し、SASTを実行します。'
+            sources: [repositories]
+          - label: '② CI/CDからのスキャン'
+            note: 'GitHub Actions、GitLab CI、JenkinsなどのCI/CDからSASTを実行し、Aikidoの結果画面へ連携できます。'
+            sources: [github-pr-gating, local-github-action, local-scanning]
+          - label: '③ Aikido Local Scanner'
+            note: 'Local ScannerをローカルPC、自社サーバー、またはCIランナーで実行できます。ソースコードは外部送信せず、検出結果をAikidoへ送ります。'
+            sources: [local-scanning, local-cli]
+          - label: '④ IDE拡張機能'
+            note: 'VS CodeなどのIDEでファイルを開く・保存するとローカル解析します。'
+            sources: [ide-integrations, ide-scanning]
+        editor:
+          transfer: findings
+          evidence:
+            status: supported
+            note: 'IDEで開く・保存するたびにローカル解析します。ソースコードは送信せず、検出結果はスコア付けや重複排除のためAikidoへ送信します。'
+            source: 'https://help.aikido.dev/ai-and-dev-tools/ide-plugins-overview/troubleshooting/troubleshooting-ide-plugin-connectivity'
+        routes:
+          - <<: *aikido-paid-cloud-route
+            features:
+              <<: *aikido-cloud-features
+              org-scan:
+                status: conditional
+                note: '組織リポジトリをまとめて接続できます。上限はProで200、Advancedで500リポジトリです。Enterpriseは個別見積もりです。'
+                source: 'https://jp.aikido.dev/pricing'
+          - &aikido-local-route
+            method: 'Aikido Local Scanner（ローカルPC・自社サーバー・CIランナー）'
+            delivery: hybrid
+            transfer: findings
+            transferNote: 'ソースコードは実行環境内で解析します。結果をAikidoへ送信するほか、既定ではコードスニペットも共有されます。--no-snippetsを指定するとスニペット送信を抑止できます。'
+            transferCondition:
+              status: conditional
+              note: '解析結果はAikidoへ送信されます。コードスニペットを共有しない場合はLocal Scannerに--no-snippetsを指定してください。'
+              source: 'https://help.aikido.dev/code-scanning/local-code-scanning/cli-options-for-local-scanner'
+            findingsDestination: 提供元のサービスで管理
+            evidence:
+              status: supported
+              note: 'Local Scannerを自社環境で実行します。ソースコード全体は外部送信せず、解析結果はAikidoのダッシュボードへ送信されます。'
+              source: 'https://help.aikido.dev/code-scanning/local-code-scanning'
+            scans:
+              push:
+                event:
+                  status: supported
+                  note: 'CIのワークフローでPushを起動条件に設定し、Local Scannerを実行できます。'
+                  source: 'https://help.aikido.dev/code-scanning/local-code-scanning/github-action-setup-for-local-code-scanning'
+                scopes:
+                  full:
+                    status: supported
+                    note: '指定したリポジトリを全体スキャンできます。'
+                    source: 'https://help.aikido.dev/code-scanning/local-code-scanning/cli-options-for-local-scanner'
+                  diff:
+                    status: unsupported
+                    note: '変更差分のゲートはPRモードです。通常のPushスキャンはリポジトリを解析します。'
+                    source: 'https://help.aikido.dev/code-scanning/local-code-scanning/pr-gating-for-code-using-local-scanner'
+              pull:
+                event:
+                  status: supported
+                  note: 'CIのPRワークフローからPRゲートを実行できます。'
+                  source: 'https://help.aikido.dev/code-scanning/local-code-scanning/pr-gating-for-code-using-local-scanner'
+                scopes:
+                  full:
+                    status: unsupported
+                    note: 'PRゲートはベースとヘッドの差分を対象にします。'
+                    source: 'https://help.aikido.dev/code-scanning/local-code-scanning/pr-gating-for-code-using-local-scanner'
+                  diff:
+                    status: supported
+                    note: 'ベースとヘッドのコミットを指定し、PRで新たに加わった指摘を検査できます。'
+                    source: 'https://help.aikido.dev/code-scanning/local-code-scanning/pr-gating-for-code-using-local-scanner'
+              schedule:
+                event:
+                  status: supported
+                  note: 'GitHub Actions、JenkinsなどCIのスケジューラーから定期実行できます。'
+                  source: 'https://help.aikido.dev/code-scanning/local-code-scanning/performing-nightly-scans-using-the-aikido-local-scanner'
+                scopes:
+                  full:
+                    status: supported
+                    note: 'Local Scannerで指定したリポジトリを定期的に全体スキャンできます。'
+                    source: 'https://help.aikido.dev/code-scanning/local-code-scanning/performing-nightly-scans-using-the-aikido-local-scanner'
+                  diff:
+                    status: unsupported
+                    note: '定期実行はリポジトリ全体のスキャンです。差分ゲートはPRモードです。'
+                    source: 'https://help.aikido.dev/code-scanning/local-code-scanning/pr-gating-for-code-using-local-scanner'
+              manual:
+                event:
+                  status: supported
+                  note: 'CLIからLocal Scannerを実行してスキャンを開始できます。'
+                  source: 'https://help.aikido.dev/code-scanning/local-code-scanning/cli-options-for-local-scanner'
+                scopes:
+                  full:
+                    status: supported
+                    note: '指定したリポジトリを全体スキャンできます。'
+                    source: 'https://help.aikido.dev/code-scanning/local-code-scanning/cli-options-for-local-scanner'
+                  diff:
+                    status: unsupported
+                    note: 'CLIの差分スキャンはベースとヘッドを指定するPRゲートで実行します。'
+                    source: 'https://help.aikido.dev/code-scanning/local-code-scanning/pr-gating-for-code-using-local-scanner'
+            features:
+              repo-dashboard:
+                status: supported
+                note: '送信した検出結果をAikidoのリポジトリ画面で確認できます。'
+                source: 'https://help.aikido.dev/code-scanning/local-code-scanning/github-action-setup-for-local-code-scanning'
+              org-dashboard:
+                status: supported
+                note: '送信した結果をAikidoのFeedで確認でき、チームやプロジェクト単位でも絞り込めます。'
+                source: 'https://help.aikido.dev/getting-started/manage-teams-and-applications/manage-and-view-your-apps-and-projects-via-our-teams-feature'
+              pr-report:
+                status: conditional
+                note: 'PRゲートのCIチェックを失敗させられます。Local ScannerがPRへインラインコメントを投稿する機能は公開資料で確認できません。'
+                source: 'https://help.aikido.dev/code-scanning/local-code-scanning/pr-gating-for-code-using-local-scanner'
+              org-scan:
+                status: unverified
+                note: 'Local ScannerはリポジトリごとにCIやCLIで設定します。組織内の全リポジトリを一括でLocal Scannerへ登録する方法は公開資料で確認できません。'
+                source: 'https://help.aikido.dev/code-scanning/local-code-scanning'
+        customization:
+          customRules:
+            status: conditional
+            note: 'Opengrep形式のルールを追加できます。ワークスペースで初期状態では無効のため、Aikidoへの連絡と有効化が必要です。'
+            source: 'https://help.aikido.dev/code-scanning/scanning-practices/add-custom-sast-iac-rules'
