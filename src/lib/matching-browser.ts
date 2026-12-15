@@ -45,8 +45,11 @@ function bindScopeChoices(form: HTMLFormElement) {
 }
 
 function initializeMatching(root: HTMLElement) {
+  const overview = root.querySelector<HTMLElement>('[data-matching-overview]')!;
   const form = root.querySelector<HTMLFormElement>('[data-matching-form]')!;
   const steps = [...form.querySelectorAll<HTMLElement>('[data-step]')];
+  const progressHeader = form.querySelector<HTMLElement>('[data-question-progress]')!;
+  const questionPanel = form.querySelector<HTMLElement>('[data-question-panel]')!;
   const progress = form.querySelector<HTMLProgressElement>('progress')!;
   const stepNumber = form.querySelector<HTMLElement>('[data-step-number]')!;
   const stepTotal = form.querySelector<HTMLElement>('[data-step-total]')!;
@@ -143,12 +146,20 @@ function initializeMatching(root: HTMLElement) {
   function syncDependentChoices() {
     activeSteps = syncQuizScopes() ? steps : steps.filter((step) => step !== scopeStep);
     const position = activeSteps.indexOf(currentStep);
-    stepNumber.textContent = String(position + 1);
-    stepTotal.textContent = String(activeSteps.length);
-    progress.max = activeSteps.length;
-    progress.value = position + 1;
-    back.hidden = position === 0;
-    next.textContent = position === activeSteps.length - 1 ? '結果を見る' : '次へ';
+    const isIntro = position === 0;
+    overview.hidden = !isIntro || !results.hidden;
+    progressHeader.hidden = isIntro;
+    questionPanel.hidden = isIntro;
+    stepNumber.textContent = String(position);
+    stepTotal.textContent = String(activeSteps.length - 1);
+    progress.max = activeSteps.length - 1;
+    progress.value = position;
+    back.hidden = isIntro;
+    next.textContent = isIntro
+      ? '診断を始める'
+      : position === activeSteps.length - 1
+        ? '結果を見る'
+        : '次へ';
   }
 
   function showResults(moveFocus = true) {

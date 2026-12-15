@@ -1,8 +1,8 @@
 name: 'Codacy'
 vendor: 'Codacy'
 logo: 'codacy'
-summary: '複数の静的解析器を実行し、コード品質とセキュリティの結果を一元管理します。ここではクラウドでのチーム向け解析を掲載します。'
-verifiedOn: '2026-12-11'
+summary: '複数の静的解析器でコード品質とセキュリティを検査します。無料のローカル解析と、クラウド上で結果を管理するチーム向けプランがあります。'
+verifiedOn: '2026-12-15'
 sources:
   security-languages:
     title: 'セキュリティ解析の対応言語と解析器'
@@ -16,6 +16,15 @@ sources:
   cli:
     title: 'Codacy Analysis CLI'
     url: 'https://docs.codacy.com/codacy-analysis-cli/'
+  local-scope:
+    title: 'CLIの全体・差分スキャン'
+    url: 'https://docs.codacy.com/codacy-analysis-cli/#scope-the-analysis'
+  local-output:
+    title: 'CLIの解析結果と出力形式'
+    url: 'https://docs.codacy.com/codacy-analysis-cli/#read-the-results'
+  local-rules:
+    title: 'ローカル解析器の設定ファイルと対応言語'
+    url: 'https://docs.codacy.com/codacy-guardrails/codacy-guardrails-how-to-configure-rules/#using-configuration-files'
   ci:
     title: 'CIでのローカル解析とレポート送信'
     url: 'https://docs.codacy.com/codacy-analysis-cli/#use-the-cli-in-ci'
@@ -325,3 +334,176 @@ offerings:
     edition: Business
     diagnosis:
       - *codacy-saas
+  - id: 'codacy-developer'
+    name: 'SAST'
+    edition: Developer
+    languages:
+      [
+        'Apex',
+        'C++',
+        'C#',
+        'Dockerfile',
+        'Elixir',
+        'GitHub Actions',
+        'Go',
+        'Java',
+        'JavaScript',
+        'Kotlin',
+        'PHP',
+        'Python',
+        'Ruby',
+        'Rust',
+        'Scala',
+        'Shell',
+        'Swift',
+        'Terraform',
+        'TypeScript',
+      ]
+    languageSource: local-rules
+    integrations:
+      cli:
+        coverage: supported
+        sources: [cli]
+      actions:
+        coverage: supported
+        sources: [ci]
+      jenkins:
+        coverage: supported
+        sources: [ci]
+    pricing:
+      - plan: Developer
+        models: [free-private]
+        label: '$0 / 開発者 / 月'
+        text: 非公開リポジトリのローカル解析も無料です。CLIとIDE拡張が含まれます。CIの実行環境にかかる費用は別途です。
+        sources: [price, cli]
+    facts:
+      analysis:
+        text: Opengrepなどの解析器を使い、コードの脆弱性を検出します。
+        sources: [cli, security-languages]
+      delivery:
+        text: 個人PCやCIランナーで解析できます。CLIのローカル解析にCodacyアカウントやリポジトリ登録は不要です。
+        sources: [cli, guardrails]
+      workflow:
+        text: CLIで全体・変更ファイルを解析できます。Guardrails拡張機能で編集中のコードを解析できます。
+        sources: [local-scope, guardrails]
+      customization:
+        text: 解析器ごとの設定ファイルでルールを調整できます。
+        sources: [local-rules, cli]
+      operations:
+        text: CLI・CIではログやレポート、GuardrailsではIDEで指摘を確認します。
+        sources: [local-output, guardrails]
+      eligibility:
+        text: DeveloperプランでCLI・IDE拡張によるローカル解析を利用できます。
+        sources: [price]
+    capabilities:
+      fullScan:
+        status: supported
+        text: CLIで解析対象のリポジトリ内のファイルを一括スキャンできます。
+        sources: [cli]
+      prScan:
+        status: supported
+        text: CIからCLIを実行して、PRで変更されたファイルを解析できます。
+        sources: [local-scope, ci]
+      crossFile:
+        status: unverified
+        text: ローカルで使う解析器とルールによって異なります。Developerプランのファイル間解析の範囲は公開資料で確認できません。
+        sources: [cli]
+      customRules:
+        status: supported
+        text: 対応する解析器の設定ファイルにルールを記述できます。Opengrepでは .semgrep.yaml を使います。
+        sources: [local-rules, cli]
+      customExtensions:
+        status: unverified
+        text: ローカルのCLIとIDE拡張が独自拡張子を解析対象にできるかは、公開資料で確認できません。
+        sources: [local-scope, extension-config]
+      findingManagement:
+        status: supported
+        text: CLIの出力やIDEで指摘を確認できます。
+        sources: [local-output, guardrails]
+    diagnosis:
+      - hideLanguageCardDetails: true
+        pricingCards: true
+        documentation: https://docs.codacy.com/codacy-analysis-cli/
+        japaneseSupport:
+          note: Developerプランで日本語の技術サポートを受けられるかは、公開資料で確認できません。
+          sources: [price, support]
+        executionMethods:
+          - label: ① Codacy Analysis CLIを実行
+            note: ローカルPCやGitHub Actions、JenkinsなどのCIランナーで解析します。Node.js 20以上とGitが必要です。
+            sources: [cli, ci]
+          - label: ② Codacy Guardrailsで実行
+            note: VS CodeなどのIDE拡張で編集中のコードを解析します。
+            sources: [guardrails]
+        editor:
+          transfer: none
+          evidence:
+            status: supported
+            note: Guardrails拡張機能で編集中のコードを解析し、IDEで指摘を確認できます。
+            source: https://docs.codacy.com/codacy-guardrails/codacy-guardrails-faq/
+        routes:
+          - delivery: standalone
+            method: Codacy Analysis CLI・Guardrails
+            transfer: none
+            transferNote: ローカル解析ではCodacyにコードや結果を送信せずに使えます。初回は解析器のダウンロードが必要な場合があります。
+            findingsDestination: 端末・CIログ・レポートファイル・IDE
+            evidence:
+              status: supported
+              note: CLIは起動した端末またはCIランナーで解析します。結果はテキスト・JSON・SARIFで出力できます。
+              source: https://docs.codacy.com/codacy-analysis-cli/
+            scans:
+              push:
+                event:
+                  status: supported
+                  note: Pushを契機にCLIを実行するようCIを設定できます。
+                  source: https://docs.codacy.com/codacy-analysis-cli/#use-the-cli-in-ci
+                scopes:
+                  full: &codacy-developer-full
+                    status: supported
+                    note: 解析設定で対象になっているリポジトリ内のファイル全体を解析できます。
+                    source: https://docs.codacy.com/codacy-analysis-cli/#analyze
+                  diff:
+                    status: supported
+                    note: --diff で比較元ブランチから変更されたファイルを解析できます。
+                    source: https://docs.codacy.com/codacy-analysis-cli/#scope-the-analysis
+              pull:
+                event:
+                  status: supported
+                  note: PRの作成や更新を契機にCLIを実行するようCIを設定できます。
+                  source: https://docs.codacy.com/codacy-analysis-cli/#use-the-cli-in-ci
+                scopes:
+                  full: *codacy-developer-full
+                  diff:
+                    status: supported
+                    note: --pr で現在のPRの変更ファイルを解析できます。
+                    source: https://docs.codacy.com/codacy-analysis-cli/#scope-the-analysis
+              schedule:
+                event:
+                  status: supported
+                  note: CIのスケジュールでCLIを定期実行できます。
+                  source: https://docs.codacy.com/codacy-analysis-cli/#use-the-cli-in-ci
+                scopes:
+                  full: *codacy-developer-full
+              manual:
+                event:
+                  status: supported
+                  note: CLIから手動でスキャンできます。
+                  source: https://docs.codacy.com/codacy-analysis-cli/#analyze
+                scopes:
+                  full: *codacy-developer-full
+            features:
+              pr-report:
+                status: unsupported
+                note: DeveloperにはCodacyによるPRへの指摘の自動投稿が含まれません。CLIの終了コードはCIの判定に使えます。
+                source: https://www.codacy.com/pricing
+              repo-dashboard:
+                status: unsupported
+                note: DeveloperにはCodacyのリポジトリ単位のダッシュボードが含まれません。
+                source: https://www.codacy.com/pricing
+              org-dashboard:
+                status: unsupported
+                note: DeveloperにはCodacyの組織全体のダッシュボードが含まれません。
+                source: https://www.codacy.com/pricing
+              org-scan:
+                status: unsupported
+                note: CLIはリポジトリごとに実行します。組織に属するリポジトリの一括スキャン機能は含まれません。
+                source: https://docs.codacy.com/codacy-analysis-cli/#analyze

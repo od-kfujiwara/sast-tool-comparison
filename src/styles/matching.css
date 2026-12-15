@@ -8,7 +8,7 @@
   background: var(--accent);
 }
 /* Inactive questions reserve the same space across steps and are inert. */
-[data-step][hidden] {
+[data-question-panel] [data-step][hidden] {
   display: block !important;
   visibility: hidden;
 }

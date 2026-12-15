@@ -6,6 +6,7 @@ import MatchingDetailDialog from './MatchingDetailDialog.astro';
 import MatchingChoice from './MatchingChoice.astro';
 import MatchingFiltersDialog from './MatchingFiltersDialog.astro';
 import MatchingDeliveryDiagram from './MatchingDeliveryDiagram.astro';
+import MatchingIntro from './MatchingIntro.astro';
 import ToolLogo from './ToolLogo.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { getMatchingCatalog } from '../lib/matching-catalog';
@@ -13,7 +14,8 @@ import { commonLanguages, deliveryLabels, matchingQuestions } from '../lib/match
 import type { Delivery } from '../lib/matching-options';
 import '../styles/matching.css';
 
-const { cards, candidates, languages } = getMatchingCatalog(await getCollection('tools'));
+const tools = (await getCollection('tools')).sort((a, b) => a.data.name.localeCompare(b.data.name));
+const { cards, candidates, languages } = getMatchingCatalog(tools);
 const topLanguages = commonLanguages.filter((language) => languages.includes(language));
 const questions = matchingQuestions([
   ...topLanguages,
@@ -56,6 +58,13 @@ const deliveryDescriptions: Record<Delivery, string> = {
     data-questions={JSON.stringify(questions)}
   >
     <h1 class="text-[clamp(2rem,5vw,3.3rem)]/[1.2] tracking-[-0.04em]">SAST導入診断</h1>
+    <div class="mt-3 text-[0.85rem] text-ui-secondary" data-matching-overview>
+      <p>
+        SAST（Static Application Security
+        Testing）は、アプリケーションを実行せずにソースコードなどを解析し、脆弱性を見つける手法です。
+      </p>
+      <p class="mt-1">この診断は、利用条件に合うSASTの導入候補を絞り込むことを目的としています。</p>
+    </div>
     <noscript>
       <p class="mt-[1.6rem]">診断を利用するにはJavaScriptを有効にしてください。</p>
     </noscript>
@@ -65,7 +74,12 @@ const deliveryDescriptions: Record<Delivery, string> = {
       data-matching-form
       hidden
     >
-      <div class="flex items-center gap-[0.95rem] border-b border-ui-line px-[1.35rem] py-[0.85rem] text-[0.77rem] text-ui-muted tabular-nums [border-bottom-style:solid] compact:px-[0.8rem]">
+      <MatchingIntro {tools} {headingClasses} />
+      <div
+        class="flex items-center gap-[0.95rem] border-b border-ui-line px-[1.35rem] py-[0.85rem] text-[0.77rem] text-ui-muted tabular-nums [border-bottom-style:solid] compact:px-[0.8rem]"
+        data-question-progress
+        hidden
+      >
         <label for="matching-progress">
           質問 <span data-step-number>1</span> / <span data-step-total>{questions.length}</span>
         </label>
@@ -77,7 +91,7 @@ const deliveryDescriptions: Record<Delivery, string> = {
         ></progress>
       </div>
 
-      <div class="grid">
+      <div class="grid" data-question-panel hidden>
         {questions.map((question, index) => (
           <section
             class="col-start-1 row-start-1 min-w-0 p-[1.35rem] compact:px-[0.8rem] compact:py-[0.85rem]"
@@ -137,7 +151,7 @@ const deliveryDescriptions: Record<Delivery, string> = {
           選択を解除
         </button>
         <button class="button button-primary ms-auto min-w-24" type="submit" data-next>
-          次へ
+          診断を始める
         </button>
       </div>
     </form>

@@ -1,0 +1,74 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ToolLogo from './ToolLogo.astro';
+
+interface Props {
+  tools: CollectionEntry<'tools'>[];
+  headingClasses: string;
+}
+
+const { tools, headingClasses } = Astro.props;
+const groups = [
+  {
+    title: 'Forrester Waveから選定',
+    reason:
+      '「Forrester Wave」は、調査会社Forrester（フォレスター）が公開する、製品の機能や企業戦略などを基にした比較評価レポートです。今回は、2025年第3四半期版における評価対象の10社から選定しています。',
+    url: 'https://www.forrester.com/blogs/announcing-the-forrester-wave-static-application-security-testing-solutions-and-buyers-guide-ai-brings-opportunity-to-sast-solutions/',
+    link: 'Forrester公式ブログ（SAST Q3 2025の評価対象10社）',
+    ids: [
+      'checkmarx',
+      'coverity',
+      'fortify',
+      'github',
+      'gitlab',
+      'hcl-appscan',
+      'mend',
+      'snyk',
+      'sonarqube',
+      'veracode',
+    ],
+  },
+  {
+    title: 'SASTを含む生成AIコードレビューツールから選定',
+    link: 'CodeRabbitが組み込んでいる解析ツール',
+    ids: ['coderabbit'],
+  },
+  {
+    title: '無料版があるSASTから選定',
+    ids: ['aikido', 'codacy', 'opengrep', 'semgrep'],
+  },
+];
+---
+
+<section
+  class="p-[1.35rem] compact:px-[0.8rem]"
+  data-step="intro"
+  aria-labelledby="matching-intro-title"
+>
+  <h2 class={headingClasses} id="matching-intro-title" tabindex="-1">
+    比較できるツール
+  </h2>
+  <div class="mt-4 grid gap-4">
+    {groups.map(({ title, reason, url, link, ids }) => (
+      <section class="border-t border-ui-line pt-3 [border-top-style:solid]">
+        <h3 class="text-[0.94rem] font-semibold">{title}</h3>
+        <p class="mt-1 text-[0.85rem] text-ui-secondary">{reason}</p>
+        {url && (
+          <a class="section-link mt-1 text-[0.78rem]" href={url}>
+            {link}
+          </a>
+        )}
+        <ul class="m-0 mt-3 grid list-none grid-cols-5 gap-x-3 gap-y-2 p-0 compact:grid-cols-2">
+          {tools
+            .filter(({ id }) => ids.includes(id))
+            .map(({ data: { name, logo } }) => (
+              <li class="flex min-w-0 items-center gap-2 text-[0.85rem] font-medium">
+                <ToolLogo {logo} />
+                <span>{name}</span>
+              </li>
+            ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</section>
